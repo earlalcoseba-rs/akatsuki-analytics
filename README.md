@@ -2,13 +2,19 @@
 
 Set up a reusable Power BI team in ChatGPT, Claude or Copilot. One coordinator keeps the business request in view, 13 specialist guides cover delivery, and a fresh reviewer challenges the result. Start with synthetic data or connect only the tools you use.
 
-**[Download the kit](https://github.com/earlalcoseba-rs/power-bi-dev-team/archive/refs/heads/main.zip)** · [Chat and enterprise setup](docs/hosts.md) · [Tools and access](docs/setup.md) · [Try a review](docs/review.md)
+**[Download for Windows x64](https://github.com/earlalcoseba-rs/power-bi-dev-team/releases/download/v0.3.0/power-bi-dev-team-windows-x64.zip)** · [Chat and enterprise setup](docs/hosts.md) · [Tools and access](docs/setup.md) · [Try a review](docs/review.md)
+
+[Release v0.3.0](https://github.com/earlalcoseba-rs/power-bi-dev-team/releases/tag/v0.3.0) includes the wizard and optional unsigned Rust helper. [SHA-256 checksum](https://github.com/earlalcoseba-rs/power-bi-dev-team/releases/download/v0.3.0/power-bi-dev-team-windows-x64.zip.sha256) · [Source ZIP without executable](https://github.com/earlalcoseba-rs/power-bi-dev-team/archive/refs/heads/main.zip)
 
 ## Start with one link
 
 Give a developer this message to paste into an approved assistant that can read GitHub.
 
-> Set up my Power BI team from https://github.com/earlalcoseba-rs/power-bi-dev-team. Read AGENTS.md and hosts/elephant.txt. Ask which tools I use first. Show the plan before installation or sign-in. Start in PLAN.
+```text
+Set up my Power BI team from https://github.com/earlalcoseba-rs/power-bi-dev-team
+Read AGENTS.md and hosts/elephant.txt. Ask which tools I use first.
+Show the plan before installation or sign-in. Start in PLAN.
+```
 
 If the assistant cannot open the link, use either path below. A link alone cannot install applications, grant access or create independent sessions.
 

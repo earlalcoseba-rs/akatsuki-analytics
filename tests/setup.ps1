@@ -107,6 +107,21 @@ try {
     try { & $connect -Service PowerBI 6>$null } catch { $rejected=$true }
     Assert-True $rejected 'reject invalid workspace'
     Assert-True (@(Get-Content -LiteralPath $log).Count -eq 9) 'no call on invalid target'
+    # A corrected connection must be usable after a failed attempt. End on the
+    # verified retry so shell wrappers see its result instead of the test failure.
+    $env:TEAM_TEST_RESULT='0'
+    Give @('y','dev')
+    $output=(& $connect -Service Snowflake *>&1 | Out-String)
+    Assert-True ($output -match 'PROBE OK' -and $LASTEXITCODE -eq 0) 'retry after failure'
+    if ($env:OS -eq 'Windows_NT') {
+        $plan=Get-TeamPlan ([pscustomobject]@{schema=1;tools=@('SQLServer');assistant='Copilot';editor='Code'})
+        $inventory=@(Get-Inventory $plan)
+        Assert-True (@($inventory | Where-Object State -eq 'DETECTED').Count -eq 2) 'existing VS Code and sqlcmd'
+        Install-Selections $inventory *> $null
+        $calls=Get-Content -LiteralPath $log -Raw
+        Assert-True ($calls -match '--install-extension GitHub.copilot-chat' -and $calls -match '--install-extension ms-mssql.mssql') 'selected extensions'
+        Assert-True ($calls -notmatch 'install --id') 'skip existing apps'
+    }
     Write-Host 'PASS | 512 tool subsets, 8 hosts, profile lifecycle, 8 simulated probes and manual HaloITSM'
 } finally {
     $env:PATH=$oldPath

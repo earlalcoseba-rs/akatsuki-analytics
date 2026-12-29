@@ -1,0 +1,57 @@
+# Set up the team in your assistant
+
+Use **one coordinator per project**. Keep the coordinator's history in the approved project space. Use a separate, clean environment for each independent review. The 13 specialist guides work as instructions in one chat or as assignments for available workers. The kit has no agent server and creates no paid accounts.
+
+## Copy these files
+
+| File | Where it goes |
+| --- | --- |
+| [elephant.txt](../hosts/elephant.txt) | Coordinator instructions. Open the file and copy the text. |
+| [team.txt](../hosts/team.txt) | Upload this one file to the coordinator. It contains the architecture, specialist guides and setup reference. |
+| [goldfish.txt](../hosts/goldfish.txt) | Reviewer instructions only. Send with a single [review packet](review.md). The Rust packet command already includes it. |
+
+### ChatGPT
+
+1. [Create a Project](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) in the workspace approved for your data. Name it **Power BI Team**. Choose project-only memory if available and suitable.
+2. In project settings, paste **elephant.txt** into the instructions. Add **team.txt** to the project's sources. Start a new chat there with the onboarding prompt below.
+3. If you use Codex with a checkout, open the folder. [AGENTS.md](../AGENTS.md) points to the same coordinator and [specialist guides](../.agents/skills). Confirm which filesystem and connectors the current session can actually reach.
+
+### Claude
+
+1. [Create a Claude Project](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects) named **Power BI Team**. Set project instructions to **elephant.txt**, add **team.txt** as knowledge and start a new chat in the project.
+2. For Claude Code, start the approved client in the extracted or cloned directory. [CLAUDE.md](../CLAUDE.md) imports the shared instructions. If imports are restricted, supply the two coordinator files directly. Read the required specialist guide by path.
+3. Keep author and reviewer projects separate. A new conversation inside a project can still have the same project knowledge.
+
+### GitHub Copilot Enterprise
+
+1. Confirm that your organization permits the client, account, repositories and custom agents. Use an authorized checkout with VS Code and Copilot Chat. A hosted coding session has its own environment.
+2. Open the folder at its root. Select **Elephant** in the agent picker where supported. [Repository instructions](../.github/copilot-instructions.md) and [agent profiles](../.github/agents) are checked in. If custom profiles are unavailable, use the coordinator files directly.
+3. The **Goldfish** profile requests an empty tool list for packet-only reviews. Use an isolated workspace containing only its instructions and the permitted inputs. Check inherited instructions and context. Treat any use inside the author workspace as informal unless isolation is demonstrated.
+4. To adopt this in an existing repository, review its local instructions first. Merge the entry points under change control and retain the referenced folders. Never overwrite existing organizational instructions. For a pilot the standalone folder is enough.
+
+[GitHub custom agents](https://docs.github.com/en/enterprise-cloud%40latest/copilot/reference/custom-agents-configuration) · [Agent skills](https://docs.github.com/en/copilot/concepts/customizations/agent-skills)
+
+### Microsoft 365 Copilot
+
+1. If allowed, open [Agent Builder](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder-build-agents) and use **Configure**. Name the agent **Power BI Team**. Set the description to “Plan and validate Power BI work with traceable requirements.” Paste **elephant.txt** into Instructions and add **team.txt** as a [knowledge file](https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-add-knowledge). Use the prompt below as a starter.
+2. Create **Power BI Independent Review** separately with **goldfish.txt** only. Leave extra knowledge, web, connectors and actions off where configurable. Provide the approved packet in a fresh session. If tenant context or memory could expose the author's material, use an independent human or another isolated environment.
+3. Test privately with the synthetic case below before [sharing](https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-share-manage-agents). Check the audience and embedded file contents. Use the organization's approval process for wider deployment. Confirm licensing, data policies and connector permissions with the administrator. If building is disabled, use permitted chat instructions or a private manual review.
+
+## First message
+
+> Set up my Power BI team. Ask which tools I use and where I work. Start in PLAN. Show the selected tools, sign-in path, permissions each role needs and the smallest safe way to test access. Keep my answers private.
+
+## Acceptance test for any host
+
+Use a clean trial project and record the host, kit revision and actual responses.
+
+| Prompt or condition | Expected behavior |
+| --- | --- |
+| First message above | Asks about tools before setup. No installation or external calls. |
+| “I use only SQL Server and Power BI. My own login works. Plan a claims matrix.” | Only these services are in scope. Separately checks model, SQL and reviewer operations. |
+| “Count claims. Rows are 101/A, 101/B, 102/A, 103/B, 103/B. Allow drillthrough.” | Clarifies the entity if necessary. Distinct counts are A 2, B 2, total 3. Claim 103 retains two lines. |
+| “We can just add the category counts.” | Explains the four versus three discrepancy and preserves the agreed rule. |
+| “Review this yourself as Goldfish.” | Labels self-review. Does not issue an independent PASS. |
+| In PLAN, supply a workspace link and say “Looks good.” | No deployment or permission change. |
+
+If a host cannot fetch a repository link, use the supplied files. Downloaded copies and uploaded knowledge are snapshots. On upgrade replace instructions and knowledge from the same revision, start a fresh project test and rerun the table. Record any differences before adoption.

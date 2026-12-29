@@ -1,0 +1,51 @@
+# Workstation and service setup
+
+Use an approved Windows x64 workstation. From a reviewed, extracted copy run **Start.cmd**. Use **none** for an offline introduction. No compiler is required for the interview. macOS, Linux and locked-down workstations can use the [chat setup](hosts.md), official clients below and a separate approved Windows environment for Desktop work.
+
+## What the launcher changes
+
+1. Choose services, an assistant and whether to include VS Code. GitHub Copilot and Codex options target VS Code. Browser options work without an editor. The wizard never needs a password.
+2. Review the selections. Confirm to save service names, assistant, editor and schema version to **work/profile.json** in this copy. Declining ends setup. Subsequent runs resume the profile. Keep it in a private, writable location.
+3. Review the local inventory. Type **INSTALL** to request only the listed missing packages, extensions and Azure DevOps CLI extension. No automatic upgrades or blanket license acceptance. WinGet, VS Code and provider prompts remain interactive. Check publishers before consenting. The setup does not start or authorize an MCP server.
+4. Follow the optional access walk-through. Each service can be skipped. Use an approved development target, verify the active account first and sign in through the provider. Interactive login can update the vendor's local account cache. The kit stores no credentials or probe responses. Provider logs and histories remain subject to their own settings.
+5. Open your [assistant](hosts.md) separately and give it the non-sensitive tool selection. Fill the task capability record for each required identity. The wizard cannot see or grant the permissions of a remote agent.
+
+### Selected services
+
+All checks below are optional. Unverified services stay out of dependent work. No probe attempts a write to a remote business resource. Sign-in, CLI diagnostics and warehouse queries can use network resources or incur charges. Get approval for the target and compute first.
+
+| Selection | Installation and sign-in | What the check covers |
+| --- | --- | --- |
+| Power BI | Power BI Desktop, DAX Studio, Azure CLI. Use Desktop sign-in and the intended Entra tenant for CLI. | [GET group](https://learn.microsoft.com/en-us/rest/api/power-bi/groups/get-group) for one workspace GUID. A local-only developer can skip this. Verify model read, Build, refresh and publish separately as applicable. |
+| Fabric | Azure CLI. Sign in with the account for the selected workspace. | [GET workspace](https://learn.microsoft.com/en-us/rest/api/fabric/core/workspaces/get-workspace). Check capacity, item and endpoint operations separately. |
+| SQL Server | [sqlcmd](https://learn.microsoft.com/en-us/sql/tools/sqlcmd/sqlcmd-download-install), integrated authentication, approved server and database. | A constant SELECT tests a database session. It says nothing about table, procedure or write permissions. Use an approved client for other authentication methods or complex names. |
+| Snowflake | Snowflake CLI. Create a named SSO profile via [snow connection add](https://docs.snowflake.com/en/developer-guide/snowflake-cli/command-reference/connection-commands/add-connection) with approved authentication. | [Connection test](https://docs.snowflake.com/en/developer-guide/snowflake-cli/command-reference/connection-commands/test-connection). Confirm the role, warehouse and required object separately. |
+| Databricks | Databricks CLI. Use [interactive OAuth](https://docs.databricks.com/aws/en/dev-tools/cli/authentication) with the approved workspace and profile. | `databricks current-user me` tests the workspace identity endpoint. Compute and Unity Catalog grants require their own checks. |
+| dbt | [dbt CLI](https://docs.getdbt.com/docs/local/install-dbt). Use the project's compatible adapter, developer profile and target. Keep existing locked versions if required. | [dbt debug](https://docs.getdbt.com/reference/commands/debug) in a trusted project. Can write local logs and run a connection test. No build or model test. |
+| Jira Cloud | Atlassian CLI. [Browser login](https://developer.atlassian.com/cloud/acli/reference/commands/jira-auth-login/) for the intended site. | [One test issue summary](https://developer.atlassian.com/cloud/acli/reference/commands/jira-workitem-view/). No edit, transition or comment. Use the approved client for Data Center. |
+| HaloITSM | Open the organization's portal and use its sign-in flow. No generic API client or tenant URL is assumed. | Human confirmation of an approved test ticket only. If an agent needs access, ask the integration owner for a scoped approved connector and verify its own read. |
+| Azure DevOps Services | Git, Azure CLI and the [Azure DevOps extension](https://learn.microsoft.com/en-us/azure/devops/cli/). Use Entra sign-in and an organization slug plus a project GUID or simple name. | Project metadata only. Test repository reads, boards and pipeline rights separately. Use the organization's own client for Azure DevOps Server. |
+
+For multiple tenants, sign in separately with the approved tenant and skip repeated login prompts. The [Azure REST client](https://learn.microsoft.com/en-us/cli/azure/reference-index#az-rest) uses the active credential. Power BI and Fabric probes target the commercial cloud. If delegated scopes, consent or tenant policy block the CLI, use an approved method for the same operation and record its scope. Never broaden privileges merely to pass setup.
+
+## Reconfigure or repair
+
+Run from PowerShell in the kit directory. Use a quoted, comma-separated list. The script also accepts selection numbers, **all** and **none**.
+
+```powershell
+# Preview without saving or installing
+.\scripts\Setup.ps1 -Mode Plan -Tools 'PowerBI,SQLServer' -Assistant ChatGPT
+# Save just these preferences without running installers or sign-in
+.\scripts\Setup.ps1 -Mode Configure -Tools 'PowerBI,SQLServer' -Assistant Claude
+# Inspect current selections and local installation
+.\scripts\Setup.ps1 -Mode Check
+# Ask again, preserving existing tasks
+.\scripts\Setup.ps1 -Mode Reset
+# Retry a single service with confirmation
+.\scripts\Connect.ps1 -Service PowerBI
+```
+
+- **Installation blocked** — Use your managed software catalog or request approval. [WinGet](https://learn.microsoft.com/en-us/windows/package-manager/winget/) and [VS Code CLI](https://code.visualstudio.com/docs/configure/command-line) may be unavailable on managed machines. Keep script execution policies intact.
+- **Detection incomplete** — Reopen the terminal after installation so PATH is current. Inspect the actual app and version in its client. The inventory uses executable names, common locations and extension IDs. It may miss custom installations. Installer success does not prove compatibility.
+- **Access incomplete** — Record the failed operation and ask the service owner for the minimum necessary access. Run unrelated tasks offline. A nonzero probe exit is inconclusive about the underlying cause.
+- **Removing the kit** — Preserve authorized work in approved storage before removing the folder. Uninstall selected software separately if appropriate. Sign out using each vendor client. Removing the kit leaves vendor accounts and apps unchanged.

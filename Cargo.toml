@@ -1,0 +1,13 @@
+[package]
+name = "pbi-team"
+version = "0.3.0"
+edition = "2021"
+rust-version = "1.90"
+publish = false
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
+opt-level = "s"

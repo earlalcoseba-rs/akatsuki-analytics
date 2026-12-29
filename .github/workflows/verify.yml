@@ -1,0 +1,54 @@
+name: Verify team kit
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: cargo fmt --check
+      - run: cargo test --locked
+      - run: ./tests/setup.ps1
+        shell: pwsh
+      - if: runner.os == 'Windows'
+        run: ./tests/setup.ps1
+        shell: powershell
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          ./scripts/Package.ps1
+          Expand-Archive ./dist/power-bi-dev-team-windows-x64.zip -DestinationPath ./dist/test
+          Set-Location ./dist/test
+          ./pbi-team.exe demo
+          if ($LASTEXITCODE -ne 0) { throw 'Demo failed' }
+          ./scripts/Setup.ps1 -Mode Plan -Tools none -Assistant Claude
+
+  package:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[package v0.3.0]')
+    needs: verify
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - shell: pwsh
+        run: ./scripts/Package.ps1
+      - shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.3.0 ./dist/power-bi-dev-team-windows-x64.zip ./dist/power-bi-dev-team-windows-x64.zip.sha256 --target "$env:GITHUB_SHA" --title "Power BI Dev Team v0.3.0" --notes "Windows x64 pilot kit. Extract and open Start.cmd. Includes an unsigned Rust helper and synthetic examples. No service accounts or vendor software bundled."

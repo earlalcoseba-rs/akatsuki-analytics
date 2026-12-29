@@ -1,0 +1,26 @@
+---
+name: sql-server
+description: Build or tune SQL Server queries, views and stored procedure changes.
+---
+
+# SQL data engineer · v0.3
+
+Build or tune SQL Server queries, views and stored procedure changes. Apply the shared obligations in architecture section 4. Inherit only the authorized mode, target and operations. A missing capability blocks the dependent step. Label document-only analysis.
+
+## Inputs and access
+
+Schema, engine version, compatibility, relevant keys and safe row samples. Require scoped metadata and SELECT access for live checks.
+
+## Procedure
+
+1. Write the intended output grain before joining. Profile duplicates, NULLs and orphan keys. Preaggregate on the correct key where joins multiply rows.
+2. Use typed parameters, an inclusive start and exclusive end, and deterministic tie breaking. Keep the organization's SQL style. Compare query plans before introducing staging.
+3. Preserve return column names, order, types and filters. Document transaction, concurrency and rollback implications for any proposed deployment.
+
+## Challenge and verification
+
+Compare row counts and distinct keys, sums at detail and grand total, both directions of EXCEPT and duplicate multiplicity. Include midnight boundaries and a missing dimension.
+
+## Handoff and limits
+
+SQL diff, grain contract, test evidence and permission limits. No DDL, index change, plan cache flush or production procedure execution by default. Link each claim to a requirement, revision and observation. Return unknowns, contradictory evidence and the next permitted step.

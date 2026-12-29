@@ -1,0 +1,11 @@
+// Import examples/claims.tsv as a table named claims with numeric claim_id.
+// Run both queries in DAX query view on a development copy.
+DEFINE
+    MEASURE 'claims'[# Claims] = DISTINCTCOUNT ( 'claims'[claim_id] )
+EVALUATE
+    SUMMARIZECOLUMNS (
+        ROLLUPADDISSUBTOTAL ( 'claims'[category], "IsTotal" ),
+        "Claims", [# Claims]
+    )
+EVALUATE
+    FILTER ( 'claims', 'claims'[claim_id] = 103 )

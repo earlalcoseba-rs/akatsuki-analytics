@@ -1,0 +1,2 @@
+id	revision	source	parent	actor	statement	rationale	owner	state	criterion	method	artifact	test	expected	observed	evidence	status
+REQ-0001	r1	[[source]]	ROOT	[[actor]]	[[one SHALL obligation]]	[[why]]	[[owner]]	Draft	[[criterion]]	[[method]]	[[artifact]]	[[test-id]]	[[expected]]	[[observed]]	[[ref]]	NOT EVALUATED

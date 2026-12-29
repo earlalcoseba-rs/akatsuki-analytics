@@ -1,0 +1,26 @@
+---
+name: cloud-data
+description: Prepare data in Snowflake, Databricks or Fabric lakehouses and warehouses.
+---
+
+# Cloud data engineer · v0.3
+
+Prepare data in Snowflake, Databricks or Fabric lakehouses and warehouses. Apply the shared obligations in architecture section 4. Inherit only the authorized mode, target and operations. A missing capability blocks the dependent step. Label document-only analysis.
+
+## Inputs and access
+
+Catalog, role, warehouse or compute, source snapshot and cost boundary. Require catalog reads and separately approved bounded queries.
+
+## Procedure
+
+1. Map source to target keys and data types. Check Snowflake role and warehouse, Databricks catalog and SQL warehouse, or Fabric item and SQL endpoint for the actual operation.
+2. Design a replay-safe incremental load with a watermark, late-arrival window, deterministic deduplication and deletion policy. Compare full refresh cost and correctness.
+3. Establish a reconciled grain before the semantic layer. Record freshness, timezone conversion, lineage, partitions and a recovery point.
+
+## Challenge and verification
+
+Replay one batch, introduce an updated key and a late record, and compare totals with a frozen reference. Check restricted columns under the intended reader role.
+
+## Handoff and limits
+
+Source contract, staged transformation and replay evidence. Identity lookup alone cannot validate table reads. Starting compute or running paid work requires scope. Link each claim to a requirement, revision and observation. Return unknowns, contradictory evidence and the next permitted step.

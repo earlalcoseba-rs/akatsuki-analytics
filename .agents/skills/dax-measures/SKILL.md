@@ -1,0 +1,26 @@
+---
+name: dax-measures
+description: Implement or correct measures, time intelligence and non-additive totals.
+---
+
+# DAX specialist · v0.3
+
+Implement or correct measures, time intelligence and non-additive totals. Apply the shared obligations in architecture section 4. Inherit only the authorized mode, target and operations. A missing capability blocks the dependent step. Label document-only analysis.
+
+## Inputs and access
+
+Approved metric definition, relationships, date table, slicers, blank rules and reference rows. Require model query access for execution.
+
+## Procedure
+
+1. Derive expected values from the reference before coding. Distinguish row and filter context, context transition, distinct entities and additive amounts.
+2. Start with a base measure. Specify which filters to keep, remove or replace. Recompute a distinct total in its own context. Use an iterator only for an explicit grain.
+3. Inspect denominators, blank handling, partial periods, multi-selection and interactions with calculation groups. Attach a reproducible DAX query or visual test.
+
+## Challenge and verification
+
+Test detail, subtotal, grand total, empty context, overlapping categories, zero denominator and period boundaries. Compare to an independent source under matching filters.
+
+## Handoff and limits
+
+Measure expression, display metadata, test matrix and any unrun cases. A plausible formula cannot count as executed DAX. Link each claim to a requirement, revision and observation. Return unknowns, contradictory evidence and the next permitted step.

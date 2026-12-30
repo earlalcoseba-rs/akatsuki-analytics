@@ -14,8 +14,8 @@ Approved metric definition, relationships, date table, slicers, blank rules and 
 ## Procedure
 
 1. Derive expected values from the reference before coding. Distinguish row and filter context, context transition, distinct entities and additive amounts.
-2. Start with a base measure. Specify which filters to keep, remove or replace. Recompute a distinct total in its own context. Use an iterator only for an explicit grain.
-3. Inspect denominators, blank handling, partial periods, multi-selection and interactions with calculation groups. Attach a reproducible DAX query or visual test.
+2. Start with a base measure. Specify which filters to keep, remove or replace. Recompute a distinct total in its own context. Name the grain an iterator runs over.
+3. Inspect denominators, blank handling, partial periods, multi-selection and interactions with calculation groups. For an open period cut the prior year at the same day, taken from one model-wide date and not from each cell. In a DAX function use an EXPR parameter for anything it filters again, because VAL is fixed before the call. If ALL on one column still gives a low total, check slicers on other columns of that table. Attach a reproducible DAX query or visual test.
 4. Write the code in the DAX style from the private profile: line breaks, comma position, spacing, variable names and when to use variables. Without one, match the measures already in the model. A style change must leave results unchanged. Warn before using a formatter that would undo the style.
 
 ## Challenge and verification
@@ -24,7 +24,7 @@ Test detail, subtotal, grand total, empty context, overlapping categories, zero 
 
 ## Boundary
 
-Not for a correct but slow measure (`performance`), relationships and calculation group design (`semantic-model`) or an undecided definition (`business-analysis`).
+Not for a correct but slow measure (`performance`), relationships, calculation groups and their precedence (`semantic-model`, while the DAX inside an item belongs here) or an undecided definition (`business-analysis`).
 
 ## Handoff and limits
 

@@ -35,9 +35,9 @@ The starters passed offline tests with synthetic files. They have **not run agai
 
 This needs edit rights in the target workspace, and no administrator or pipeline.
 
-1. Save the project as PBIP and keep it in version control. Where Python is allowed, copy `check.py` from the starter files to a `pipeline` folder and run `python pipeline/check.py --base <last released commit>`. For a first release omit `--base`. Ignore its parameter.yml message on this route. Otherwise compare changed objects by hand and record that the check did not run.
+1. Save the project as PBIP and keep it in version control. Where Python is allowed, copy `check.py` from the starter files to a `pipeline` folder and run `python pipeline/check.py --base <last released commit>`. For a first release omit `--base`. Ignore the message that parameter.yml is missing. Bind a report that uses a published model to the production one before publishing, then ignore the message about it once the ID shown is the production model. Where Python is not allowed, compare changed objects by hand and record that the check did not run.
 2. Give the approver the commit or saved copy, change list, test results, target workspace and rollback copy. Wait for a written yes that names them.
-3. Open that exact version in Power BI Desktop. Set production connections, then publish to the named workspace.
+3. Stop if the target already holds this model and any table uses incremental refresh, because publishing from Desktop replaces its stored history. Use `bi-devops`. Otherwise open that exact version in Power BI Desktop. Set production connections, then publish to the named workspace.
 4. Finish the first-release checklist. Record who published, when and which version.
 
 ## Pipeline setup
@@ -72,7 +72,7 @@ Do this once per report repository. The [starter files](../templates/pipeline) a
 
 ### What the starter does and does not do
 
-- The build stops on a removed or renamed table, column, measure, role, row filter or page unless it is listed in `approved-removals.txt`. It also stops on a report that points to a missing model, a data or local file, a likely password, or a setting that is missing, unused or equal for both targets. It cannot judge numbers, layout or a changed filter expression.
+- The build stops on a removed or renamed table, column, measure, role, row filter or page unless it is listed in `approved-removals.txt`. It also stops on a report that points to a missing model, a data or local file, a likely password, or a setting that is missing, unused or equal for both targets. It stops on a report bound by connection unless a find_replace entry matches its model ID and has no item_type, item_name, file_path or is_regex. Reports that share one model across targets need another route. It cannot judge numbers, layout or a changed filter expression.
 - A production run stops before sign-in unless the platform confirms a required approver. A refused or unclear answer also stops it. This script is a second check. The platform settings above are the real lock, because anyone who can change the pipeline can change the script.
 - Deployment adds and updates models and reports. It never deletes. Remove leftovers by hand after separate approval.
 - It does not deploy databases, dataflows, gateways, permissions or schedules. Those stay on the checklist.
@@ -80,16 +80,17 @@ Do this once per report repository. The [starter files](../templates/pipeline) a
 
 ## First-release checklist
 
-Write a name in place of each role. The guide prepares the exact change and checks the result. The person who holds the permission makes the change. Any line without a name blocks the release. For a later release, check only lines that changed.
+Write a name in place of each role. The guide prepares the exact change and checks the result. The person who holds the permission makes the change. Any line without a name blocks the release. For a later release, check the lines that changed and always the app, refresh and reference-result lines.
 
 | Setting | Person | Guide | Done when |
 | --- | --- | --- | --- |
 | Views, tables and procedures exist in production | Database owner | `sql-server` or `cloud-data` | Objects match the reviewed script |
 | Gateway maps the production source | Gateway administrator | `platform-administration` | Connection test succeeds |
 | Source credentials are set on the model | Model owner, after choosing Take over if a pipeline created it | `platform-administration` | One manual refresh succeeds |
-| Members are assigned to RLS and OLS roles | Data owner approves, model owner assigns | `access-governance` | Allowed and refused test users behave as designed |
+| Members are assigned to RLS and OLS roles | Data owner approves, model owner or workspace administrator assigns | `access-governance` | Allowed and refused test users behave as designed |
 | Refresh schedule and failure alerts are set | Model owner | `platform-administration` | A scheduled run succeeds and the alert reaches someone |
 | Reference result and load time are repeated | Developer | `reconciliation`, `performance` | Both meet the agreed targets in production |
+| App is updated and new content is visible to the right audiences, if an app is used | App owner | `release-readiness` | A test reader sees the new version inside the app |
 | Audience has app or viewer access | Workspace administrator | `access-governance` | A test reader can open it and an outsider cannot |
 | Documents name this release | Developer | `documentation` | Links work for the audience |
 | Support owner accepts | Support owner | `platform-administration` | They know the alert route, source contacts and the way back |

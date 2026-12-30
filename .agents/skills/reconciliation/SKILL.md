@@ -13,9 +13,9 @@ Versioned rules, independently approved source, filters, snapshot and tolerance.
 
 ## Procedure
 
-1. Derive expected rows, keys, totals and invariants before seeing the author's numbers. Freeze that derivation and all filter settings.
-2. Compare sets and multiplicities in both directions. Trace a discrepancy from source through transformations, model, measure and visual. Preserve the earliest divergence.
-3. Classify missing evidence separately from incorrect behavior. Repeat corrected and adjacent cases for the exact revision. Document scope limitations.
+1. Derive expected rows, keys, totals and invariants before seeing the author's numbers. Freeze that derivation and all filter settings. Approved does not mean correct: check the reference query for a dropped last day, lost unmatched rows and time zone.
+2. A matching total is not a pass, because opposite errors cancel. Compare by key and group, with signs, and sets and multiplicities in both directions. Align case, trailing spaces and collation before a distinct count. Counts have zero tolerance, amounts the agreed one. Trace a discrepancy from source through transformations, model, measure and visual. Preserve the earliest divergence.
+3. Classify missing evidence separately from incorrect behavior. Repeat corrected and adjacent cases for the exact revision. With incremental refresh include old partitions. Document scope limitations.
 
 ## Challenge and verification
 

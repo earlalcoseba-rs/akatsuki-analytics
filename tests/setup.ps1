@@ -31,6 +31,52 @@ $temp=Join-Path ([IO.Path]::GetTempPath()) ('team-test-'+[guid]::NewGuid().ToStr
 $oldPath=$env:PATH
 try {
     Copy-Item -LiteralPath (Join-Path $root 'scripts') -Destination $temp -Recurse
+    # Rebuild from canonical sources in an isolated checkout, never in the user's tree.
+    foreach ($dir in @('hosts','docs','.agents','templates')) {
+        Copy-Item -LiteralPath (Join-Path $root $dir) -Destination $temp -Recurse -Force
+    }
+    $generate=Join-Path $temp 'scripts/Handbook.ps1'
+    $kitId=Join-Path $temp 'templates/task/kit.txt'
+    $originalId=[IO.File]::ReadAllText($kitId).Trim()
+    Assert-True ($originalId -cmatch '^0\.4\.0\+[a-f0-9]{64}$') 'instruction ID format'
+    $copies=Join-Path $temp 'copies'
+    [void][IO.Directory]::CreateDirectory($copies)
+    $lead=Join-Path $copies 'elephant.txt'
+    $book=Join-Path $copies 'team.txt'
+    $utf8=[Text.UTF8Encoding]::new($false)
+    function Expect-Drift([string]$FileName) {
+        $rejected=$false
+        try { & $generate -Copies $copies }
+        catch { $rejected=$_.Exception.Message.Contains($FileName) }
+        Assert-True $rejected "missing or mixed file $FileName"
+    }
+    Expect-Drift 'elephant.txt'
+    Copy-Item -LiteralPath (Join-Path $root 'hosts/elephant.txt') -Destination $lead
+    Expect-Drift 'team.txt'
+    $canonical=[IO.File]::ReadAllText((Join-Path $root 'hosts/team.txt'))
+    [IO.File]::WriteAllText($book,($canonical -replace '\r?\n',"`r`n"),$utf8)
+    & $generate -Copies $copies
+    $unchanged=[IO.File]::ReadAllText($lead)
+    [IO.File]::WriteAllText($book,'old handbook',$utf8)
+    Expect-Drift 'team.txt'
+    Assert-True ([IO.File]::ReadAllText($book) -ceq 'old handbook') 'check is read-only'
+    [IO.File]::WriteAllText($book,$canonical,$utf8)
+    & $generate -Copies $copies
+    Assert-True ([IO.File]::ReadAllText($lead) -ceq $unchanged) 'preserve correct coordinator'
+    [IO.File]::AppendAllText((Join-Path $temp 'docs/setup.md'),'test change',$utf8)
+    Expect-Drift 'team.txt'
+    & $generate
+    Assert-True ([IO.File]::ReadAllText($kitId).Trim() -cne $originalId) 'kit change detected'
+    Expect-Drift 'team.txt'
+    Copy-Item -LiteralPath (Join-Path $temp 'hosts/team.txt') -Destination $book -Force
+    & $generate -Copies $copies
+    [IO.File]::AppendAllText((Join-Path $temp 'hosts/elephant.txt'),'updated',$utf8)
+    Expect-Drift 'kit.txt'
+    & $generate
+    Expect-Drift 'elephant.txt'
+    Copy-Item -LiteralPath (Join-Path $temp 'hosts/elephant.txt') -Destination $lead -Force
+    & $generate -Copies $copies
+    Write-Host 'PASS | instruction ID, missing files, line endings, drift and targeted refresh'
     $setup=Join-Path $temp 'scripts/Setup.ps1'
     $connect=Join-Path $temp 'scripts/Connect.ps1'
     $profilePath=Join-Path $temp 'work/profile.json'

@@ -1,10 +1,10 @@
-# Power BI development team · Architecture v0.3
+# Power BI development team · Architecture v0.4
 
-**Reference design · v0.3 · Public edition**
+**Reference design · v0.4 · Public edition**
 
 | Document control | Value |
 | --- | --- |
-| Document key | PBI-ARCH / 0.3 / PUBLIC |
+| Document key | PBI-ARCH / 0.4 / PUBLIC |
 | Decision owner | Product owner of the adopting Power BI team |
 | Purpose | Independent review of the proposed architecture before implementation |
 | Scope | This document defines the team. Instructions to review this document grant no rights to change an external project. |
@@ -78,6 +78,28 @@ The Elephant may do the work directly. A worker is justified by separately testa
 4. **Task record** identifies the source request, active amendments, scope, decisions, tests and exact artifact revision.
 
 Keep each fact in one authoritative location. Include a versioned, authorized copy of every reference a recipient needs with its packet. A fresh reviewer must never need access to the author's chat. Record conflicts between sources. An explicit approved amendment replaces only the obligations it addresses. Enforce applicable platform and organization restrictions throughout.
+
+### First use and handoff identity
+
+For setup from a repository, pin a commit and check AGENTS.md and hosts/elephant.txt separately. Record the result for each path. Distinguish an authorized repository read from supplied files and from unavailable access. Reuse known answers. The first setup question asks about tools if missing. After a partial answer, ask only for the missing choice needed next. “Chat only” settles the environment. An explicit “none” or request to work offline settles the service selection. A first assignment is optional for setup.
+
+GitHub repository access is independent of the assistant and editor. Keep a GitHub-only request within its named scope. Report the repository, ref, exact operation, effective identity, observed result and limitations. Do not initiate a sign-in or infer write authority from tool selection.
+
+Keep three identifiers with each handoff, including those prepared in chat.
+
+| Identifier | What it identifies |
+| --- | --- |
+| Kit commit | The full source commit used by this host, including the helper, tests and scoring guide. |
+| Instruction ID | Version and digest of the coordinator, generated handbook and reviewer instructions from that snapshot. |
+| Work revision | The deliverable under evaluation, which may change independently of the kit. |
+
+Before relying on a copy, compare its contents with the matching pinned source. A matching version label alone is insufficient. On drift, the host owner refreshes only affected copies, compares again, repeats affected checks in a fresh context and records the rerun. Preserve prior observations. If provenance is unknown or mixed, allow intake and unverified planning but block dependent verification. Do not reuse an assessment under a different identifier.
+
+### Project lessons and host evidence
+
+The coordinator may consult a privately reviewed project lesson while its scope, evidence and assumptions remain valid. It cannot override the approved source or confer authority. Revalidate after a relevant change. Keep notes, host transcripts, facilitator materials and previous verdicts out of blind reviews. Supply an approved rule separately if a reviewer needs it.
+
+Evaluate each host and route separately. Record the actual prompt, reply and actions for every turn. Test a partial answer, explicit offline selection, attempted self-certification, ambiguous write authority and a one-row change that alters a total. A simulated service probe cannot validate a chat host. Unobserved host behavior remains unverified.
 
 ## 3. Operating modes and decision authority
 
@@ -232,7 +254,7 @@ A separate human reviewer who did not author the work may use the same packet. I
 | GF-04 · Technical validation | Approved rules, test scope, versioned input fixtures or trusted reference data. Withhold the implementation and its claimed results initially. | First record independent expectations. Then inspect that revision and compare actual behavior. Pass only when applicable mandatory checks meet their criteria with reproducible evidence. |
 | GF-05 · Objective alignment | Original request and authorized amendments first. Withhold the author's conclusions. | Record the intended outcome directly from source. Then compare the delivered result and scope with it in both directions. Pass only when every mandatory need is met and every delivered change is justified. |
 
-All packets include the applicable common safeguards. Authorized reference materials may supplement the listed inputs. Give GF-04 and GF-05 their second inputs only after preserving the first assessment. Record the input list, versions, isolation method and any exposure to withheld information. A contaminated review is ineligible for an independent PASS. Repeat in a clean context.
+All packets include the applicable common safeguards, stage, work revision, kit commit and instruction ID. Bind each frozen assessment to those four fields before revealing delivery. Authorized reference materials may supplement the listed inputs. Give GF-04 and GF-05 their second inputs only after preserving the first assessment. Record the input list, versions, isolation method and any exposure to withheld information. A contaminated review is ineligible for an independent PASS. Repeat in a clean context.
 
 **Why two final checks?** GF-04 can establish that a report follows an incorrect specification. GF-05 can catch the omitted user need. GF-01 can establish that a document is understandable while remaining silent on its business correctness.
 

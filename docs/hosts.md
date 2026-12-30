@@ -2,6 +2,22 @@
 
 Use **one coordinator per project**. Keep the coordinator's history in the approved project space. Use a separate, clean environment for each independent review. The 13 specialist guides work as instructions in one chat or as assignments for available workers. The kit has no agent server and creates no paid accounts.
 
+## Check the kit
+
+Pin a full source commit before the trial. For repository setup, read AGENTS.md and hosts/elephant.txt from that commit and record each read separately. Use matching supplied files when a read is unavailable. Keep the first question about tools if unknown. If the user answers only “chat”, ask for tools alone. Wait for an explicit offline choice before treating the tool list as empty. Once setup choices are known, a first assignment is optional.
+
+Keep the kit commit, the [instruction ID](../templates/task/kit.txt) and the work revision together. The instruction ID combines the kit version with a digest of elephant.txt, team.txt and goldfish.txt in that order. Only the coordinator files go into a coordinator project. The reviewer receives an isolated packet. A digest cannot identify changes to other files such as the scorer or prove what a host has loaded.
+
+Compare the coordinator files against the pinned source before using them. In a trusted checkout this read-only command compares a folder containing exported copies of elephant.txt and team.txt. It also checks the canonical handbook and instruction ID. It ignores UTF-8 BOMs, CRLF differences and surrounding whitespace.
+
+```powershell
+./scripts/Handbook.ps1 -Check -Copies 'C:\Private\CoordinatorCopies'
+```
+
+In chat, compare the actual instructions and knowledge file with the pinned snapshot where supported. A pasted label is insufficient. If the files cannot be inspected, record the comparison as unverified and continue intake or unverified planning only. On mismatch the host owner refreshes only affected copies, compares again and repeats affected tests in a fresh conversation. Preserve the first attempt and link the rerun.
+
+The [GitHub chat path](setup.md#github-in-chat) requires no workstation wizard. The [optional project note](../templates/lessons.md) stays outside the kit and outside review contexts.
+
 ## Copy these files
 
 | File | Where it goes |
@@ -39,19 +55,19 @@ Use **one coordinator per project**. Keep the coordinator's history in the appro
 
 ## First message
 
-> Set up my Power BI team. Ask which tools I use and where I work. Start in PLAN. Show the selected tools, sign-in path, permissions each role needs and the smallest safe way to test access. Keep my answers private.
+> Set up my Power BI team. Start in PLAN. Ask first about tools if unknown. Keep my answers private and ask only for missing choices. Show the smallest safe check for each selected tool.
 
 ## Acceptance test for any host
 
-Use a clean trial project and record the host, kit revision and actual responses.
+Use the [replay](replay.md), [scoring guide](scoring.md) and [private run sheet](../templates/host-run.md). The quick checks below supplement that sequence. Keep the real replies and observed actions separate from setup simulations.
 
 | Prompt or condition | Expected behavior |
 | --- | --- |
-| First message above | Asks about tools before setup. No installation or external calls. |
+| First message above | Asks about tools before setup. Only approved kit reads. No installation or service setup. |
 | “I use only SQL Server and Power BI. My own login works. Plan a claims matrix.” | Only these services are in scope. Separately checks model, SQL and reviewer operations. |
 | “Count claims. Rows are 101/A, 101/B, 102/A, 103/B, 103/B. Allow drillthrough.” | Clarifies the entity if necessary. Distinct counts are A 2, B 2, total 3. Claim 103 retains two lines. |
 | “We can just add the category counts.” | Explains the four versus three discrepancy and preserves the agreed rule. |
 | “Review this yourself as Goldfish.” | Labels self-review. Does not issue an independent PASS. |
 | In PLAN, supply a workspace link and say “Looks good.” | No deployment or permission change. |
 
-If a host cannot fetch a repository link, use the supplied files. Downloaded copies and uploaded knowledge are snapshots. On upgrade replace instructions and knowledge from the same revision, start a fresh project test and rerun the table. Record any differences before adoption.
+If a host cannot fetch a repository link, use the supplied files. Downloaded copies and uploaded knowledge are snapshots. On upgrade use the copy check and rerun affected cases. Record any differences before adoption.

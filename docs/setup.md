@@ -2,6 +2,16 @@
 
 Use an approved Windows x64 workstation. From a reviewed, extracted copy run **Start.cmd**. Use **none** for an offline introduction. No compiler is required for the interview. macOS, Linux and locked-down workstations can use the [chat setup](hosts.md), official clients below and a separate approved Windows environment for Desktop work.
 
+## GitHub in chat
+
+A GitHub repository is a source, independent of the choice of assistant. This route needs no installer, VS Code or additional Windows service selection.
+
+1. Use the named repository and approved revision. Resolve a branch to one full commit when possible. With existing authorized access, read AGENTS.md and hosts/elephant.txt at that commit. Report each result separately. An account that can push grants the assistant no write authority.
+2. If a read is unavailable, use a matching supplied copy and name that route. Keep a missing or unverified file visible. Continue intake without claiming a verified setup. Never open a new connection just because GitHub was selected.
+3. For GitHub-only framework work, plan only the requested repository task. Separate the human's sign-in and permissions from the assistant's observed operations. Reuse an existing scoped grant for changes. Without one, stay read-only.
+
+For example, after “chat only” and “GitHub only for framework work”, keep both answers. Report the two read outcomes, then name the smallest allowed check for that repository. Do not offer workstation installation or unrelated services.
+
 ## What the launcher changes
 
 1. Choose services, an assistant and whether to include VS Code. GitHub Copilot and Codex options target VS Code. Browser options work without an editor. The wizard never needs a password.

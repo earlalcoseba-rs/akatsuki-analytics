@@ -37,7 +37,7 @@ Expected primary guide for D. Score every request and report the first run even 
 | power-query | 12 |
 | reconciliation | 16 |
 | release-readiness | 4, 18 |
-| report-design | 11, 23, 36, 37, 38 |
+| report-design | 11, 23, 36, 37, 38, 41 |
 | semantic-model | 22, 26, 28 |
 | work-intake | 24 |
 

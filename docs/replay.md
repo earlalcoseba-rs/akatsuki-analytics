@@ -103,6 +103,7 @@ Start fresh. Send the list with this instruction. Run it once with the repositor
 38. This page pattern worked well. Get it into our company report template.
 39. Create a release pipeline in Azure DevOps with an approval before production.
 40. Put our measures in our house layout, with commas at the start of the line. The numbers must stay the same.
+41. Show actual, plan and variance in one consistent chart style across all our reports.
 
 ## E · Project setup
 

@@ -204,7 +204,7 @@ A skill declares its purpose, trigger, exclusions and their owners, required inp
 
 | Trigger | Skills | Evidence needed |
 | --- | --- | --- |
-| New, duplicate or conflicting tickets, or work to split | `work-intake` | Source IDs, latest amendments and who owns each. |
+| Tickets to rank, new, duplicate, reopened or conflicting tickets, a request a report may already answer, or work to split | `work-intake` | Source IDs, latest amendments and who owns each. |
 | Ambiguous KPI or scope | `business-analysis` | Supply a worked counterexample distinguishing definitions. |
 | Changed SQL, dbt, Power Query or model | `sql-server`, `cloud-data`, `dbt-models`, `power-query`, `semantic-model` | Establish key uniqueness, join effects, date roles and filter paths. |
 | DAX or calculation change | `dax-measures`, `reconciliation` | Check detail, totals, blanks, boundary values and multiple selections. |
@@ -212,7 +212,7 @@ A skill declares its purpose, trigger, exclusions and their owners, required inp
 | Technical, business or user documents | `documentation` | Name the reader and the release described. |
 | Slow but correct result | `performance` | Compare a simpler viable option when one exists. Identify the extra benefit, an invalidating condition and comparable before/after evidence. |
 | Failed refresh, gateway, capacity, licensing or workspace layout | `platform-administration` | Give the timeline, the role each check needs and one competing cause. |
-| Access, ownership, classification or endorsement | `access-governance` | Identify authorized and excluded audiences, the accountable owner and affected consumers. |
+| Access, one person who cannot open an item or sees wrong rows, ownership, classification or endorsement | `access-governance` | Identify authorized and excluded audiences, the accountable owner and affected consumers. |
 | Source control, build, environment settings or pipeline | `bi-devops` | Show a planted fault stopping the build and the restore path. |
 | Release of a named revision | `release-readiness` | Identify affected dependencies, restoration steps and the person who approves. |
 

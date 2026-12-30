@@ -156,7 +156,7 @@ def settings(text, project):
 def check(root, base=None):
     problems = []
     files = [f for f in git(root, "ls-files", "-z").split("\0") if f]
-    now, seen, project = Counter(), 0, []
+    now, seen, project, bound = Counter(), 0, [], []
     for f in files:
         if LOCAL_FILES.search(f):
             problems.append(f"{f} is a local or data file. Remove it from Git and add it to .gitignore")
@@ -175,7 +175,10 @@ def check(root, base=None):
                 now += objects(f, text)
             if f.endswith("definition.pbir"):
                 seen += 1
-                link = json.loads(text).get("datasetReference", {}).get("byPath")
+                reference = json.loads(text).get("datasetReference", {})
+                link = reference.get("byPath")
+                if not link:
+                    bound.append((f, json.dumps(reference.get("byConnection")), text))
                 if link and not (path.parent / link["path"] / "definition.pbism").resolve().is_file():
                     problems.append(f"{f} points to a model that is not here: {link['path']}")
         except (ValueError, KeyError, TypeError) as error:
@@ -186,10 +189,30 @@ def check(root, base=None):
     if not seen:
         problems.append("No PBIP report or model found. Save the project as PBIP and commit it")
     settings_file = Path(root) / "parameter.yml"
+    replaced = []
     if settings_file.is_file():
-        problems += settings(settings_file.read_text(encoding="utf-8-sig"), "\n".join(project))
+        values = settings_file.read_text(encoding="utf-8-sig")
+        problems += settings(values, "\n".join(project))
+        # A filtered or pattern entry may skip the report, so only a plain one counts.
+        for entry in re.split(r"(?m)^\s*- +(?=\w+:)", "\n".join(values.splitlines())):
+            found = re.search(r"(?m)^\s*find_value:(.*)$", entry)
+            if found and not re.search(r"(?m)^\s*(item_type|item_name|file_path|is_regex):", entry):
+                live = re.search(r"(?m)^\s*[\"']?(?:production|_ALL_)[\"']?:(.*)$", entry)
+                replaced.append((scalar(found.group(1)), scalar(live.group(1)) if live else ""))
     else:
         problems.append("parameter.yml is missing. Without it production may keep development connections")
+    for f, connection, text in bound:
+        # The deployment tool leaves this kind of link alone, so a test report could keep reading production.
+        model = re.search(r"(?:semanticmodelid=|pbiModelDatabaseName\W+)([0-9a-f-]{36})", connection, re.I)
+        # Apply the entries in order, as the tool does, and look at what production would get.
+        after = text
+        for old_value, new_value in replaced:
+            if old_value and new_value:
+                after = after.replace(old_value, new_value)
+        if not model:
+            problems.append(f"{f} is bound to a published model without a model ID. Save the report again in Power BI Desktop")
+        elif model.group(1).lower() in after.lower():
+            problems.append(f"{f} is bound to published model {model.group(1)}. Add a find_replace entry for that ID, without filters or patterns, giving the model of each target")
     if base:
         start = git(root, "merge-base", base, "HEAD").strip()
         old = Counter()

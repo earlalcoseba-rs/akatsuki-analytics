@@ -13,8 +13,8 @@ Schema, engine version, compatibility, relevant keys and safe row samples. Requi
 
 ## Procedure
 
-1. Write the intended output grain before joining. Profile duplicates, NULLs and orphan keys. Preaggregate on the correct key where joins multiply rows.
-2. Use typed parameters, an inclusive start and exclusive end, and deterministic tie breaking. Keep the organization's SQL style. Compare query plans before introducing staging.
+1. Write the intended output grain before joining. Profile duplicates, NULLs and orphan keys. Preaggregate on the correct key where joins multiply rows. After an outer join, filter the optional table in ON and count its non-null key, because COUNT(*) turns zero into one. Use NOT EXISTS where a NOT IN list could hold a NULL, and qualify every column in a subquery.
+2. Use typed parameters, an inclusive start and exclusive end, and deterministic tie breaking. When a supplied end date means that whole day, filter before the next day, never to 23:59:59.999. Write the window frame: the default repeats running totals on ties. Keep the organization's SQL style. Compare query plans before introducing staging. For optional filters SQL Server 2025 can keep separate plans for a NULL and a supplied value, but only at compatibility level 170.
 3. Preserve return column names, order, types and filters. Document transaction, concurrency and rollback implications for any proposed deployment. Give the database owner a reviewed script with its undo step, and list it on the release checklist. The report pipeline does not deploy databases.
 
 ## Challenge and verification

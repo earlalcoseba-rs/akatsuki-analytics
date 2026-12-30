@@ -4,7 +4,7 @@ Versions 0.4, 0.5 and 0.6 are available as source only. The latest packaged down
 
 ## 0.6.0 · 30 December 2026
 
-- **Name:** the project is now called Akatsuki Analytics. Role names and guide IDs stay the same.
+- **Name:** the project, repository and Windows package are now called Akatsuki Analytics (`akatsuki-analytics`). Role names and guide IDs stay the same.
 - **Coordinator:** looks for the real need behind a request, traces effects from source to reader, sorts extras into needed, separate or small, and proposes linked sub-tickets.
 - **Tickets:** ranks assigned work, checks whether a report already answers a request, follows up quiet testers and learns from reopened tickets.
 - **Guides:** all 16 gained checks against mistakes that raise no error. The less obvious rules are linked in [sources](docs/sources.md).

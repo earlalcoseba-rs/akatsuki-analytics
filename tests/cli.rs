@@ -244,10 +244,15 @@ fn accepts_power_query_brackets_and_powershell_text_files() {
     d.complete();
     d.write(
         "design.md",
-        "Keep Source[[Name],[Data]] and Source[[Name]].",
+        "Keep Source[[Name],[Data]], Source{0}[[Data]] and #\"Changed Type\"[[A]].",
     );
     d.run("packet BI-1 GF-01", 0);
-    for text in ["Owner: [[name]]", "half edited [[name"] {
+    for text in [
+        "Owner: [[name]]",
+        "_[[name]]_",
+        "\"[[name]]\"",
+        "half edited [[name\nSource[[A],[B]]",
+    ] {
         d.write("design.md", text);
         d.run("packet BI-1 GF-01", 2);
     }

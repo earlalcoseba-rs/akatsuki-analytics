@@ -208,7 +208,9 @@ try {
         [void][IO.Directory]::CreateDirectory($alone)
         $launcher=Join-Path $alone 'Start.cmd'
         Copy-Item -LiteralPath (Join-Path $root 'Start.cmd') -Destination $launcher
-        $started=Start-Process -FilePath $launcher -RedirectStandardInput 'NUL' -RedirectStandardOutput (Join-Path $temp 'start.log') -Wait -PassThru -WindowStyle Hidden
+        $empty=Join-Path $temp 'empty.txt'
+        [IO.File]::WriteAllText($empty,'')
+        $started=Start-Process -FilePath $launcher -RedirectStandardInput $empty -RedirectStandardOutput (Join-Path $temp 'start.log') -Wait -PassThru -WindowStyle Hidden
         Assert-True ($started.ExitCode -eq 1 -and [IO.File]::ReadAllText((Join-Path $temp 'start.log')) -match 'Extract the whole ZIP') 'launcher inside a ZIP'
     }
     Give @('1','3','y')

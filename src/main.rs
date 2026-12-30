@@ -6,12 +6,13 @@ use std::{
 };
 mod check;
 
-const HELP: &str = "pbi-team 0.3.0 | run from the kit folder
+const HELP: &str = "pbi-team 0.4.0 | run from the kit folder
   demo
   new TASK-ID
   packet TASK-ID GF-01|GF-02|GF-03|GF-04|GF-05 [--reveal]
   check TASK-ID [--tsv]    structural audit for the full G0-G5 route
 Only new writes files. A structural check cannot grant approval or release.";
+const KIT: &str = include_str!("../templates/task/kit.txt");
 const STAGES: [&str; 5] = ["GF-01", "GF-02", "GF-03", "GF-04", "GF-05"];
 macro_rules! templates {
     ($($name:literal),+) => { &[$(($name,include_str!(concat!("../templates/task/",$name)))),+] }
@@ -19,6 +20,8 @@ macro_rules! templates {
 const FILES: &[(&str, &str)] = templates!(
     "author.txt",
     "revision.txt",
+    "kit.txt",
+    "kit-revision.txt",
     "request.md",
     "design.md",
     "reference.md",
@@ -92,12 +95,22 @@ fn ready(dir: &Path, file: &str) -> io::Result<String> {
     }
     Ok(s)
 }
-fn expectation(dir: &Path, stage: &str, revision: &str) -> io::Result<String> {
+fn commit_id(s: &str) -> bool {
+    s.len() == 40 && s.bytes().all(|c| c.is_ascii_hexdigit()) && s != "0".repeat(40)
+}
+fn binding(stage: &str, commit: &str) -> String {
+    format!("{stage} | kit {commit} | instructions {}", KIT.trim())
+}
+fn expectation(dir: &Path, stage: &str, revision: &str, commit: &str) -> io::Result<String> {
     let file = format!("{stage}-expected.md");
     let s = ready(dir, &file)?;
-    if s.lines().next() != Some(revision) || !filled(&s.lines().skip(1).collect::<String>()) {
+    let mut lines = s.lines();
+    if lines.next() != Some(revision)
+        || lines.next() != Some(binding(stage, commit).as_str())
+        || !lines.any(filled)
+    {
         return Err(io::Error::other(format!(
-            "{file} needs the exact revision on line 1 and a frozen assessment below it"
+            "{file} needs the two exact header lines from the initial packet and a frozen assessment"
         )));
     }
     Ok(s)
@@ -107,6 +120,13 @@ fn packet(dir: &Path, stage: &str, reveal: bool) -> io::Result<String> {
     let rev = rev.trim();
     if !token(rev) {
         return Err(io::Error::other("invalid revision token"));
+    }
+    let source = ready(dir, "kit-revision.txt")?;
+    let commit = source.trim();
+    if !commit_id(commit) || ready(dir, "kit.txt")?.trim() != KIT.trim() {
+        return Err(io::Error::other(
+            "check kit-revision.txt and kit.txt against the pinned source before sharing",
+        ));
     }
     let files: &[&str] = match (stage, reveal) {
         ("GF-01" | "GF-03", false) => &["design.md"],
@@ -120,43 +140,52 @@ fn packet(dir: &Path, stage: &str, reveal: bool) -> io::Result<String> {
             ))
         }
     };
+    let identity = binding(stage, commit);
     let mut out = format!(
-        "{}\n# Assigned review {stage} | revision {rev}\n",
-        include_str!("../hosts/goldfish.txt")
+        "{}\n# Assigned review {identity} | revision {rev}\n",
+        include_str!("../hosts/goldfish.txt").replace("\r\n", "\n")
     );
     if reveal {
         out.push_str(&format!(
             "\n## Stage two | frozen independent assessment\n{}\n",
-            expectation(dir, stage, rev)?
+            expectation(dir, stage, rev, commit)?
         ));
     } else if matches!(stage, "GF-04" | "GF-05") {
-        out.push_str("\nStage one only. Start with the revision token alone on line 1. Return the independent assessment and stop.\n");
+        out.push_str(&format!(
+            "\nStage one only. Copy these first two lines, add your assessment and stop.\n{rev}\n{identity}\n"
+        ));
     }
     for file in files {
         out.push_str(&format!("\n## Input {file}\n{}\n", ready(dir, file)?))
     }
     Ok(out)
 }
-fn demo() -> io::Result<()> {
+fn summarize(rows: &str) -> io::Result<([usize; 3], Vec<&str>)> {
     let mut sets = [BTreeSet::new(), BTreeSet::new(), BTreeSet::new()];
     let mut detail = vec![];
-    for row in include_str!("../examples/claims.tsv").lines().skip(1) {
+    for row in rows.lines().skip(1) {
         let parts: Vec<_> = row.split('\t').collect();
         let [line, id, cat] = parts.as_slice() else {
             return Err(io::Error::other("invalid fixture"));
         };
-        sets[match *cat {
+        let category = match *cat {
             "A" => 0,
             "B" => 1,
             _ => return Err(io::Error::other("unknown category")),
-        }]
-        .insert(*id);
+        };
+        if id.trim().is_empty() {
+            continue;
+        }
+        sets[category].insert(*id);
         sets[2].insert(*id);
         if *id == "103" {
             detail.push(*line)
         }
     }
-    let counts = sets.map(|s| s.len());
+    Ok((sets.map(|s| s.len()), detail))
+}
+fn demo() -> io::Result<()> {
+    let (counts, detail) = summarize(include_str!("../examples/claims.tsv"))?;
     if counts != [2, 2, 3] || detail != ["4", "5"] {
         return Err(io::Error::other("fixture mismatch"));
     }
@@ -189,6 +218,31 @@ fn main() -> ExitCode {
         Err(e) => {
             eprintln!("Cannot complete: {e}");
             ExitCode::from(2)
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn counts_and_line_detail_change_independently() {
+        let rows = include_str!("../examples/claims.tsv").trim_end();
+        let disjoint = rows.replace("2\t101\tB", "2\t104\tB");
+        let blanks = format!("{rows}\n6\t\tB\n7\t   \tA");
+        let lost = rows.strip_suffix("\n5\t103\tB").unwrap();
+        let repeated = format!("{rows}\n6\t103\tB");
+        let added = format!("{rows}\n6\t104\tB");
+        for (input, counts, lines) in [
+            (rows, [2, 2, 3], vec!["4", "5"]),
+            (&disjoint, [2, 2, 4], vec!["4", "5"]),
+            (&blanks, [2, 2, 3], vec!["4", "5"]),
+            (lost, [2, 2, 3], vec!["4"]),
+            (&repeated, [2, 2, 3], vec!["4", "5", "6"]),
+            (&added, [2, 3, 4], vec!["4", "5"]),
+        ] {
+            assert_eq!(summarize(input).unwrap(), (counts, lines));
         }
     }
 }

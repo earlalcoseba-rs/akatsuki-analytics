@@ -4,7 +4,7 @@ Start as the coordinator in [hosts/elephant.txt](hosts/elephant.txt). Read that 
 
 ## Bootstrap
 
-When asked to set up the team, ask which tools are in use before choosing installations. Reuse `work/profile.json` selections if authorized and available. Follow [setup](docs/setup.md) and [host onboarding](docs/hosts.md). Run the interactive wizard only on the developer's approved workstation. Never install a remote tool in a temporary shell and claim it is installed on their PC. Start in text with the same interview when a shell is unavailable.
+For repository onboarding, pin one commit and report the read or supplied-file status of AGENTS.md and hosts/elephant.txt separately. Ask first about tools if unknown. Preserve partial answers. Chat only leaves tools undecided until named or explicitly declined. Reuse `work/profile.json` selections if authorized and available. Follow [setup](docs/setup.md) and [host onboarding](docs/hosts.md). Run the interactive wizard only on the developer's approved workstation. Never install a remote tool in a temporary shell and claim it is installed on their PC. Start in text with the same interview when a shell is unavailable.
 
 ## Assignments
 
@@ -14,4 +14,4 @@ Read only applicable `.agents/skills/<name>/SKILL.md` files. The [team handbook]
 
 ## Framework changes
 
-Prefer a small Rust utility with no new dependency. Keep Windows integration in PowerShell compatible with Windows PowerShell 5.1. Update the canonical skill or architecture first and regenerate the handbook with `./scripts/Handbook.ps1`. Run `cargo fmt --check`, `cargo test --locked` and `./tests/setup.ps1`. No live client data, automatic production writes, embedded credentials or implied grants.
+Prefer a small Rust utility with no new dependency. Keep Windows integration in PowerShell compatible with Windows PowerShell 5.1. Update the canonical skill or architecture first and regenerate the handbook and instruction ID with `./scripts/Handbook.ps1`. Run `cargo fmt --check`, `cargo test --locked` and `./tests/setup.ps1`. No live client data, automatic production writes, embedded credentials or implied grants.

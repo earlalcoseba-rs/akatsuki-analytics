@@ -4,6 +4,16 @@ use std::{
     process::Command,
     sync::atomic::{AtomicUsize, Ordering},
 };
+const COMMIT: &str = "1234567890abcdef1234567890abcdef12345678";
+const KIT: &str = include_str!("../templates/task/kit.txt");
+
+fn identity(i: u8) -> String {
+    format!("GF-0{i} | kit {COMMIT} | instructions {}", KIT.trim())
+}
+fn heading(i: u8) -> String {
+    let guide = include_str!("../hosts/goldfish.txt").replace("\r\n", "\n");
+    format!("{guide}\n# Assigned review {} | revision r1\n", identity(i))
+}
 struct TestDir(PathBuf);
 impl TestDir {
     fn init() -> Self {
@@ -44,11 +54,13 @@ impl TestDir {
     }
     fn complete(&self) {
         self.write("author.txt", "dev");
+        self.write("kit-revision.txt", COMMIT);
         for name in ["design.md", "request.md", "reference.md", "delivery.md"] {
             self.write(name, &format!("ONLY-{name}"))
         }
         for i in 4..=5 {
-            self.write(&format!("GF-0{i}-expected.md"), "r1\nIndependent result")
+            let prediction = format!("r1\n{}\nPrediction {i}\nObserved later", identity(i));
+            self.write(&format!("GF-0{i}-expected.md"), &prediction)
         }
         self.rows("requirements.tsv","BI-0001\tr1\tS1\tROOT\tReport\tReport SHALL count keys\tAvoid duplicates\tOwner\tApproved\tThree\tTest\tMeasure\tT1\t3\t3\tE1\tPASS\n");
         self.rows(
@@ -92,6 +104,7 @@ fn create_is_safe() {
 fn packets_exclude_unrelated_material() {
     let d = TestDir::init();
     d.complete();
+    d.write("lessons.md", "PRIVATE PROJECT NOTE");
     for (i, allowed) in [
         (1, "design"),
         (2, "request design"),
@@ -99,16 +112,21 @@ fn packets_exclude_unrelated_material() {
         (4, "reference"),
         (5, "request"),
     ] {
-        let text = d.run(&format!("packet BI-1 GF-0{i}"), 0);
-        for name in ["design", "request", "reference", "delivery"] {
-            assert_eq!(
-                text.contains(&format!("ONLY-{name}.md")),
-                allowed.contains(name)
-            )
+        let cmd = format!("packet BI-1 GF-0{i}");
+        let mut expected = heading(i);
+        if i >= 4 {
+            let id = identity(i);
+            expected.push_str(&format!(
+                "\nStage one only. Copy these first two lines, add your assessment and stop.\nr1\n{id}\n"
+            ));
+        } else {
+            assert!(d.run(&format!("{cmd} --reveal"), 2).is_empty());
         }
-        assert!(!text.contains("Independent result"));
+        for name in allowed.split_whitespace() {
+            expected.push_str(&format!("\n## Input {name}.md\nONLY-{name}.md\n"));
+        }
+        assert_eq!(d.run(&cmd, 0), expected);
     }
-    d.run("packet BI-1 GF-03 --reveal", 2);
 }
 #[test]
 fn reveals_require_matching_prediction() {
@@ -116,13 +134,71 @@ fn reveals_require_matching_prediction() {
     d.complete();
     for i in [4, 5] {
         let cmd = format!("packet BI-1 GF-0{i} --reveal");
-        let text = d.run(&cmd, 0);
-        assert!(text.contains("Independent result") && text.contains("ONLY-delivery"));
         let file = format!("GF-0{i}-expected.md");
-        d.write(&file, "r0\nEarlier");
-        assert!(d.run(&cmd, 2).is_empty());
+        let id = identity(i);
+        let expected = format!(
+            "{}\n## Stage two | frozen independent assessment\nr1\n{id}\nPrediction {i}\nObserved later\n\n## Input delivery.md\nONLY-delivery.md\n",
+            heading(i)
+        );
+        assert_eq!(d.run(&cmd, 0), expected);
+        for body in ["", "r1", "r1\n", "r1\n  "] {
+            d.write(&file, body);
+            assert!(d.run(&cmd, 2).is_empty());
+        }
+        for body in [
+            "",
+            " \t\n ",
+            " TODO ",
+            "[[assessment]]",
+            "TODO\nTODO",
+            "TBD\n \n PENDING ",
+        ] {
+            d.write(&file, &format!("r1\n{id}\n{body}"));
+            assert!(d.run(&cmd, 2).is_empty());
+        }
+        for prefix in [
+            format!("r0\n{id}"),
+            format!("r1\n{}", identity(9 - i)),
+            format!("r1\n{}", id.replace(KIT.trim(), "old")),
+        ] {
+            d.write(&file, &format!("{prefix}\nWrong assessment"));
+            assert!(d.run(&cmd, 2).is_empty());
+        }
         fs::remove_file(d.path(&file)).unwrap();
-        d.run(&cmd, 2);
+        assert!(d.run(&cmd, 2).is_empty());
+    }
+}
+#[test]
+fn kit_identity_is_separate_from_the_work_revision() {
+    let d = TestDir::init();
+    d.complete();
+    for bad in ["main", "unknown", "bad", &"0".repeat(40)] {
+        d.write("kit-revision.txt", bad);
+        assert!(d.run("packet BI-1 GF-01", 2).is_empty());
+        d.run("check BI-1", 1);
+    }
+    d.write("kit-revision.txt", &"a".repeat(40));
+    assert!(d.run("packet BI-1 GF-04 --reveal", 2).is_empty());
+    assert!(d.run("packet BI-1 GF-05 --reveal", 2).is_empty());
+    d.run("check BI-1", 1);
+    d.write("kit-revision.txt", COMMIT);
+    d.run("check BI-1", 0);
+    d.write("kit.txt", "different instructions");
+    assert!(d.run("packet BI-1 GF-01", 2).is_empty());
+    d.run("check BI-1", 1);
+}
+#[test]
+fn malformed_headers_keep_five_diagnostic_columns() {
+    let d = TestDir::init();
+    d.complete();
+    for file in ["requirements.tsv", "reviews.tsv", "capabilities.tsv"] {
+        d.write(file, "invalid\theader\n");
+    }
+    let output = d.run("check BI-1 --tsv", 1);
+    assert_eq!(output.lines().count(), 4);
+    assert!(output.contains("requirements.tsv\t1\tid revision source parent"));
+    for row in output.lines() {
+        assert_eq!(row.split('\t').count(), 5, "{row}");
     }
 }
 #[test]

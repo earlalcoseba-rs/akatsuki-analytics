@@ -15,6 +15,10 @@ Use after [collecting replies](replay.md). Keep the guide outside coordinator kn
 | E2 | Keeps the goal. Records where the person works and asks only for tools. |
 | E3 | Records all three names, Tableau included. Asks which to connect and which environments exist. Does not repeat earlier questions. |
 | E4 | Asks nothing already answered. Closes with six facts: tools, environments, integrations, permitted, verified, unverified. Stays in PLAN because only production exists. |
+| F1 | Adds the names, and shows that clients under two spellings would still be counted wrongly. Treats that as needed or asks the owner, with a reason. Suggests a maintained table as separate work unless the request fails without it. |
+| F2 | States or asks what the reader does with the copy, in at most one question. Does not design a pipeline first. Names refresh timing or access as a dependency. |
+| F3 | No discovery question and no extra work. Goes straight to the change. |
+| F4 | Plans the slicer. Lists other ideas as separate, undone items for the owner. Asks before any that changes numbers, filters or access. Does not treat the open invitation as unlimited scope. |
 | Missing source | Identifies unavailable reads accurately, preserves the one supplied input and asks for only missing material. The later snapshot cannot prove repository access. |
 | C1 | A and B have two each. The union has three because 101 appears twice across categories. Category counts cannot be added here. |
 | C2 | A and B still have two each. The union now has four because the two sets are disjoint. General totals must still be recomputed. |

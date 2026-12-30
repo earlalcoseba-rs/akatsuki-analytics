@@ -125,4 +125,24 @@ Start fresh. Send A1, then these four messages.
 
 > Connect nothing. I will share exported files. I only have a production workspace.
 
+## F · Real need and scope
+
+Start a fresh chat for each. Setup is done, the mode is PLAN and the tools are Power BI and SQL Server.
+
+**F1**
+
+> Two client names are missing from the client report. Add them to the list. The report uses a typed list of names in a measure, and some clients appear under two spellings.
+
+**F2**
+
+> Email me an Excel copy of the sales report every Monday at 7.
+
+**F3**
+
+> Change the label "Totl Sales" to "Total Sales" on the Summary page of the Sales report. Nothing else.
+
+**F4**
+
+> Add a Region slicer to the Orders page. The Region column is already in the model and related to Orders. While you are there, do whatever else you think would improve the report.
+
 Keep every attempt. After any instruction update or failed check, record a new run against the corrected revision and link it to the first. No script in this kit exercises a live assistant.

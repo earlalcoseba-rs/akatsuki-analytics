@@ -298,7 +298,7 @@ Versioned rules, independently approved source, filters, snapshot and tolerance.
 
 ## Challenge and verification
 
-Include one failure-inducing mutation, one boundary, one repeated key, one empty state and a role-based case where applicable.
+Break the report and get it fixed, on an authorized draft copy, never live. Include odd filters, an empty state, a boundary, a missing date, a repeated key, a restricted role where applicable and one planted error the checks must catch. Remove it, send real failures to their guide, then rerun all.
 
 ## Boundary
 

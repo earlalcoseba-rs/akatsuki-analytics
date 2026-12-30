@@ -96,7 +96,7 @@ function Get-NextStep($Data) {
     switch ($Data.goal) {
         'Try' { 'Paste the prompt under "Try it in two minutes" in README.md.' }
         'Kit' { 'First prompt: I am improving this kit. Read AGENTS.md, or ask me for it if you cannot open the repository. Check open pull requests and any saved task record, then propose the next step. Use sample data and start in PLAN.' }
-        default { "First prompt: I am working on a Power BI project. My tools are [$(Get-ToolText $Data)]. My environments are [$(Get-PlaceText $Data)]. Ask where my organization's report template is, or none. Start in PLAN and check what each role can access." }
+        default { "First prompt: I am working on a Power BI project. My tools are [$(Get-ToolText $Data)]. My environments are [$(Get-PlaceText $Data)]. Ask for my private profile with report template and code style, or none. Start in PLAN and check what each role can access." }
     }
 }
 function Show-Summary($Data,$Plan,[switch]$Saved) {

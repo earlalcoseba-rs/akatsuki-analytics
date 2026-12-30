@@ -73,7 +73,7 @@ The Elephant may do the work directly. A worker is justified by separately testa
 ### Knowledge and reuse
 
 1. **Universal rules** apply to every agent. Section 4 contains the complete proposed common baseline for this draft.
-2. **Organization profile** supplies the report template and its version, approved terminology, formatting, branding, data handling, permitted services and release controls.
+2. **Organization profile** supplies the report template and its version, approved terminology, formatting, branding, data handling, permitted services and release controls. It also holds the code style for SQL, DAX and Power Query. A developer's own style applies where the organization has none.
 3. **Project profile** supplies the source of truth, schema, metric definitions, report dependencies, storage mode, audience and environment.
 4. **Task record** identifies the source request, active amendments, scope, decisions, tests and exact artifact revision.
 

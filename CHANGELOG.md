@@ -32,4 +32,4 @@ Moving from 0.5 needs a fresh review record. See [moving from an earlier version
 
 ## 0.3.0 · 29 December 2026
 
-- Windows setup wizard and optional Rust helper, published as a [release](https://github.com/earlalcoseba-rs/power-bi-dev-team/releases/tag/v0.3.0).
+- Windows setup wizard and optional Rust helper, published as a [release](https://github.com/earlalcoseba-rs/akatsuki-analytics/releases/tag/v0.3.0).

@@ -1,10 +1,10 @@
-# Power BI Dev Team · v0.5
+# Power BI Dev Team · v0.6
 
 Set up a reusable Power BI team in ChatGPT, Claude or Copilot. One coordinator keeps the business request in view, specialist guides cover delivery, and a fresh reviewer challenges the result. Start with synthetic data or connect only the tools you use.
 
 **[Start in chat](docs/hosts.md)** · [From request to live report](docs/delivery.md) · [Run the host checks](docs/replay.md) · [Source ZIP](https://github.com/earlalcoseba-rs/power-bi-dev-team/archive/refs/heads/main.zip)
 
-Version 0.5 asks what you want to do before it asks about tools, adds guides for BI DevOps, platform administration and documentation, gives one route from request to GitHub or Azure DevOps deployment, and widens governance and report design. [Upgrading a task from an earlier version](docs/review.md#keep-the-kit-separate-from-the-work) requires a fresh review record.
+Version 0.6 looks for the real need behind a request, ranks assigned tickets, adds checks against silent mistakes to all 16 guides with their sources, comments the code it writes, and adds optional IBCS reporting and Confluence setup. [See all changes](CHANGELOG.md). [Upgrading a task from an earlier version](docs/review.md#keep-the-kit-separate-from-the-work) requires a fresh review record.
 
 **[Previous Windows x64 kit · v0.3.0](https://github.com/earlalcoseba-rs/power-bi-dev-team/releases/download/v0.3.0/power-bi-dev-team-windows-x64.zip)** · [Chat and enterprise setup](docs/hosts.md) · [Tools and access](docs/setup.md) · [Try a review](docs/review.md)
 
@@ -28,7 +28,7 @@ Create a ChatGPT or Claude Project, or configure an agent in Microsoft 365 Copil
 
 ### Windows workstation
 
-1. For v0.5, extract the source ZIP to a private folder and record its source commit. The optional v0.5 helper requires a source build. Review the scripts and open **Start.cmd** on an approved Windows x64 workstation.
+1. For v0.6, extract the source ZIP to a private folder and record its source commit. The optional v0.6 helper requires a source build. Review the scripts and open **Start.cmd** on an approved Windows x64 workstation.
 2. Choose a goal: try it with sample data, work on a Power BI project, or improve this kit. Only a project asks about tools, and naming a tool does not connect it. Type **?** for help. A summary appears before anything is saved. Installation and each service check are optional.
 3. Follow the displayed host instructions. For GitHub Copilot Enterprise, Codex or Claude Code, open the extracted folder in the approved client. Check the actual agent's access before depending on a tool.
 
@@ -55,7 +55,7 @@ Expect two claims in each category, three overall and both lines for claim 103. 
 | Keep refreshes, gateways, capacity and workspaces healthy | Platform administration |
 | Independently assess comprehension, design, readiness, technical results and business alignment | Goldfish, a fresh reviewer for each assignment |
 
-[Architecture v0.5](docs/architecture.md) is the proposed operating standard for this pilot. It maps all 48 original CORE identifiers and defines three authority levels, seven gates and five independent reviews. [Specialist guides](.agents/skills), with their [sources](docs/sources.md), and [private task templates](templates/task) implement the workflow. No agent runs continuously. Actual delegation, isolation and connector access depend on the host.
+[Architecture v0.6](docs/architecture.md) is the proposed operating standard for this pilot. It maps all 48 original CORE identifiers and defines three authority levels, seven gates and five independent reviews. [Specialist guides](.agents/skills), with their [sources](docs/sources.md), and [private task templates](templates/task) implement the workflow. No agent runs continuously. Actual delegation, isolation and connector access depend on the host.
 
 ## For developers
 

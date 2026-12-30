@@ -1,0 +1,27 @@
+# Changes
+
+Versions 0.5 and 0.6 are available as source. The latest packaged download is v0.3.0.
+
+## 0.6.0 · 30 December 2026
+
+- **Coordinator:** looks for the real need behind a request, traces effects from source to reader, sorts extras into needed, separate or small, and proposes linked sub-tickets.
+- **Tickets:** ranks assigned work, checks whether a report already answers a request, follows up quiet testers and learns from reopened tickets.
+- **Guides:** all 16 gained checks against mistakes that raise no error. The less obvious rules are linked in [sources](docs/sources.md).
+- **Code:** measures and queries carry comments that explain why, for the next person or AI agent.
+- **Setup:** Confluence is a separate choice beside Jira. [IBCS](docs/ibcs.md) reporting is optional.
+- **Starter pipeline:** stops on a report that would stay bound to its original published model in production.
+- **Release route:** adds the app update and protects stored incremental refresh history.
+- **Models:** [host onboarding](docs/hosts.md#choose-the-model) says which work needs the strongest one.
+
+Moving from 0.5 needs a fresh review record. See [moving from an earlier version](docs/review.md#keep-the-kit-separate-from-the-work).
+
+## 0.5.0 · 30 December 2026
+
+- Setup asks for the goal before it asks about tools.
+- New guides for BI DevOps, platform administration and documentation.
+- One route from request to GitHub or Azure DevOps deployment, with starter pipelines.
+- Wider governance and report design guides.
+
+## 0.3.0 · 29 December 2026
+
+- Windows setup wizard and optional Rust helper, published as a [release](https://github.com/earlalcoseba-rs/power-bi-dev-team/releases/tag/v0.3.0).

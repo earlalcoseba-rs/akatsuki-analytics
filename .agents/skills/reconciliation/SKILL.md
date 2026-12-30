@@ -19,7 +19,7 @@ Versioned rules, independently approved source, filters, snapshot and tolerance.
 
 ## Challenge and verification
 
-Include one failure-inducing mutation, one boundary, one repeated key, one empty state and a role-based case where applicable.
+Break the report and fix it, on a draft copy and never the live one. Try odd filter mixes, an empty selection, a boundary, a missing date, a repeated key, a restricted role and one planted error. Send each failure to its guide, then rerun every case.
 
 ## Boundary
 

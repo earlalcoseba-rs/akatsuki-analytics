@@ -8,6 +8,7 @@ Versions 0.4, 0.5 and 0.6 are available as source only. The latest packaged down
 - **Coordinator:** looks for the real need behind a request, traces effects from source to reader, sorts extras into needed, separate or small, and proposes linked sub-tickets.
 - **Tickets:** ranks assigned work, checks whether a report already answers a request, follows up quiet testers and learns from reopened tickets.
 - **Guides:** all 16 gained checks against mistakes that raise no error. The less obvious rules are linked in [sources](docs/sources.md).
+- **Testing:** the quality analyst tries to break a draft copy, has each failure fixed, then reruns every case.
 - **Code:** measures and queries carry comments that explain why, for the next person or AI agent.
 - **Setup:** Confluence is a separate choice beside Jira. [IBCS](docs/ibcs.md) reporting is optional.
 - **Starter pipeline:** stops on a report that would stay bound to its original published model in production.

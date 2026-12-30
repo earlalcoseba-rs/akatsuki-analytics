@@ -236,12 +236,13 @@ class Project(unittest.TestCase):
     def test_secrets_and_build_variables(self):
         model = "Claims.SemanticModel/definition/more.tmdl"
         for path, text in [(model, 'expression S = "Server=x;Password=Pa$$w0rd99;"\n'), (model, 'expression S = "x;Pwd=$tart1234;"\n'),
-                           (model, 'expression S = "https://x.example/f?sv=1&sig=abcdEFGH1234%2Babcdefgh"\n'), ("q.pq", 'Password="Hunter22x"\n'),
+                           (model, 'expression S = "https://x.example/f?sv=1&sig=abcdEFGH1234%2Babcdefgh"\n'), ("q.pq", 'Password="Hunter22x"\n'), ("x.yml", "password: Pa$$w0rd99\n"),
                            ("q.sql", "CREATE LOGIN x WITH PASSWORD = N'Hunter22x'\n")]:
             self.put(path, text)
             self.only("looks like a password")
             (self.root / path).unlink()
-        self.put("x.yml", "password: $(DbPassword)\nclient_secret: ${{ secrets.X }}\npwd: $DB_PASSWORD\n")
+        self.put("x.yml", "password: $(DbPassword)\nclient_secret: ${{ secrets.X }}\npwd: $DB_PASSWORD\nx: $[variables.pwd]\npassword: $[variables.x]\nbody = @{ client_secret = $clientSecret }\n- curl -d \"client_secret=$clientSecret\"\n")
+        self.put("login.sql", "CREATE LOGIN x WITH PASSWORD = '$(LoginPassword)';\n")
         self.put("q.sql", "SELECT 1 FROM a JOIN b ON a.password = b.password\n")
         self.put(model, "expression P = Password = Text.Upper(x)\n")
         self.assertEqual(self.problems(), [])

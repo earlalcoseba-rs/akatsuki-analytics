@@ -14,7 +14,7 @@ Versions 0.4, 0.5 and 0.6 are available as source only. The latest packaged down
 - **Setup:** Confluence is a separate choice beside Jira. [IBCS](docs/ibcs.md) reporting is optional.
 - **Starter pipeline:** stops on a report that would stay bound to its original published model in production.
 - **Release route:** adds the app update and protects stored incremental refresh history.
-- **Broken on purpose, then fixed:** the starter check catches more passwords, removed or inactive relationships, copied item IDs and merge conflicts. The Rust helper reads PowerShell text files and Power Query brackets. Setup explains a damaged profile, an unextracted ZIP and blocked scripts. The coordinator reports hidden instructions and pasted passwords.
+- **Broken on purpose, then fixed:** the starter check catches more passwords, removed or inactive relationships, copied item IDs and merge conflicts. The Rust helper reads PowerShell text files and Power Query double brackets. Setup explains a damaged profile, an unextracted ZIP and blocked scripts. The coordinator reports hidden instructions and pasted passwords.
 - **Models:** [host onboarding](docs/hosts.md#choose-the-model) says which work needs the strongest one.
 
 Moving from 0.5 needs a fresh review record. See [moving from an earlier version](docs/review.md#keep-the-kit-separate-from-the-work).

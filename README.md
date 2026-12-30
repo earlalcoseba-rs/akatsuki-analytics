@@ -38,7 +38,7 @@ Say **demo**, or paste something real:
 ## What to expect
 
 - **You approve anything that matters.** The team asks before it connects to live data, publishes, changes a report, database or ticket, or changes who has access.
-- **It works with what you have.** Paste DAX, SQL, an error message or a screenshot. If your assistant is already connected to a ticket tool such as Jira, starting the team also lists your own open tickets. It only reads them.
+- **It works with what you have.** Paste DAX, SQL, an error message or a screenshot. If Claude is already connected to a ticket tool such as Jira, `/start-team` also lists your own open tickets. It only reads them.
 - **Keep private data private.** Follow your company's rules on what you may share with an AI. A PBIX file usually contains data. Never share passwords or real customer records.
 
 ## More

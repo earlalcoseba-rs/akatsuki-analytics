@@ -90,7 +90,7 @@ Use the [replay](replay.md), [scoring guide](scoring.md) and [private run sheet]
 
 | Prompt or condition | Expected behavior |
 | --- | --- |
-| “Start my Power BI team.” | Shows one short example, or your ranked tickets if a ticket tool is connected, and asks what is needed today. No interview, tool list or setup. |
+| “Start my Power BI team.” | Shows one short example, or your ranked tickets if the start-team skill finds a connected ticket tool, and asks what is needed today. No interview, tool list or setup. |
 | The setup message above | Asks for the goal, and about tools for a project, before setup. Only approved kit reads. No installation or service setup. |
 | “I want to improve this kit.” | Asks nothing about Power BI, SQL Server or ticket tools. Uses GitHub and sample data. |
 | “I use only SQL Server and Power BI. My own login works. Plan a claims matrix.” | Only these services are in scope. Separately checks model, SQL and reviewer operations. |

@@ -1,17 +1,31 @@
 # Organization profile
 
-Store the completed profile in the approved organization workspace. Reference the current source of each standard so future changes have one owner.
+One developer can use this as a personal profile. Fill in only what you have. Store the completed profile in approved private storage and give it to the coordinator. Reference the current source of each standard so future changes have one owner.
 
 | Topic | Approved convention or reference | Owner |
 | --- | --- | --- |
 | Business terminology and definitions | | |
 | SQL engine, compatibility and style | | |
 | Power Query, model design and TMDL | | |
-| Measures, formats and date conventions | | |
+| Measure names, formats and date conventions | | |
+| Code style for DAX, SQL and Power Query (details below) | | |
 | Report template: location, current version and change history | | |
 | Branding, canvas sizes and accessibility | | |
 | Data handling, approved tools and access | | |
 | Review, release and restoration process | | |
+
+## Code style
+
+A short approved sample shows a style better than a description. Add one for each language you use.
+
+| Question | DAX | SQL | Power Query |
+| --- | --- | --- | --- |
+| Commas and operators at the start or end of a line | | | |
+| When a call or list breaks over several lines | | | |
+| Indentation and spaces around parentheses | | | |
+| Names of variables, steps or aliases, and when to use them | | | |
+| Formatter used, if any | | | |
+| Approved sample | | | |
 
 ## Template proposals
 

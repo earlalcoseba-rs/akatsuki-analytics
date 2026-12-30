@@ -130,10 +130,11 @@ Approved metric definition, relationships, date table, slicers, blank rules and 
 1. Derive expected values from the reference before coding. Distinguish row and filter context, context transition, distinct entities and additive amounts.
 2. Start with a base measure. Specify which filters to keep, remove or replace. Recompute a distinct total in its own context. Use an iterator only for an explicit grain.
 3. Inspect denominators, blank handling, partial periods, multi-selection and interactions with calculation groups. Attach a reproducible DAX query or visual test.
+4. Write the code in the DAX style from the private profile: line breaks, comma position, spacing, variable names and when to use variables. Without one, match the measures already in the model. A style change must leave results unchanged. Warn before using a formatter that would undo the style.
 
 ## Challenge and verification
 
-Test detail, subtotal, grand total, empty context, overlapping categories, zero denominator and period boundaries. Compare to an independent source under matching filters.
+Test detail, subtotal, grand total, empty context, overlapping categories, zero denominator and period boundaries. Read the final code once against that style. Compare to an independent source under matching filters.
 
 ## Boundary
 
@@ -263,7 +264,7 @@ M expressions, source metadata, locale, privacy levels, parameters and refresh c
 ## Procedure
 
 1. Trace each transformation to the required output type and grain. Move compatible filters and projections early. Inspect folding with available diagnostics.
-2. Declare locale and data types, handle missing fields deliberately and preserve errors for diagnosis. Keep secrets out of M and parameters.
+2. Declare locale and data types, handle missing fields deliberately and preserve errors for diagnosis. Keep secrets out of M and parameters. Keep the supplied code style.
 3. Check parameterized partitions and service gateway bindings separately from the author session. Identify privacy and refresh dependencies.
 
 ## Challenge and verification
@@ -514,7 +515,7 @@ The Elephant may do the work directly. A worker is justified by separately testa
 ### Knowledge and reuse
 
 1. **Universal rules** apply to every agent. Section 4 contains the complete proposed common baseline for this draft.
-2. **Organization profile** supplies the report template and its version, approved terminology, formatting, branding, data handling, permitted services and release controls.
+2. **Organization profile** supplies the report template and its version, approved terminology, formatting, branding, data handling, permitted services and release controls. It also holds the code style for SQL, DAX and Power Query. A developer's own style applies where the organization has none.
 3. **Project profile** supplies the source of truth, schema, metric definitions, report dependencies, storage mode, audience and environment.
 4. **Task record** identifies the source request, active amendments, scope, decisions, tests and exact artifact revision.
 

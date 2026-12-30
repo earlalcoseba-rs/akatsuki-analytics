@@ -37,6 +37,7 @@ If nothing is connected, use exported files. The team's planning, review and dra
 | --- | --- |
 | [elephant.txt](../hosts/elephant.txt) | Coordinator instructions. Open the file and copy the text. |
 | [team.txt](../hosts/team.txt) | Upload this one file to the coordinator. It contains the architecture, specialist guides and setup reference. |
+| Your completed [organization profile](../templates/organization.md), optional | Private coordinator knowledge. It holds your report template location and code style. Never commit it here. |
 | [goldfish.txt](../hosts/goldfish.txt) | Reviewer instructions only. Send with a single [review packet](review.md). The Rust packet command already includes it. |
 
 ### ChatGPT

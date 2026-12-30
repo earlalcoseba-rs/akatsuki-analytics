@@ -10,26 +10,26 @@
 | Scope | This document defines the team. Instructions to review this document grant no rights to change an external project. |
 | Evidence status | Architectural proposal. Check release notes and local test results separately. Independent validation is a per-assignment responsibility. |
 
-**Can a qualified reader explain the workflow, stopping conditions and completion evidence using this document alone?** That is the first review question. No other file is required for that comprehension test. This document contains no live project assignments or credentials.
+**Can a qualified reader explain the workflow, stopping conditions and completion evidence using this document alone?**
 
 ## 1. Design intent
 
 A Power BI developer should be able to take a business request from an initial question to a defensible report change, then hand the work to another person or AI session without losing the decisions that shaped it. A new organization should be able to adopt the same process by supplying its own standards, project facts and access.
 
-The framework covers business analysis, SQL and Power Query transformations, semantic modeling, DAX measures, report design, performance, testing and release preparation. DAX is Power BI’s calculation language. TMDL describes semantic model objects in text. A request can stop at any authorized stage. A planning request ends with a plan.
+The framework covers business analysis, SQL and Power Query transformations, semantic modeling, DAX measures, report design, performance, testing and release preparation. A request can stop at any authorized stage. A planning request ends with a plan.
 
 ### What success looks like
 
 | Design objective | Observable acceptance check |
 | --- | --- |
 | Reproducibility | A fresh reader can reconstruct the intended outcome, constraints, open decisions and next permitted action from the written handoff. |
-| Fidelity to the request | Each original obligation has a disposition. Each delivered change traces to an in-scope need or authorized amendment. |
+| Fidelity to the request | Each original obligation has a disposition. Each delivered change traces to an in-scope need, authorized amendment or listed extra that section 5 allows. |
 | Correctness | A separate reviewer can reproduce material results from independent evidence at the agreed grain and filter context. |
 | Controlled execution | An operation outside the authorized scope stays unexecuted even when the account has sufficient technical privileges. |
 | Proportionate effort | A formatting-only request can finish without a second agent. A change to a business definition cannot bypass independent review. |
 | Portability | A qualified person can review the design from plain text without installing any framework software. |
 
-This specification defines responsibilities, handoffs, decisions and evidence. It does not implement an agent runtime, provide a Power BI project, select a hosting vendor or authorize access to an organization. Performance gains and labor savings are hypotheses to test during a future pilot.
+This specification does not implement an agent runtime, provide a Power BI project, select a hosting vendor or authorize access to an organization.
 
 ### Full route for a material change
 
@@ -57,7 +57,7 @@ Arrows indicate sequencing and dependencies. Every GF review uses a new context.
 
 ## 2. Components and ownership
 
-The design separates the expertise needed for a task from the number of sessions needed to perform it. It uses two reusable agent configurations. A human can perform either role. Elephant and Goldfish describe how much prior context the participant receives. They imply no particular model, vendor or persistent memory service.
+The design separates the expertise needed for a task from the number of sessions needed to perform it. It uses two reusable agent configurations. A human can perform either role. Elephant and Goldfish describe how much prior context the participant receives.
 
 | Component | Owns | Boundary |
 | --- | --- | --- |
@@ -134,7 +134,7 @@ These are **proposals for review**. In requirement statements, SHALL is mandator
 
 ### Shared baseline · 21 obligations
 
-In this table, “agent” includes the Elephant, each worker and each Goldfish. The check column describes what an evaluator could inspect. No test result is implied.
+In this table, “agent” includes the Elephant, each worker and each Goldfish. The check column describes what an evaluator could inspect.
 
 | Stable ID | Proposed statement | Evidence or test |
 | --- | --- | --- |
@@ -166,9 +166,9 @@ Evidence may be observed, independently reproduced, inferred, assumed or unknown
 
 Every formal requirement record carries a stable ID, revision, actor, source and parent, statement, separate rationale, owner, acceptance criterion, verification method and lifecycle state. The verification record adds test ID, evaluated version, expected and observed outcome, evidence location, reviewer and status. Use inspection, analysis, demonstration or execution as appropriate to the claim.
 
-Preserve each ID when ownership changes. Never reuse a retired ID. Replace a materially different obligation with a linked successor. A proposed lifecycle is **Draft → Under review → Approved → Superseded or Retired**. A rejected proposal retains its history. Approval, verification and deployment are separate facts. No new permanent identifier convention is adopted here.
+Preserve each ID when ownership changes. Never reuse a retired ID. Replace a materially different obligation with a linked successor. A proposed lifecycle is **Draft → Under review → Approved → Superseded or Retired**. A rejected proposal retains its history. Approval, verification and deployment are separate facts.
 
-The original set of 48 CORE candidates is accounted for below. The ownership map records proposed moves. The behavior is specified within this document, with no prior register needed.
+The original set of 48 CORE candidates is accounted for below. The ownership map records proposed moves.
 
 | Proposed home or disposition | CORE suffixes | Responsibility or destination |
 | --- | --- | --- |
@@ -179,7 +179,7 @@ The original set of 48 CORE candidates is accounted for below. The ownership map
 | Environment | 0022, 0023, 0026, 0027, 0029 | Establish capability status, prevent escalation, protect checks and block unavailable operations |
 | Proposed consolidation | 0007, 0015, 0016, 0020, 0024, 0038, 0043, 0048 | Preserve these cases in successor checks before retirement |
 
-Proposed successors are 0007 → 0040, 0015 and 0016 → 0019, 0020 → 0021, 0024 → 0006/0022/0023, 0038 → ORC-0009 (Elephant distinguishes proposed from approved requirements), 0043 → 0006, and 0048 → 0008. No retirement takes effect in this draft.
+Proposed successors are 0007 → 0040, 0015 and 0016 → 0019, 0020 → 0021, 0024 → 0006/0022/0023, 0038 → ORC-0009 (Elephant distinguishes proposed from approved requirements), 0043 → 0006, and 0048 → 0008.
 
 ## 5. What the Elephant hands over
 
@@ -194,7 +194,7 @@ A recoverable design contains the information below. Combine items in one short 
 | Work and evidence | Exact artifact version, source snapshot, input selection, expected results, observations, test status, evidence references and limitations |
 | Recovery and delivery | Latest accepted version, changes since it, unresolved findings, decision owners, remaining checks, next permitted action, rollback and post-release checks when applicable |
 
-The Elephant distinguishes the requested outcome from the proposed method. An explicitly mandated method is a constraint. The Elephant maps each source obligation to its requirement, task, artifact, check and outcome. Follow that chain in reverse to detect unauthorized additions. Record a reason for any exclusion. A proposal and an approved change have separate states. At a handoff, freeze the versions, omit secrets, and carry forward unresolved issues. A new session rechecks current authority and access before relying on a prior record.
+The Elephant distinguishes the requested outcome from the proposed method. It may add only what the stated outcome fails without, or a display spelling or formatting fix inside the item being changed when extras are not excluded. It lists both and applies L2 to material or excluded additions. An explicitly mandated method is a constraint. The Elephant maps each source obligation to its requirement, task, artifact, check and outcome. Follow that chain in reverse to detect unauthorized additions. Record a reason for any exclusion. A proposal and an approved change have separate states. At a handoff, freeze the versions, omit secrets, and carry forward unresolved issues. A new session rechecks current authority and access before relying on a prior record.
 
 ### Selecting expertise
 
@@ -202,7 +202,7 @@ A skill declares its purpose, trigger, exclusions and their owners, required inp
 
 | Trigger | Skills | Evidence needed |
 | --- | --- | --- |
-| New, duplicate or conflicting tickets | `work-intake` | Source IDs, latest amendments and who owns each. |
+| New, duplicate or conflicting tickets, or work to split | `work-intake` | Source IDs, latest amendments and who owns each. |
 | Ambiguous KPI or scope | `business-analysis` | Supply a worked counterexample distinguishing definitions. |
 | Changed SQL, dbt, Power Query or model | `sql-server`, `cloud-data`, `dbt-models`, `power-query`, `semantic-model` | Establish key uniqueness, join effects, date roles and filter paths. |
 | DAX or calculation change | `dax-measures`, `reconciliation` | Check detail, totals, blanks, boundary values and multiple selections. |

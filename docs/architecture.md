@@ -1,10 +1,10 @@
-# Power BI development team · Architecture v0.5
+# Power BI development team · Architecture v0.6
 
-**Reference design · v0.5 · Public edition**
+**Reference design · v0.6 · Public edition**
 
 | Document control | Value |
 | --- | --- |
-| Document key | PBI-ARCH / 0.5 / PUBLIC |
+| Document key | PBI-ARCH / 0.6 / PUBLIC |
 | Decision owner | Product owner of the adopting Power BI team |
 | Purpose | Independent review of the proposed architecture before implementation |
 | Scope | This document defines the team. Instructions to review this document grant no rights to change an external project. |

@@ -198,6 +198,19 @@ try {
     $rejected=$false
     try { & $setup -Mode Check 6>$null } catch { $rejected=$true }
     Assert-True $rejected 'tampered profile'
+    [IO.File]::WriteAllText($profilePath,'{broken',$utf8)
+    $message=''
+    try { & $setup -Mode Check 6>$null } catch { $message=$_.Exception.Message }
+    Assert-True ($message -match 'Mode Reset') 'damaged profile names the repair'
+    if ($env:OS -eq 'Windows_NT') {
+        # Opening Start.cmd inside a ZIP gives Windows that one file only.
+        $alone=Join-Path $temp 'Kit (1) & copy'
+        [void][IO.Directory]::CreateDirectory($alone)
+        $launcher=Join-Path $alone 'Start.cmd'
+        Copy-Item -LiteralPath (Join-Path $root 'Start.cmd') -Destination $launcher
+        $started=Start-Process -FilePath $launcher -RedirectStandardInput 'NUL' -RedirectStandardOutput (Join-Path $temp 'start.log') -Wait -PassThru -WindowStyle Hidden
+        Assert-True ($started.ExitCode -eq 1 -and [IO.File]::ReadAllText((Join-Path $temp 'start.log')) -match 'Extract the whole ZIP') 'launcher inside a ZIP'
+    }
     Give @('1','3','y')
     & $setup -Mode Reset 6>$null
 

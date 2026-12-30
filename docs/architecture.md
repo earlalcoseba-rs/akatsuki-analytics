@@ -160,6 +160,8 @@ In this table, “agent” includes the Elephant, each worker and each Goldfish.
 | CORE-0045 | After a correction, the agent SHALL repeat the affected verification activities before claiming the correction verified. | Retest evidence covers the corrected version and affected regressions. |
 | CORE-0047 | The agent SHALL disclose known limits of the verification method. | A manual arithmetic check cannot establish a live DAX result. |
 
+Code an agent writes or changes follows “Comments in code” in section 5.
+
 Evidence may be observed, independently reproduced, inferred, assumed or unknown. A source observation identifies the artifact, revision and selection. An inference states its basis. Assumptions carry the unresolved condition. Unknowns stay open. Independent reproduction requires a separate evaluator and separately derived evidence.
 
 ### Requirement governance
@@ -218,12 +220,12 @@ For an architecture choice, compare a simpler viable option on the same terms. E
 
 ### Comments in code
 
-These rules cover DAX, SQL, Power Query and dbt. The next reader may be a person or AI agent with only the file.
+These rules cover DAX, SQL, Power Query and dbt. The next reader may be a person or AI agent with only the file. On code you create or change they are part of the change, not an extra. Leave other code alone.
 
 1. Say why, not what: the business rule, the reason for a filter, join or exclusion, and any line a newcomer might wrongly “fix”.
 2. Start code that is not self-evident with a short header: purpose, grain or filter behavior, and the ticket or requirement ID. In DAX keep it after the equals sign.
 3. Give each measure a Description in plain words: meaning, unit and main exclusions within the first 200 characters, the part Copilot reads. A simple measure needs nothing more.
-4. Change comments and descriptions in the same edit as the logic. Leave history to source control. In existing code, comment only what you change.
+4. Change comments and descriptions in the same edit as the logic. Leave history to source control.
 5. Never include credentials, personal data or client values.
 
 A comment that contradicts its code is a defect.
@@ -369,4 +371,4 @@ These references explain the design choices. The operational rules above are com
 - [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html) and [RFC 8174](https://www.rfc-editor.org/rfc/rfc8174.html) informed the uppercase vocabulary.
 - [Anthropic on skills and subagents](https://claude.com/resources/articles/skills-explained) informed the separation of expertise from execution.
 - [ECC](https://github.com/affaan-m/ECC), an MIT-licensed toolkit for coding agents, informed the automatic checks on skill files and published facts. Reviewed on 30 December 2026 at release 2.2.3 from its README, changelog and AGENTS.md, and from the [ecc.tools](https://ecc.tools/) home page. It was not installed. It needs Node.js, brings 329 mostly unrelated skills, and its automatic delegation, hooks and self-updating memory conflict with sections 2 to 4. No ECC code is included.
-- [Rust platform support](https://doc.rust-lang.org/rustc/platform-support.html), [Blood project overview](https://github.com/anomalyco/blood) and [Blood release notes](https://blood-lang.org/changelog) informed the tooling decision on 29 December 2026.
+- [Rust platform support](https://doc.rust-lang.org/rustc/platform-support.html) informed the tooling decision on 29 December 2026.

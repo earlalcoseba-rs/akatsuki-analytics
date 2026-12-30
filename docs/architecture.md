@@ -81,7 +81,9 @@ Keep each fact in one authoritative location. Include a versioned, authorized co
 
 ### First use and handoff identity
 
-For setup from a repository, pin a commit and check AGENTS.md and hosts/elephant.txt separately. Record the result for each path. Distinguish an authorized repository read from supplied files and from unavailable access. Reuse known answers. The first setup question asks for the goal if it is not evident: try the kit with sample data, work on a Power BI project, or improve the kit itself. The first needs no tools. The last needs only GitHub and sample data. For a project, ask which tools are used, including unlisted ones, which of them should be connected, and which environments exist. Using a tool is separate from connecting to it. After a partial answer, ask only for the missing choice needed next. “Chat only” settles where the person works. An explicit “none” or request to work offline settles the tool selection. A first assignment is optional for setup.
+Starting work needs no setup. The rest of this section is for someone who asks to install, connect or improve the kit.
+
+For setup from a repository, pin a commit and check AGENTS.md and hosts/elephant.txt separately. Record the result for each path. Distinguish an authorized repository read from supplied files and from unavailable access. The first question asks for the goal if it is not evident: try the kit with sample data, work on a Power BI project, or improve the kit itself. Only a project needs questions about tools. Ask which tools are used, including unlisted ones, which of them should be connected, and which environments exist. Using a tool is separate from connecting to it. After a partial answer, ask only for the missing choice needed next. “Chat only” settles where the person works. An explicit “none” settles the tool selection.
 
 Close setup with six facts: tools used, environments available, integrations the host supports, permitted operations, verified operations, and whatever is unavailable or unverified. Setup itself grants no operation.
 

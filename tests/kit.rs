@@ -121,10 +121,9 @@ fn release_version_agrees() {
             format!("Akatsuki Analytics v{full}\""),
         ),
         ("README.md", format!("# Akatsuki Analytics · v{short}\n")),
-        ("README.md", format!("[Architecture v{short}]")),
-        ("README.md", format!("\nVersion {short} ")),
-        ("README.md", format!("For v{short}, extract")),
-        ("README.md", format!("optional v{short} helper")),
+        ("docs/kit.md", format!("[Architecture v{short}]")),
+        ("docs/kit.md", format!("For v{short}, extract")),
+        ("docs/kit.md", format!("optional v{short} helper")),
         ("docs/architecture.md", format!("Architecture v{short}\n")),
         (
             "docs/architecture.md",
@@ -154,6 +153,30 @@ fn prompts_fit_the_smallest_host() {
     // Chat hosts read this whole file. The limit makes growth a decision, not an accident.
     let n = text("hosts/team.txt").len();
     assert!(n <= 92_000, "handbook budget exceeded: {n} bytes");
+}
+/// The first page and the ready-made skill must stay short enough to follow without thinking.
+#[test]
+fn starting_stays_effortless() {
+    let readme = text("README.md");
+    let words = readme.split_whitespace().count();
+    assert!(
+        words <= 400,
+        "README has {words} words. Move detail to docs/kit.md"
+    );
+    let first = section(&readme, "## Start in Claude", "\n## ");
+    let steps = first
+        .lines()
+        .filter(|l| l.starts_with(|c: char| c.is_ascii_digit()))
+        .count();
+    assert!(steps <= 3, "{steps} steps before the first result");
+    assert!(first.contains("raw/main/start/start-team.zip") && first.contains("/start-team"));
+    assert!(root().join("start/start-team.zip").is_file());
+    let skill = text("start/SKILL.md");
+    let head = section(&skill, "---\n", "\n---\n");
+    assert!(head.contains("name: start-team\n"));
+    let purpose = head.split_once("description: ").unwrap().1;
+    assert!(purpose.chars().count() <= 1024 && !purpose.contains(['<', '>', ':']));
+    assert!(skill.contains("## Always ask first"));
 }
 /// The anchor GitHub gives a heading.
 fn slug(heading: &str) -> String {

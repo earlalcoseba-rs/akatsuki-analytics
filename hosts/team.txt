@@ -129,8 +129,8 @@ Approved metric definition, relationships, date table, slicers, blank rules and 
 ## Procedure
 
 1. Derive expected values from the reference before coding. Distinguish row and filter context, context transition, distinct entities and additive amounts.
-2. Start with a base measure. Specify which filters to keep, remove or replace. Recompute a distinct total in its own context. Name the grain an iterator runs over.
-3. Inspect denominators, blank handling, partial periods, multi-selection and interactions with calculation groups. For an open period cut the prior year at the same day, taken from one model-wide date and not from each cell. In a DAX function use an EXPR parameter for anything it filters again, because VAL is fixed before the call. If ALL on one column still gives a low total, check slicers on other columns of that table. Attach a reproducible DAX query or visual test.
+2. Start with a base measure. Specify which filters to keep, remove or replace. Recompute a distinct total in its own context. Name the grain an iterator runs over. VALUES and ALL include the blank row that unmatched keys create. DISTINCT and a plain table name skip it, so iterating a dimension can miss those facts. DISTINCTCOUNT counts a blank. COUNTROWS of nothing is blank, not 0.
+3. Inspect denominators, blank handling, partial periods, dates missing from the date table when time intelligence is blank, multi-selection and interactions with calculation groups. For an open period cut the prior year at the same day, taken from one model-wide date and not from each cell. In a DAX function use an EXPR parameter for anything it filters again, because VAL is fixed before the call. If ALL on one column still gives a low total, check slicers on other columns of that table. Attach a reproducible DAX query or visual test.
 4. Write the code in the DAX style from the private profile: line breaks, comma position, spacing, variable names and when to use variables. Without one, match the measures already in the model. A style change must leave results unchanged. Warn before using a formatter that would undo the style.
 
 ## Challenge and verification
@@ -266,7 +266,7 @@ M expressions, source metadata, locale, privacy levels, parameters and refresh c
 ## Procedure
 
 1. Trace each transformation to the required output type and grain. Move compatible filters and projections early. Inspect folding with available diagnostics. After a native query, later steps fold only with `EnableFolding` on a connector that supports it.
-2. Declare locale and data types from the source contract, since types detected from the first rows can cut later decimals. Clean case and spaces in keys on both sides, because M compares case and the model does not. Never keep a latest row by sorting and then removing duplicates. Group by key with a tie breaker. Also handle missing fields deliberately and preserve errors for diagnosis. Keep secrets out of M and parameters. Keep the supplied code style.
+2. Declare locale and data types from the source contract, since types detected from the first rows can cut later decimals. Clean case and spaces in keys on both sides, because M compares case and the model does not. Never keep a latest row by sorting and then removing duplicates. Group by key with a tie breaker. Also handle missing fields deliberately and preserve errors for diagnosis. Joining text with null gives null, and `if` on null is an error. Keep secrets out of M and parameters. Keep the supplied code style.
 3. Incremental refresh never reloads rows older than its window, and Detect data changes only skips periods inside it. Size the window by how late a row can change or be deleted.
 4. Check parameterized partitions and service gateway bindings separately from the author session. Identify privacy and refresh dependencies.
 
@@ -824,8 +824,6 @@ A GitHub repository is a source, independent of the choice of assistant. This ro
 2. If a read is unavailable, use a matching supplied copy and name that route. Keep a missing or unverified file visible. Continue intake without claiming a verified setup. Never open a new connection just because GitHub was selected.
 3. For GitHub-only framework work, plan only the requested repository task. Separate the human's sign-in and permissions from the assistant's observed operations. Reuse an existing scoped grant for changes. Without one, stay read-only.
 
-For example, after “chat only” and “GitHub only for framework work”, keep both answers. Report the two read outcomes, then name the smallest allowed check for that repository. Do not offer workstation installation or unrelated services.
-
 ## What the launcher changes
 
 1. Answer two questions, or up to seven for a project. Type **?** at any of them for help.
@@ -840,7 +838,7 @@ Naming a tool does not connect it. Leave a tool unconnected to work from exporte
 
 2. Read the summary: your choices, what setup will look for, what it will not do, where it saves and the next step. Confirm to save it to **work/profile.json** in this copy. Declining changes nothing. Later runs show the saved choices and let you continue or change them. Keep the file in a private, writable location.
 3. Review the local inventory. Type **INSTALL** to request only the listed missing packages, extensions and Azure DevOps CLI extension. No automatic upgrades or blanket license acceptance. WinGet, VS Code and provider prompts remain interactive. Check publishers before consenting. The setup does not start or authorize an MCP server.
-4. Follow the optional access walk-through for the tools you chose to connect. Setup ends with six facts: tools, environments, integrations, permitted, verified and unverified. Each service can be skipped. Use an approved development target, verify the active account first and sign in through the provider. Interactive login can update the vendor's local account cache. The kit stores no credentials or probe responses. Provider logs and histories remain subject to their own settings.
+4. Follow the optional access walk-through for the tools you chose to connect. Setup ends with six facts: tools, environments, integrations, permitted, verified and unverified. Each service can be skipped. Use an approved development target, verify the active account first and sign in through the provider. Interactive login can update the vendor's local account cache. The kit stores no credentials or probe responses.
 5. Open your [assistant](hosts.md) separately and give it the non-sensitive tool selection. Fill the task capability record for each required identity.
 
 ### Selected services

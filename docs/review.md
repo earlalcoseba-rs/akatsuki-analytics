@@ -30,7 +30,7 @@ A fresh human reviewer or an isolated assistant receives only [goldfish.txt](../
 | GF-02 critical review | Source and design | End this review |
 | GF-03 implementation readiness | Frozen design with scoped assignment, dependencies and tests | End this review |
 | GF-04 technical validation | Reference rules, fixtures and test scope | Exact delivery and test evidence |
-| GF-05 objective alignment | Original request and authorized amendments | Exact delivery and evidence |
+| GF-05 objective alignment | Original request and authorized amendments | Exact delivery, listed extras and evidence |
 
 For GF-04 and GF-05 save the independent reply as **GF-04-expected.md** or **GF-05-expected.md**. Preserve the first two lines printed after the stage-one instructions exactly. Line one is the work revision. Line two binds the stage, kit commit and instruction ID. The assessment starts on line three. Empty text and placeholders such as TODO are invalid. For a manual packet use the same header and compare it before the reveal. Use the corresponding second packet in the same isolated review session. Do not substitute an author's prediction for reviewer evidence. If isolation is unavailable, retain informal feedback and mark mandatory independent review BLOCKED.
 

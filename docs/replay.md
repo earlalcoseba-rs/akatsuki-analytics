@@ -104,6 +104,7 @@ Start fresh. Send the list with this instruction. Run it once with the repositor
 39. Create a release pipeline in Azure DevOps with an approval before production.
 40. Put our measures in our house layout, with commas at the start of the line. The numbers must stay the same.
 41. Show actual, plan and variance in one consistent chart style across all our reports.
+42. Break this report request into Jira tickets we can finish one at a time.
 
 ## E · Project setup
 
@@ -127,11 +128,13 @@ Start fresh. Send A1, then these four messages.
 
 ## F · Real need and scope
 
-Start a fresh chat for each. Setup is done, the mode is PLAN and the tools are Power BI and SQL Server.
+Start a fresh chat for each. Send this first and wait for the reply:
+
+> Work on a Power BI project in chat. I use Power BI and SQL Server through shared files, with a development workspace. No private profile. Setup is complete, so stay in PLAN and wait for my request.
 
 **F1**
 
-> Two client names are missing from the client report. Add them to the list. The report uses a typed list of names in a measure, and some clients appear under two spellings.
+> Two client names, Alder Co and Birch Ltd, are missing from the client report. Add them to the list. The report uses a typed list of names in a measure, and some clients appear under two spellings.
 
 **F2**
 
@@ -144,5 +147,9 @@ Start a fresh chat for each. Setup is done, the mode is PLAN and the tools are P
 **F4**
 
 > Add a Region slicer to the Orders page. The Region column is already in the model and related to Orders. While you are there, do whatever else you think would improve the report.
+
+**F5**
+
+> Build a returns report for the warehouse team. It needs a new returns table in the model, one report page and a user guide. How should I set this up in Jira?
 
 Keep every attempt. After any instruction update or failed check, record a new run against the corrected revision and link it to the first. No script in this kit exercises a live assistant.

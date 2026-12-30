@@ -2,6 +2,10 @@
 
 Use **one coordinator per project**. Keep the coordinator's history in the approved project space. Use a separate, clean environment for each independent review. The specialist guides work as instructions in one chat or as assignments for available workers. The kit has no agent server and creates no paid accounts.
 
+## Choose the model
+
+The kit names no model. Give the coordinator, definitions, DAX, model design, access and release decisions to the strongest model you may use. Give a smaller one bounded work with a check, such as formatting, inventories and first drafts of documents. On 18 synthetic requests on 30 December 2026 a small model met 79.5 of 90 points with these guides and 64.5 with the previous ones. A large one met 89.5 and 86.5. Those requests informed the guides. On nine others the small model met 42.5 and 42 of 45, so expect less gain on ordinary work. The small model still made 8 material errors on the 18 requests, against 10 before. The large one made none. A few sentences were corrected after this test. These are written answers scored by another AI session, not live Power BI results. The maintainer keeps the requests, answers and scores.
+
 ## Check the kit
 
 Pin a full source commit before the trial. For repository setup, read AGENTS.md and hosts/elephant.txt from that commit and record each read separately. Use matching supplied files when a read is unavailable. Ask for the goal first if unknown. For a project, if the user answers only “chat”, ask for tools next. Wait for an explicit offline choice before treating the tool list as empty. Once setup choices are known, a first assignment is optional.
@@ -36,7 +40,7 @@ If nothing is connected, use exported files. The team's planning, review and dra
 | File | Where it goes |
 | --- | --- |
 | [elephant.txt](../hosts/elephant.txt) | Coordinator instructions. Open the file and copy the text. |
-| [team.txt](../hosts/team.txt) | Upload this one file to the coordinator. It contains the architecture, specialist guides and setup reference. |
+| [team.txt](../hosts/team.txt) | Upload this one file to the coordinator. It contains the specialist guides, architecture rules, delivery route and setup reference. |
 | [ibcs.md](ibcs.md), only if you use IBCS | Upload to the coordinator beside team.txt. It holds the message, structure and chart rules with chart measures. |
 | Your completed [organization profile](../templates/organization.md), optional | Private coordinator knowledge. It holds your report template location and code style. Never commit it here. |
 | [goldfish.txt](../hosts/goldfish.txt) | Reviewer instructions only. Send with a single [review packet](review.md). The Rust packet command already includes it. |

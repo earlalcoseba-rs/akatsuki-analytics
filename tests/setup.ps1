@@ -257,6 +257,10 @@ try {
     $rejected=$false
     try { & $connect -Service PowerBI 6>$null } catch { $rejected=$true }
     Assert-True $rejected 'reject invalid workspace'
+    Give @('y','n','https://example.atlassian.net/wiki/pages/123456')
+    $rejected=$false
+    try { & $connect -Service Confluence 6>$null } catch { $rejected=$true }
+    Assert-True $rejected 'reject a page address in place of its number'
     Assert-True (@(Get-Content -LiteralPath $log).Count -eq 11) 'no call on invalid target'
     # A corrected connection must be usable after a failed attempt. End on the
     # verified retry so shell wrappers see its result instead of the test failure.

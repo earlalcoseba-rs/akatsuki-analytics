@@ -2,20 +2,20 @@
 
 A Power BI development team kit. Set up a reusable team in ChatGPT, Claude or Copilot. One coordinator keeps the business request in view, specialist guides cover delivery, and a fresh reviewer challenges the result. Start with synthetic data or connect only the tools you use.
 
-**[Start in chat](docs/hosts.md)** · [From request to live report](docs/delivery.md) · [Run the host checks](docs/replay.md) · [Source ZIP](https://github.com/earlalcoseba-rs/power-bi-dev-team/archive/refs/heads/main.zip)
+**[Start in chat](docs/hosts.md)** · [From request to live report](docs/delivery.md) · [Run the host checks](docs/replay.md) · [Source ZIP](https://github.com/earlalcoseba-rs/akatsuki-analytics/archive/refs/heads/main.zip)
 
 Version 0.6 looks for the real need behind a request, ranks assigned tickets, adds checks against silent mistakes to all 16 guides with their sources, comments the code it writes, and adds optional IBCS reporting and Confluence setup. [See all changes](CHANGELOG.md). [Upgrading a task from an earlier version](docs/review.md#keep-the-kit-separate-from-the-work) requires a fresh review record.
 
-**[Previous Windows x64 kit · v0.3.0](https://github.com/earlalcoseba-rs/power-bi-dev-team/releases/download/v0.3.0/power-bi-dev-team-windows-x64.zip)** · [Chat and enterprise setup](docs/hosts.md) · [Tools and access](docs/setup.md) · [Try a review](docs/review.md)
+**[Previous Windows x64 kit · v0.3.0](https://github.com/earlalcoseba-rs/akatsuki-analytics/releases/download/v0.3.0/power-bi-dev-team-windows-x64.zip)** · [Chat and enterprise setup](docs/hosts.md) · [Tools and access](docs/setup.md) · [Try a review](docs/review.md)
 
-[Release v0.3.0](https://github.com/earlalcoseba-rs/power-bi-dev-team/releases/tag/v0.3.0) includes the wizard and optional unsigned Rust helper. [SHA-256 checksum](https://github.com/earlalcoseba-rs/power-bi-dev-team/releases/download/v0.3.0/power-bi-dev-team-windows-x64.zip.sha256) · The previous executable uses the 0.3 packet format. Keep it with its matching files.
+[Release v0.3.0](https://github.com/earlalcoseba-rs/akatsuki-analytics/releases/tag/v0.3.0) includes the wizard and optional unsigned Rust helper. [SHA-256 checksum](https://github.com/earlalcoseba-rs/akatsuki-analytics/releases/download/v0.3.0/power-bi-dev-team-windows-x64.zip.sha256) · The previous executable uses the 0.3 packet format. Keep it with its matching files.
 
 ## Start with one link
 
 Give a developer this message to paste into an approved assistant that can read GitHub.
 
 ```text
-Set up my Power BI team from https://github.com/earlalcoseba-rs/power-bi-dev-team
+Set up my Power BI team from https://github.com/earlalcoseba-rs/akatsuki-analytics
 Read AGENTS.md and hosts/elephant.txt. Ask what I want to do first. For a project, ask which tools I use.
 Show the plan before installation or sign-in. Start in PLAN.
 ```

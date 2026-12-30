@@ -751,7 +751,7 @@ This needs edit rights in the target workspace, and no administrator or pipeline
 
 ## Pipeline setup
 
-Do this once per report repository. The [starter files](../templates/pipeline) are in the kit. In chat, the coordinator can fetch them when it can read the kit repository. Otherwise download the ZIP from github.com/earlalcoseba-rs/power-bi-dev-team. A coordinator without the files must say so and never rewrite them from memory.
+Do this once per report repository. The [starter files](../templates/pipeline) are in the kit. In chat, the coordinator can fetch them when it can read the kit repository. Otherwise download the ZIP from github.com/earlalcoseba-rs/akatsuki-analytics. A coordinator without the files must say so and never rewrite them from memory.
 
 1. Copy `check.py`, `approval.py`, `deploy.py` and `approved-removals.txt` to a `pipeline` folder in the report repository. Copy `parameter.yml` to its root.
 2. Put the PBIP folders in the same repository. Fill in every REPLACE_ME. Use the whole connection text, because the tool replaces that text everywhere, including table names. Never enter a password. Use a private repository.

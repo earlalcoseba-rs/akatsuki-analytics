@@ -29,11 +29,11 @@ try {
         }
         Copy-Item -LiteralPath $exe -Destination (Join-Path $stage 'pbi-team.exe')
         Add-Type -AssemblyName System.IO.Compression.FileSystem
-        $zip=Join-Path $out 'power-bi-dev-team-windows-x64.zip'
+        $zip=Join-Path $out 'akatsuki-analytics-windows-x64.zip'
         if (Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip }
         [IO.Compression.ZipFile]::CreateFromDirectory($stage,$zip)
         $hash=(Get-FileHash -Algorithm SHA256 -LiteralPath $zip).Hash
-        "$hash  power-bi-dev-team-windows-x64.zip" | Set-Content -Encoding ASCII -LiteralPath ($zip+'.sha256')
+        "$hash  akatsuki-analytics-windows-x64.zip" | Set-Content -Encoding ASCII -LiteralPath ($zip+'.sha256')
         Write-Host "Packaged $zip | SHA256 $hash"
     } finally { Remove-Item -LiteralPath $stage -Recurse -Force }
 } finally { Pop-Location }

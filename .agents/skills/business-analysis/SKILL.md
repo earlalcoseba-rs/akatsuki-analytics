@@ -1,11 +1,11 @@
 ---
 name: business-analysis
-description: Turn a request or revision into independently testable requirements.
+description: Turn a request into testable requirements, or settle a disputed business definition with its owner.
 ---
 
-# Business analyst · v0.3
+# Business analyst
 
-Turn a request or revision into independently testable requirements. Apply the shared obligations in architecture section 4. Inherit only the authorized mode, target and operations. A missing capability blocks the dependent step. Label document-only analysis.
+Turn a request into testable requirements, or settle a disputed business definition with its owner. Apply the shared obligations in architecture section 4. Inherit only the authorized mode, target and operations. A missing capability blocks the dependent step. Label document-only analysis.
 
 ## Inputs and access
 
@@ -15,11 +15,16 @@ The original wording, owner, approved amendments and examples. Use supplied text
 
 1. Identify the decision, current pain and measurable outcome. Separate the proposed solution from the actual constraint.
 2. For each metric fix the grain, identifier, qualifying event, period, timezone, exclusions, blanks, aggregation, drillthrough and security context. Show both answers for any ambiguity.
-3. Draft one actor and one testable SHALL per ID. Keep rationale separate. Record the source, parent, owner, version and decision state.
+3. Record the load-time and refresh targets, the accepted tolerance against the reference and who approves the result. If access depends on the person, record which source maps people to data and who maintains it. Leave an unanswered target open with its owner.
+4. Draft one actor and one testable SHALL per ID. Keep rationale separate. Record the source, parent, owner, version and decision state.
 
 ## Challenge and verification
 
 Use a case with repeated identifiers and a boundary date. Ask whether changes to exclusions alter existing totals. Verify the reverse map for additions.
+
+## Boundary
+
+Not for merging or tracking tickets across systems (`work-intake`), a glossary or guide built from agreed definitions (`documentation`), page layout (`report-design`) or who may see data (`access-governance`).
 
 ## Handoff and limits
 

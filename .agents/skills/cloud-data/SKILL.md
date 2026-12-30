@@ -3,7 +3,7 @@ name: cloud-data
 description: Prepare data in Snowflake, Databricks or Fabric lakehouses and warehouses.
 ---
 
-# Cloud data engineer · v0.3
+# Cloud data engineer
 
 Prepare data in Snowflake, Databricks or Fabric lakehouses and warehouses. Apply the shared obligations in architecture section 4. Inherit only the authorized mode, target and operations. A missing capability blocks the dependent step. Label document-only analysis.
 
@@ -20,6 +20,10 @@ Catalog, role, warehouse or compute, source snapshot and cost boundary. Require 
 ## Challenge and verification
 
 Replay one batch, introduce an updated key and a late record, and compare totals with a frozen reference. Check restricted columns under the intended reader role.
+
+## Boundary
+
+Not for the SQL Server engine (`sql-server`), models managed by dbt (`dbt-models`) or Fabric capacity and licensing (`platform-administration`).
 
 ## Handoff and limits
 

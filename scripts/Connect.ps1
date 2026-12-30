@@ -3,7 +3,7 @@
 param([Parameter(Mandatory)][string]$Service)
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot 'Catalog.ps1')
-if ($Service -notin $Services.Keys) { throw 'Unknown service.' }
+if ($Service -notin $Services.Keys -or $Service -eq 'Other') { throw 'Unknown service.' }
 function Read-Field([string]$Prompt,[string]$Pattern='^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$') {
     $value=Read-Host $Prompt
     if ($value -cnotmatch $Pattern) { throw 'Invalid identifier. For other formats use your approved client.' }
@@ -14,11 +14,12 @@ function Invoke-Login([string[]]$Options) {
     & $exe @Options | Out-Host
     if ($LASTEXITCODE -ne 0) { throw 'Sign-in did not complete.' }
 }
-function Invoke-Probe([string[]]$Options,[string]$Operation) {
+function Invoke-Probe([string[]]$Options,[string]$Operation,[string]$Scope='local CLI identity only') {
     $ErrorActionPreference='Continue'
+    # Windows PowerShell can report failure when a working program writes a notice. Trust its exit code.
+    $global:LASTEXITCODE=-1
     & $exe @Options *> $null
-    $ran = $?
-    if ($ran -and $LASTEXITCODE -eq 0) { Write-Host "PROBE OK | $Service | $Operation | local CLI identity only" }
+    if ($LASTEXITCODE -eq 0) { Write-Output "PROBE OK | $Service | $Operation | $Scope" }
     else { Write-Warning "UNVERIFIED | $Service | $Operation | exit $LASTEXITCODE. Check account and target in the vendor client." }
 }
 Write-Host "$($Services[$Service])   /   use an approved test target. Check the active account first."
@@ -26,11 +27,11 @@ if ((Read-Host 'Start this access step? [y/N]') -ne 'y') { Write-Host "SKIPPED |
 if ($Service -eq 'HaloITSM') {
     Write-Host 'Use your approved HaloITSM portal and SSO. Open an authorized test ticket without editing it.'
     if ((Read-Host 'Could you read the intended test ticket? [y/N]') -eq 'y') {
-        Write-Host 'MANUAL | HaloITSM | human ticket view only. Agent access is UNVERIFIED.'
+        Write-Output 'MANUAL | HaloITSM | human ticket view only. Agent access is UNVERIFIED.'
     } else { Write-Warning 'UNVERIFIED | HaloITSM | ticket read' }
     return
 }
-$cli = @{PowerBI='az';Fabric='az';AzureDevOps='az';SQLServer='sqlcmd';Snowflake='snow';Databricks='databricks';dbt='dbt';Jira='acli'}[$Service]
+$cli = @{PowerBI='az';Fabric='az';AzureDevOps='az';SQLServer='sqlcmd';Snowflake='snow';Databricks='databricks';dbt='dbt';Jira='acli';GitHub='git'}[$Service]
 $exe=Find-Application $cli
 if (!$exe) { Write-Warning "UNAVAILABLE | $Service | $cli. Reopen setup after installation."; return }
 Write-Host "Using $exe"
@@ -78,6 +79,17 @@ switch ($Service) {
         if ((Read-Host 'Run dbt debug for that target? [y/N]') -ne 'y') { Write-Host 'SKIPPED | dbt'; return }
         Push-Location -LiteralPath $folder
         try { Invoke-Probe @('debug','--target',$target) 'development target debug' } finally { Pop-Location }
+    }
+    GitHub {
+        $repo=Read-Field 'Repository to read, as owner/name' '^[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]{1,100}$'
+        $quiet=@{GIT_TERMINAL_PROMPT='0';GCM_INTERACTIVE='never';GIT_ASKPASS=$null;SSH_ASKPASS=$null}
+        $saved=@{}
+        foreach ($key in $quiet.Keys) { $saved[$key]=[Environment]::GetEnvironmentVariable($key) }
+        try {
+            # Never open a sign-in window from a read check.
+            foreach ($key in $quiet.Keys) { [Environment]::SetEnvironmentVariable($key,$quiet[$key]) }
+            Invoke-Probe @('-c','core.askPass=','ls-remote','--heads',"https://github.com/$repo.git") 'branch names read' 'readable from this PC, account access not shown'
+        } finally { foreach ($key in $saved.Keys) { [Environment]::SetEnvironmentVariable($key,$saved[$key]) } }
     }
     Jira {
         Invoke-Login @('jira','auth','login','--web')

@@ -20,6 +20,7 @@ jobs:
           persist-credentials: false
       - run: cargo fmt --check
       - run: cargo test --locked
+      - run: python tests/pipeline.py
       - run: ./tests/setup.ps1
         shell: pwsh
       - if: runner.os == 'Windows'
@@ -36,7 +37,7 @@ jobs:
           ./scripts/Setup.ps1 -Mode Plan -Tools none -Assistant Claude
 
   package:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[package v0.4.0]')
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[package v0.5.0]')
     needs: verify
     runs-on: windows-latest
     permissions:
@@ -51,4 +52,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v0.4.0 ./dist/power-bi-dev-team-windows-x64.zip ./dist/power-bi-dev-team-windows-x64.zip.sha256 --target "$env:GITHUB_SHA" --title "Power BI Dev Team v0.4.0" --notes "Windows x64 pilot kit. Extract and open Start.cmd. Includes an unsigned Rust helper and synthetic examples. No service accounts or vendor software bundled."
+          gh release create v0.5.0 ./dist/power-bi-dev-team-windows-x64.zip ./dist/power-bi-dev-team-windows-x64.zip.sha256 --target "$env:GITHUB_SHA" --title "Power BI Dev Team v0.5.0" --notes "Windows x64 pilot kit. Extract and open Start.cmd. Includes an unsigned Rust helper and synthetic examples. No service accounts or vendor software bundled."

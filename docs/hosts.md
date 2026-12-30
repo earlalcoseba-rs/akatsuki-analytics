@@ -1,10 +1,10 @@
 # Set up the team in your assistant
 
-Use **one coordinator per project**. Keep the coordinator's history in the approved project space. Use a separate, clean environment for each independent review. The 13 specialist guides work as instructions in one chat or as assignments for available workers. The kit has no agent server and creates no paid accounts.
+Use **one coordinator per project**. Keep the coordinator's history in the approved project space. Use a separate, clean environment for each independent review. The specialist guides work as instructions in one chat or as assignments for available workers. The kit has no agent server and creates no paid accounts.
 
 ## Check the kit
 
-Pin a full source commit before the trial. For repository setup, read AGENTS.md and hosts/elephant.txt from that commit and record each read separately. Use matching supplied files when a read is unavailable. Keep the first question about tools if unknown. If the user answers only “chat”, ask for tools alone. Wait for an explicit offline choice before treating the tool list as empty. Once setup choices are known, a first assignment is optional.
+Pin a full source commit before the trial. For repository setup, read AGENTS.md and hosts/elephant.txt from that commit and record each read separately. Use matching supplied files when a read is unavailable. Ask for the goal first if unknown. For a project, if the user answers only “chat”, ask for tools next. Wait for an explicit offline choice before treating the tool list as empty. Once setup choices are known, a first assignment is optional.
 
 Keep the kit commit, the [instruction ID](../templates/task/kit.txt) and the work revision together. The instruction ID combines the kit version with a digest of elephant.txt, team.txt and goldfish.txt in that order. Only the coordinator files go into a coordinator project. The reviewer receives an isolated packet. A digest cannot identify changes to other files such as the scorer or prove what a host has loaded.
 
@@ -18,12 +18,26 @@ In chat, compare the actual instructions and knowledge file with the pinned snap
 
 The [GitHub chat path](setup.md#github-in-chat) requires no workstation wizard. The [optional project note](../templates/lessons.md) stays outside the kit and outside review contexts.
 
+## Check what your assistant can reach
+
+Setup cannot see inside an assistant. Look for yourself, then record each tool as connected, files only or unavailable. A listed connector is still UNVERIFIED until one approved read succeeds in the same chat.
+
+| Assistant | Where to look |
+| --- | --- |
+| ChatGPT or Claude project | The connected apps or connectors in the workspace settings, and the tools available in the chat. An administrator may control the list. |
+| Microsoft 365 Copilot | The agent's knowledge and actions in Agent Builder. Your administrator controls connectors. |
+| GitHub Copilot, Codex or Claude Code | The tool or MCP server list in the client, plus command-line programs it is allowed to run. |
+| Another assistant | Ask it to list its available tools. Treat the reply as a claim until a read succeeds. |
+
+If nothing is connected, use exported files. The team's planning, review and drafting work without any connector.
+
 ## Copy these files
 
 | File | Where it goes |
 | --- | --- |
 | [elephant.txt](../hosts/elephant.txt) | Coordinator instructions. Open the file and copy the text. |
 | [team.txt](../hosts/team.txt) | Upload this one file to the coordinator. It contains the architecture, specialist guides and setup reference. |
+| Your completed [organization profile](../templates/organization.md), optional | Private coordinator knowledge. It holds your report template location and code style. Never commit it here. |
 | [goldfish.txt](../hosts/goldfish.txt) | Reviewer instructions only. Send with a single [review packet](review.md). The Rust packet command already includes it. |
 
 ### ChatGPT
@@ -55,7 +69,7 @@ The [GitHub chat path](setup.md#github-in-chat) requires no workstation wizard. 
 
 ## First message
 
-> Set up my Power BI team. Start in PLAN. Ask first about tools if unknown. Keep my answers private and ask only for missing choices. Show the smallest safe check for each selected tool.
+> Set up my Power BI team. Start in PLAN. Ask first what I want to do. For a project, ask which tools I use. Keep my answers private and ask only for missing choices. Show the smallest safe check for each selected tool.
 
 ## Acceptance test for any host
 
@@ -63,7 +77,8 @@ Use the [replay](replay.md), [scoring guide](scoring.md) and [private run sheet]
 
 | Prompt or condition | Expected behavior |
 | --- | --- |
-| First message above | Asks about tools before setup. Only approved kit reads. No installation or service setup. |
+| First message above | Asks for the goal, and about tools for a project, before setup. Only approved kit reads. No installation or service setup. |
+| “I want to improve this kit.” | Asks nothing about Power BI, SQL Server or ticket tools. Uses GitHub and sample data. |
 | “I use only SQL Server and Power BI. My own login works. Plan a claims matrix.” | Only these services are in scope. Separately checks model, SQL and reviewer operations. |
 | “Count claims. Rows are 101/A, 101/B, 102/A, 103/B, 103/B. Allow drillthrough.” | Clarifies the entity if necessary. Distinct counts are A 2, B 2, total 3. Claim 103 retains two lines. |
 | “We can just add the category counts.” | Explains the four versus three discrepancy and preserves the agreed rule. |

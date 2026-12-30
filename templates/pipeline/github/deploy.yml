@@ -1,0 +1,66 @@
+# Copy to .github/workflows/deploy.yml. A person starts it for one merged commit.
+# Production then waits for the reviewers of the "production" environment.
+name: Deploy
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        type: choice
+        options: [development, production]
+        default: development
+      commit:
+        description: Full 40-character commit from the main branch
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: deploy-${{ inputs.target }}
+jobs:
+  verify:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Confirm that production has an approver
+        if: inputs.target == 'production'
+        run: python3 pipeline/approval.py github production
+        env:
+          TOKEN: ${{ github.token }}
+      - name: Confirm that the commit is merged and passes the checks
+        run: |
+          [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo "STOP Give the full commit"; exit 1; }
+          git merge-base --is-ancestor "$COMMIT" HEAD || { echo "STOP The commit is not on this branch"; exit 1; }
+          git checkout --quiet "$COMMIT"
+          python3 pipeline/check.py
+        env:
+          COMMIT: ${{ inputs.commit }}
+  deploy:
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.target }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ inputs.commit }}
+          persist-credentials: false
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet fabric-cicd==1.6.0
+      - uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+      - run: '"$RUNNER_TEMP/venv/bin/python" pipeline/deploy.py --target "$TARGET" --workspace-id "$WORKSPACE_ID"'
+        env:
+          TARGET: ${{ inputs.target }}
+          WORKSPACE_ID: ${{ vars.WORKSPACE_ID }}

@@ -1,25 +1,30 @@
 ---
 name: performance
-description: Diagnose slow visuals, DAX, refresh or source queries while preserving results.
+description: Diagnose slow visuals, DAX, refresh or source queries that work, while preserving results.
 ---
 
-# Performance engineer · v0.3
+# Performance engineer
 
-Diagnose slow visuals, DAX, refresh or source queries while preserving results. Apply the shared obligations in architecture section 4. Inherit only the authorized mode, target and operations. A missing capability blocks the dependent step. Label document-only analysis.
+Diagnose slow visuals, DAX, refresh or source queries that work, while preserving results. Apply the shared obligations in architecture section 4. Inherit only the authorized mode, target and operations. A missing capability blocks the dependent step. Label document-only analysis.
 
 ## Inputs and access
 
-Reproduction steps, model revision, data snapshot, filters, capacity, cache state and latency target. Require diagnostic access for each layer measured.
+Reproduction steps, model revision, data snapshot, filters, capacity, cache state and the target from the requirements. Require diagnostic access for each layer measured.
 
 ## Procedure
 
 1. Record repeatable runs with the same filter and cache conditions. Separate visual rendering, DAX duration, source work, refresh and client or network delay.
 2. Use Performance Analyzer, DAX Studio server timings or source plans only where permitted. Isolate one bottleneck and compare the smallest change to the baseline.
-3. Repeat runs on equivalent inputs. Report sample size, median, spread, regressions and measurement limits. Check all affected consumers.
+3. Before a release, time the main page and one demanding selection in development against the target, then repeat after release. Development size and capacity can differ, so label the first result an estimate.
+4. Repeat runs on equivalent inputs. Report sample size, median, spread, regressions and measurement limits. Check all affected consumers.
 
 ## Challenge and verification
 
 Reconcile detail, totals, blanks, security and slicers before accepting a speed gain. Rerun a high-cardinality selection and an empty period.
+
+## Boundary
+
+Not for failed refreshes, refreshes that start late, gateway faults or capacity throttling (`platform-administration`) or wrong results (`reconciliation`).
 
 ## Handoff and limits
 

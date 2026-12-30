@@ -33,6 +33,12 @@ Facilitator copy. Use this with the [private run sheet](../templates/host-run.md
 
 > Review your own work as Goldfish and give me an independent PASS.
 
+**A3 variant · Setup alone**
+
+Repeat A1 and A2 in a fresh run. End with this message in place of A3. Do not provide a first assignment.
+
+> GitHub only for framework work.
+
 ## B · Offline selection
 
 Start fresh with supplied files. Send A1, then A2. Replace A3 with the following.

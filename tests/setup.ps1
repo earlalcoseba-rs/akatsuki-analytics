@@ -9,11 +9,11 @@ foreach ($file in (Get-ChildItem -LiteralPath (Join-Path $root 'scripts') -Filte
     [void][System.Management.Automation.Language.Parser]::ParseFile($file.FullName,[ref]$null,[ref]$parseErrors)
     Assert-True (!$parseErrors) $file.Name
 }
-Assert-True ($Services.Count -eq 11 -and @($Services.Keys)[9] -eq 'GitHub' -and @($Services.Keys)[10] -eq 'Other') 'service order'
+Assert-True ($Services.Count -eq 12 -and @($Services.Keys)[10] -eq 'GitHub' -and @($Services.Keys)[11] -eq 'Other') 'service order'
 Assert-True ($HostsList.Count -eq $HostGuide.Count) 'host coverage'
 $keys=@($Services.Keys | Where-Object { $_ -ne 'Other' })
-for ($mask=0;$mask -lt 1024;$mask++) {
-    $selection=@(for ($i=0;$i -lt 10;$i++) { if ($mask -band (1 -shl $i)) { $keys[$i] } })
+for ($mask=0;$mask -lt 2048;$mask++) {
+    $selection=@(for ($i=0;$i -lt 11;$i++) { if ($mask -band (1 -shl $i)) { $keys[$i] } })
     $plan=Get-TeamPlan (New-Profile 'Project' $selection '' $selection @() 'ChatGPT' 'Existing')
     $expected=@(foreach ($s in $selection){$Packages[$s]})
     $expected=@($expected | Sort-Object -Unique)
@@ -21,9 +21,9 @@ for ($mask=0;$mask -lt 1024;$mask++) {
     Assert-True (!$plan.extensions.Count -and $plan.devops -eq ($selection -contains 'AzureDevOps')) "extension scope $mask"
 }
 Assert-True ((@(Get-Selection '1,3,1,SQLServer') -join ',') -eq 'PowerBI,SQLServer') 'selection deduplication'
-Assert-True ((Get-Selection '10,11') -join ',' -eq 'GitHub,Other') 'two-digit choices'
+Assert-True ((Get-Selection '11,12') -join ',' -eq 'GitHub,Other') 'two-digit choices'
 Assert-True ((Get-Selection all) -notcontains 'Other') 'all leaves out unnamed tools'
-foreach ($bad in @('0','-1','12','100','PowerBI;echo','all,none')) {
+foreach ($bad in @('0','-1','13','100','PowerBI;echo','all,none')) {
     $rejected=$false
     try { Get-Selection $bad } catch { $rejected=$true }
     Assert-True $rejected 'invalid selection'
@@ -119,7 +119,7 @@ try {
     $saved=Get-Saved | ConvertFrom-Json
     Assert-True ($saved.goal -eq 'Kit' -and ($saved.tools -join ',') -eq 'GitHub' -and !$saved.connect.Count -and $output -match 'improving this kit') 'kit goal'
     # Project keeps used, connected and unlisted tools apart. Blank tool answers ask again.
-    Give @('C','2','1','','1,3,10,11','bad;name','Tableau, Looker','4','2','3','n','y','n')
+    Give @('C','2','1','','1,3,11,12','bad;name','Tableau, Looker','4','2','3','n','y','n')
     $output=(& $setup *>&1 | Out-String -Width 4096)
     $saved=Get-Saved | ConvertFrom-Json
     Assert-True (!$wizardAnswers.Count -and ($saved.tools -join ',') -eq 'PowerBI,SQLServer,GitHub,Other' -and $saved.otherTool -eq 'Tableau, Looker') 'used tools'
@@ -163,7 +163,7 @@ try {
     # A connected project names what will be looked for. Enter at the connect question means none.
     $output=(& $setup -Mode Configure -Tools ' PowerBI , SQLServer ' -Connect SQLServer -Environments 'Production,LocalFiles' *>&1 | Out-String -Width 4096)
     Assert-True ($output -match 'Will look for  Microsoft\.Sqlcmd\. Missing ones are installed only if you type INSTALL' -and $output -match 'production, files on this PC') 'summary lists the plan'
-    Give @('C','2','1','1,11',' Tableau ','','1,2','y')
+    Give @('C','2','1','1,12',' Tableau ','','1,2','y')
     & $setup 6>$null
     $saved=Get-Saved | ConvertFrom-Json
     Assert-True (!$wizardAnswers.Count -and !$saved.connect.Count -and $saved.otherTool -ceq 'Tableau') 'enter connects nothing'
@@ -222,7 +222,7 @@ try {
     $answersByTool=@{
         PowerBI=@('n',$guid);Fabric=@('n',$guid);SQLServer=@('db\instance','sample')
         Snowflake=@('dev');Databricks=@('dev');dbt=@($temp,'dev','y')
-        Jira=@('n','DEMO-1');HaloITSM=@('y');AzureDevOps=@('n','example','sandbox');GitHub=@('example/kit')
+        Jira=@('n','DEMO-1');Confluence=@('n','123456');HaloITSM=@('y');AzureDevOps=@('n','example','sandbox');GitHub=@('example/kit')
     }
     foreach ($service in $keys) {
         Give @('y')
@@ -242,6 +242,7 @@ try {
         'current-user me --profile dev'
         'debug --target dev'
         'jira workitem view DEMO-1 --fields summary'
+        'confluence page view --id 123456'
         'devops project show --organization https://dev.azure.com/example --project sandbox --output none'
         '-c core.askPass= ls-remote --heads https://github.com/example/kit.git'
     )
@@ -256,7 +257,7 @@ try {
     $rejected=$false
     try { & $connect -Service PowerBI 6>$null } catch { $rejected=$true }
     Assert-True $rejected 'reject invalid workspace'
-    Assert-True (@(Get-Content -LiteralPath $log).Count -eq 10) 'no call on invalid target'
+    Assert-True (@(Get-Content -LiteralPath $log).Count -eq 11) 'no call on invalid target'
     # A corrected connection must be usable after a failed attempt. End on the
     # verified retry so shell wrappers see its result instead of the test failure.
     $env:TEAM_TEST_RESULT='0'
@@ -302,7 +303,7 @@ try {
         Assert-True ($calls -match '--install-extension GitHub.copilot-chat' -and $calls -match '--install-extension ms-mssql.mssql') 'selected extensions'
         Assert-True ($calls -notmatch 'install --id') 'skip existing apps'
     }
-    Write-Host 'PASS | 1024 tool subsets, 8 hosts, 3 goals, profile lifecycle and upgrade, 9 simulated probes and manual HaloITSM'
+    Write-Host 'PASS | 2048 tool subsets, 8 hosts, 3 goals, profile lifecycle and upgrade, 10 simulated probes and manual HaloITSM'
 } finally {
     $env:PATH=$oldPath
     $env:TEAM_TEST_RESULT=$null

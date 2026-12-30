@@ -87,7 +87,7 @@ function Test-Skill($Files) {
             $expected=$utf8.GetBytes((Read-Text $Files[$entry.FullName])+"`n")
             if ([Convert]::ToBase64String($buffer.ToArray()) -cne [Convert]::ToBase64String($expected)) { return $false }
         }
-    } finally { $zip.Dispose() }
+    } catch { return $false } finally { $zip.Dispose() }
     $true
 }
 function Write-Skill($Files) {

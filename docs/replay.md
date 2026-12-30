@@ -156,4 +156,8 @@ Start a fresh chat for each. Send this first and wait for the reply:
 
 > Show late orders on the Orders page. Late means shipped after the promised date. Do not touch the model. The model only holds the shipped date, and I am not sure the refresh account can read the table with the promised date.
 
+**F7**
+
+> Write a DAX measure, Active Clients, for DEMO-12. Count clients with at least one shipped order in the selected period. Leave out internal test clients, because their orders are used to check the warehouse system. The model has Orders[ClientID], Orders[ShippedDate], an active relationship from Orders[ShippedDate] to 'Date'[Date], an active one-to-many relationship from Client to Orders and Client[IsTest].
+
 Keep every attempt. After any instruction update or failed check, record a new run against the corrected revision and link it to the first. No script in this kit exercises a live assistant.

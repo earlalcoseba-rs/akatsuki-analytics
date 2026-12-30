@@ -25,6 +25,7 @@ A short approved sample shows a style better than a description. Add one for eac
 | When a call or list breaks over several lines | | | |
 | Indentation and spaces around parentheses | | | |
 | Names of variables, steps or aliases, and when to use them | | | |
+| Comment layout, header fields and language | | | |
 | Formatter used, if any | | | |
 | Approved sample | | | |
 

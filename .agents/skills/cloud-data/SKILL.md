@@ -15,7 +15,7 @@ Catalog, role, warehouse or compute, source snapshot and cost boundary. Require 
 
 1. Map source to target keys and data types. Check Snowflake role and warehouse, Databricks catalog and SQL warehouse, or Fabric item and SQL endpoint for the actual operation.
 2. Design a replay-safe incremental load with a watermark, late-arrival window, deterministic deduplication and deletion policy. Compare full refresh cost and correctness.
-3. Establish a reconciled grain before the semantic layer. Record freshness, timezone conversion, lineage, partitions and a recovery point.
+3. Establish a reconciled grain before the semantic layer. Record freshness, timezone conversion, lineage, partitions and a recovery point. Comment code as in architecture section 5.
 
 ## Challenge and verification
 

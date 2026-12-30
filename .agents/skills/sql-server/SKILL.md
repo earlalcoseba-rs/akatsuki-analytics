@@ -14,7 +14,7 @@ Schema, engine version, compatibility, relevant keys and safe row samples. Requi
 ## Procedure
 
 1. Write the intended output grain before joining. Profile duplicates, NULLs and orphan keys. Preaggregate on the correct key where joins multiply rows.
-2. Use typed parameters, an inclusive start and exclusive end, and deterministic tie breaking. Keep the organization's SQL style. Compare query plans before introducing staging.
+2. Use typed parameters, an inclusive start and exclusive end, and deterministic tie breaking. Keep the organization's SQL style. Comment code as in architecture section 5. Compare query plans before introducing staging.
 3. Preserve return column names, order, types and filters. Document transaction, concurrency and rollback implications for any proposed deployment. Give the database owner a reviewed script with its undo step, and list it on the release checklist. The report pipeline does not deploy databases.
 
 ## Challenge and verification

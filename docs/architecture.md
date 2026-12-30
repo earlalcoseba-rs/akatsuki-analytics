@@ -216,6 +216,18 @@ A skill declares its purpose, trigger, exclusions and their owners, required inp
 
 For an architecture choice, compare a simpler viable option on the same terms. Every technical author identifies applicable failure scenarios. The criteria for an architecture comparison stay the same across alternatives. The Elephant documents any reason to omit a credible alternative. The Goldfish may use the same skill version as the author while deriving its own evidence.
 
+### Comments in code
+
+These rules cover DAX, SQL, Power Query and dbt. The next reader may be a person or AI agent with only the file.
+
+1. Say why, not what: the business rule, the reason for a filter, join or exclusion, and any line a newcomer might wrongly “fix”.
+2. Start code that is not self-evident with a short header: purpose, grain or filter behavior, and the ticket or requirement ID. In DAX keep it after the equals sign.
+3. Give each measure a Description in plain words: meaning, unit and main exclusions within the first 200 characters, the part Copilot reads. A simple measure needs nothing more.
+4. Change comments and descriptions in the same edit as the logic. Leave history to source control. In existing code, comment only what you change.
+5. Never include credentials, personal data or client values.
+
+A comment that contradicts its code is a defect.
+
 ## 6. Execution environment and tool boundaries
 
 Before committing to a work plan, the Elephant inventories the capabilities needed by each assigned role, including the reviewer's independent data path. At each phase, resolve the required operations against the actual execution identity. Record the application, target, operation, identity or role, evidence, observation time and limitations. Reassess after a change to scope, identity, endpoint, tool version, permissions or evidence validity.
@@ -235,17 +247,11 @@ Use least privilege and approved identity controls. Keep secrets, credentials an
 
 ### Custom tooling decision
 
-**Rust is the language for custom framework utilities.** The starter pipelines are the exception. They use Python because Microsoft's fabric-cicd does, and run on the build machine. The primary target is Windows x64. Native MSVC builds and cross-compiled GNU builds must be distinguished in the build evidence. Rust lists this target in Tier 1 with host tools. Blood provides support for coding agents, but its published pre-alpha status and experimental Windows support increase replication risk. No comparative coding-agent performance result is assumed.
+**Rust is the language for custom framework utilities.** The starter pipelines are the exception. They use Python because Microsoft's fabric-cicd does, and run on the build machine. The primary target is Windows x64. Native MSVC builds and cross-compiled GNU builds must be distinguished in the build evidence. Rust lists this target in Tier 1 with host tools.
 
 The proposal keeps ordinary work in Markdown and uses native SQL, Power Query M, DAX and TMDL for their respective artifacts. A compiler is unnecessary for document review. No custom utility is required to adopt the written process. Existing authorized connectors retain responsibility for platform access and authentication.
 
-An example is a local checker for missing requirement links. The tool quality target includes a pinned stable toolchain, a dependency lockfile and small offline fixtures. Each diagnostic identifies the affected record, failed rule, expected value, observed value and the next check. Offer a readable message and a structured record from the same result. Distinguish a failed rule from a tool error. A missing file cannot count as a passing check. Keep a read-only check separate from an explicit change operation.
-
-### Evaluating a custom utility
-
-On the target machine, a clean build and a repeat build must pass the same fixtures. A valid reference passes. An unknown ID fails with the input location and offending ID. A corrected record passes on a focused rerun. A full rerun detects a separate regression. Record timings before setting any speed target.
-
-To assess how well the language serves coding agents, give a fresh coding session the failing fixture and its diagnostic, then check whether it fixes the intended record without weakening the rule or changing unrelated data. Compare time to a correct result, corrective attempts and unintended edits on identical tasks before claiming an advantage. A structural check alone cannot establish business correctness. Assess these checks separately on each supported machine.
+The tool quality target includes a pinned stable toolchain, a dependency lockfile and small offline fixtures. Each diagnostic identifies the affected record, failed rule, expected value, observed value and the next check. Offer a readable message and a structured record from the same result. Distinguish a failed rule from a tool error. A missing file cannot count as a passing check. Keep a read-only check separate from an explicit change operation.
 
 ## 7. The Goldfish protocol
 

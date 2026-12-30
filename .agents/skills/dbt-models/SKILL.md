@@ -14,7 +14,7 @@ Trusted project, adapter and version, target, dependency lock and source contrac
 ## Procedure
 
 1. Trace source, staging, intermediate and mart models with ref and source. Review macros and hooks before running project code.
-2. Document grain and tests for non-null, uniqueness, relationships and accepted values. Add a custom business reconciliation and an incremental lookback case.
+2. Document grain and tests for non-null, uniqueness, relationships and accepted values. Add a custom business reconciliation and an incremental lookback case. Comment code as in architecture section 5.
 3. Inspect the selected dependency set before an approved dev build. Compare compiled logic and downstream exposures. Retain only sanitized result evidence.
 
 ## Challenge and verification

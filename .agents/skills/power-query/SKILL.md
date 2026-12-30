@@ -14,7 +14,7 @@ M expressions, source metadata, locale, privacy levels, parameters and refresh c
 ## Procedure
 
 1. Trace each transformation to the required output type and grain. Move compatible filters and projections early. Inspect folding with available diagnostics.
-2. Declare locale and data types, handle missing fields deliberately and preserve errors for diagnosis. Keep secrets out of M and parameters. Keep the supplied code style.
+2. Declare locale and data types, handle missing fields deliberately and preserve errors for diagnosis. Keep secrets out of M and parameters. Keep the supplied code style. Comment code as in architecture section 5.
 3. Check parameterized partitions and service gateway bindings separately from the author session. Identify privacy and refresh dependencies.
 
 ## Challenge and verification

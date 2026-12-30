@@ -7,6 +7,7 @@ $Services = [ordered]@{
     'Databricks' = 'Databricks'
     'dbt'        = 'dbt'
     'Jira'       = 'Jira Cloud'
+    'Confluence' = 'Confluence Cloud'
     'HaloITSM'   = 'HaloITSM'
     'AzureDevOps'= 'Azure DevOps Services'
     'GitHub'     = 'GitHub'
@@ -55,13 +56,14 @@ $Packages = @{
     Databricks=@('Databricks.DatabricksCLI')
     dbt=@('dbtLabs.dbt')
     Jira=@('Atlassian.AtlassianCLI')
+    Confluence=@('Atlassian.AtlassianCLI')
     HaloITSM=@()
     AzureDevOps=@('Git.Git','Microsoft.AzureCLI')
     GitHub=@('Git.Git')
     Other=@()
 }
-# Programs that belong to one tool only. Shared programs such as az or git prove nothing.
-$OwnProgram = @{PowerBI='PBIDesktop';SQLServer='sqlcmd';Snowflake='snow';Databricks='databricks';dbt='dbt';Jira='acli'}
+# Programs that hint at a tool. acli serves Jira and Confluence. Widely shared programs such as az or git prove nothing.
+$OwnProgram = @{PowerBI='PBIDesktop';SQLServer='sqlcmd';Snowflake='snow';Databricks='databricks';dbt='dbt';Jira='acli';Confluence='acli'}
 $Extensions = @{
     PowerBI='analysis-services.powerbi-modeling-mcp'
     SQLServer='ms-mssql.mssql'

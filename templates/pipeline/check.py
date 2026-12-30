@@ -15,9 +15,12 @@ from pathlib import Path
 TARGETS = ("development", "production")
 LOCAL_FILES = re.compile(r"(^|/)\.pbi/(cache\.abf|localSettings\.json|unappliedChanges\.json)$|\.(abf|pbix|pbit)$", re.I)
 # A build variable such as $(Name), ${{ name }} or $NAME is not a secret.
-SECRETS = re.compile(r"(password|pwd|accountkey|sharedaccesskey|client_?secret)\\?[\"']?\s*[=:]\s*\\?[\"']?(?![\w.]+\()(?!\$[({]|\$env:|(?-i:\$[A-Z_][A-Z0-9_]*\b))[^\s;\"']{4,}|[?&]sig=[\w%+/-]{20,}", re.I)
+KEY = r"(password|pwd|accountkey|sharedaccesskey|client_?secret)\\?[\"']?\s*[=:]\s*\\?[\"']?(?![\w.]+\()(?!\$[({\[]|\$env:|%s)[^\s;\"']{4,}|[?&]sig=[\w%%+/-]{20,}"
+SECRETS = re.compile(KEY % r"(?-i:\$[A-Z_][A-Z0-9_]*\b)", re.I)
+# Pipeline files hold scripts, where a value that is one variable of any spelling is normal.
+YAML_SECRETS = re.compile(KEY % r"\$\w+(?=$|[\s\"';,})&])", re.I)
 # SQL compares and assigns columns with that name, so only quoted text counts there.
-SQL_SECRETS = re.compile(r"(password|pwd|secret)\s*=\s*N?'[^']{4,}'", re.I)
+SQL_SECRETS = re.compile(r"(password|pwd|secret)\s*=\s*N?'(?!\$\(|\$?\{\{)[^']{4,}'", re.I)
 CONFLICT = re.compile(r"^(<{7} |>{7} )")
 TEXT = (".tmdl", ".json", ".pbir", ".pbism", ".bim", ".yml", ".yaml", ".platform", ".pq", ".m", ".sql", ".env")
 UNREADABLE = (ValueError, KeyError, TypeError, AttributeError)
@@ -48,7 +51,7 @@ def objects(path, text):
         parent = ""
         for block in re.split(r"(?m)^(?=\S)", text):
             if re.match(r"relationship\s", block):
-                ends = dict(re.findall(r"(?m)^\s+(fromColumn|toColumn|isActive):\s*(.+?)\s*$", block))
+                ends = dict(re.findall(r"(?m)^[ \t]+(fromColumn|toColumn|isActive):\s*(.+?)\s*$", block))
                 kind = "inactive relationship" if ends.get("isActive", "").lower() == "false" else "relationship"
                 out[f"{kind} {model}/{ends.get('fromColumn')} to {ends.get('toColumn')}"] += 1
         for line in text.splitlines():
@@ -180,8 +183,9 @@ def check(root, base=None):
         text = path.read_text(encoding="utf-8-sig", errors="replace")
         if ".SemanticModel/" in f or ".Report/" in f:
             project.append(text)
+        secrets = SQL_SECRETS if f.endswith(".sql") else YAML_SECRETS if f.endswith((".yml", ".yaml")) else SECRETS
         for number, line in enumerate(text.splitlines(), 1):
-            if (SQL_SECRETS if f.endswith(".sql") else SECRETS).search(line):
+            if secrets.search(line):
                 problems.append(f"{f}:{number} looks like a password or key")
             if CONFLICT.match(line):
                 problems.append(f"{f}:{number} still has a merge conflict marker")

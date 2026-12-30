@@ -886,7 +886,7 @@ Run from PowerShell in the kit directory. Use a quoted, comma-separated list. Th
 ```
 
 - **Profile from 0.3 or 0.4** — It still works and is not rewritten until you change it. Version 0.4 cannot read a changed profile. After going back, run its Reset mode.
-- **Scripts are blocked** — Windows refuses scripts by default. On a managed PC ask IT or use the [chat setup](hosts.md). On your own PC review the scripts, then allow them for one run. This leaves the policy unchanged: `Unblock-File .\scripts\*.ps1; powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\scripts\Setup.ps1`
+- **Scripts are blocked** — Windows refuses scripts by default. On a managed PC ask IT or use the [chat setup](hosts.md). On your own PC review them, then run this. The policy stays, but these files lose their download mark: `Unblock-File .\scripts\*.ps1; powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\scripts\Setup.ps1`
 - **Installation blocked** — Use your managed software catalog or request approval. [WinGet](https://learn.microsoft.com/en-us/windows/package-manager/winget/) and [VS Code CLI](https://code.visualstudio.com/docs/configure/command-line) may be unavailable on managed machines.
 - **Detection incomplete** — Reopen the terminal after installation so PATH is current. Inspect the actual app and version in its client. The inventory uses executable names, common locations and extension IDs. It may miss custom installations.
 - **Access incomplete** — Record the failed operation and ask the service owner for the minimum necessary access. Run unrelated tasks offline.

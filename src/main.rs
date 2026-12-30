@@ -113,9 +113,21 @@ fn read(dir: &Path, name: &str) -> io::Result<String> {
 /// Template fields look like [[text]]. Power Query also uses double brackets, as in Source[[A],[B]].
 fn placeholder(s: &str) -> bool {
     s.match_indices("[[").any(|(at, _)| {
-        let code = s[..at].ends_with(|c: char| c.is_alphanumeric() || c == '_' || c == ')');
-        let inner = s[at + 2..].split("]]").next().unwrap_or_default();
-        !code && !inner.contains("],")
+        let before = &s[..at];
+        // A step name can be quoted, as in #"Changed Type"[[A]].
+        let step = before
+            .strip_suffix('"')
+            .and_then(|b| b.rfind('"').map(|q| b[..q].ends_with('#')))
+            .unwrap_or(false);
+        let code = step || before.ends_with(|c: char| c.is_alphanumeric() || c == ')' || c == '}');
+        let columns = s[at + 2..].split_once(']').is_some_and(|(name, rest)| {
+            !name.contains(['[', '\n'])
+                && rest
+                    .trim_start()
+                    .strip_prefix(',')
+                    .is_some_and(|r| r.trim_start().starts_with('['))
+        });
+        !code && !columns
     })
 }
 fn filled(s: &str) -> bool {

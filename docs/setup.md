@@ -10,8 +10,6 @@ A GitHub repository is a source, independent of the choice of assistant. This ro
 2. If a read is unavailable, use a matching supplied copy and name that route. Keep a missing or unverified file visible. Continue intake without claiming a verified setup. Never open a new connection just because GitHub was selected.
 3. For GitHub-only framework work, plan only the requested repository task. Separate the human's sign-in and permissions from the assistant's observed operations. Reuse an existing scoped grant for changes. Without one, stay read-only.
 
-For example, after “chat only” and “GitHub only for framework work”, keep both answers. Report the two read outcomes, then name the smallest allowed check for that repository. Do not offer workstation installation or unrelated services.
-
 ## What the launcher changes
 
 1. Answer two questions, or up to seven for a project. Type **?** at any of them for help.
@@ -22,11 +20,11 @@ For example, after “chat only” and “GitHub only for framework work”, kee
 | Work on a Power BI project | Also tools, which of them to connect, environments and VS Code | Only the tools you choose to connect |
 | Improve this kit | Where you will talk to the team | Same as the first goal. GitHub is recorded for use. |
 
-Naming a tool does not connect it. Leave a tool unconnected to work from exported files. For a tool missing from the list choose **Another tool** and type its name. Tools marked “found on this PC” are only a hint.
+Naming a tool does not connect it. Leave a tool unconnected to work from exported files. For a tool missing from the list choose **Another tool** and type its name.
 
-2. Read the summary: your choices, what setup will look for, what it will not do, where it saves and the next step. Confirm to save it to **work/profile.json** in this copy. Declining changes nothing. Later runs show the saved choices and let you continue or change them. Keep the file in a private, writable location.
+2. Read the summary: your choices, what setup will look for, what it will not do, where it saves and the next step. Confirm to save it to **work/profile.json** in this copy. Declining changes nothing. Later runs show the saved choices and let you continue or change them. Keep that file private.
 3. Review the local inventory. Type **INSTALL** to request only the listed missing packages, extensions and Azure DevOps CLI extension. No automatic upgrades or blanket license acceptance. WinGet, VS Code and provider prompts remain interactive. Check publishers before consenting. The setup does not start or authorize an MCP server.
-4. Follow the optional access walk-through for the tools you chose to connect. Setup ends with six facts: tools, environments, integrations, permitted, verified and unverified. Each service can be skipped. Use an approved development target, verify the active account first and sign in through the provider. Interactive login can update the vendor's local account cache. The kit stores no credentials or probe responses. Provider logs and histories remain subject to their own settings.
+4. Follow the optional access walk-through for the tools you chose to connect. Setup ends with six facts: tools, environments, integrations, permitted, verified and unverified. Each service can be skipped. Use an approved development target, verify the active account first and sign in through the provider. Interactive login can update the vendor's local account cache. The kit stores no credentials or probe responses. Providers keep their own logs.
 5. Open your [assistant](hosts.md) separately and give it the non-sensitive tool selection. Fill the task capability record for each required identity.
 
 ### Selected services

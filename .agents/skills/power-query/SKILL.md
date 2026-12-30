@@ -14,7 +14,7 @@ M expressions, source metadata, locale, privacy levels, parameters and refresh c
 ## Procedure
 
 1. Trace each transformation to the required output type and grain. Move compatible filters and projections early. Inspect folding with available diagnostics. After a native query, later steps fold only with `EnableFolding` on a connector that supports it.
-2. Declare locale and data types from the source contract, since types detected from the first rows can cut later decimals. Clean case and spaces in keys on both sides, because M compares case and the model does not. Never keep a latest row by sorting and then removing duplicates. Group by key with a tie breaker. Also handle missing fields deliberately and preserve errors for diagnosis. Keep secrets out of M and parameters. Keep the supplied code style.
+2. Declare locale and data types from the source contract, since types detected from the first rows can cut later decimals. Clean case and spaces in keys on both sides, because M compares case and the model does not. Never keep a latest row by sorting and then removing duplicates. Group by key with a tie breaker. Also handle missing fields deliberately and preserve errors for diagnosis. Joining text with null gives null, and `if` on null is an error. Keep secrets out of M and parameters. Keep the supplied code style.
 3. Incremental refresh never reloads rows older than its window, and Detect data changes only skips periods inside it. Size the window by how late a row can change or be deleted.
 4. Check parameterized partitions and service gateway bindings separately from the author session. Identify privacy and refresh dependencies.
 

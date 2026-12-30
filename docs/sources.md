@@ -22,6 +22,8 @@ The guides in `.agents/skills` state the rules. This page lists where the less o
 | `semantic-model` | Roles add up | [Microsoft: RLS guidance](https://learn.microsoft.com/en-us/power-bi/guidance/rls-guidance) |
 | `semantic-model` | Calculation groups | [Microsoft: calculation groups](https://learn.microsoft.com/power-bi/transform-model/calculation-groups), [SQLBI: multiple selections](https://www.sqlbi.com/articles/controlling-empty-or-multiple-selections-in-calculation-groups/) |
 | `dax-measures` | Prior year up to a date | [SQLBI: previous year](https://www.sqlbi.com/articles/previous-year-up-to-a-certain-date/) |
+| `dax-measures` | The blank row for unmatched keys, blanks in counts | [SQLBI: blank row in DAX](https://www.sqlbi.com/articles/blank-row-in-dax), [Microsoft: DISTINCTCOUNT](https://learn.microsoft.com/en-us/dax/distinctcount-function-dax), [DAX Guide: COUNTROWS](https://dax.guide/countrows/) |
+| `power-query` | Text joined with null, `if` on null | [Microsoft: M operators](https://learn.microsoft.com/en-us/powerquery-m/m-spec-operators), [Microsoft: M conditionals](https://learn.microsoft.com/en-us/powerquery-m/m-spec-conditionals) |
 | `dax-measures` | VAL and EXPR parameters | [SQLBI: user-defined functions](https://www.sqlbi.com/articles/introducing-user-defined-functions-in-dax/) |
 | `dax-measures` | Slicers on columns of one table | [Microsoft: value filter behavior](https://learn.microsoft.com/power-bi/transform-model/value-filter-behavior) |
 | `performance` | Other time | [Microsoft: Performance Analyzer](https://learn.microsoft.com/power-bi/create-reports/performance-analyzer) |

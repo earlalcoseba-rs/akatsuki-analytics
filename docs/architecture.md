@@ -160,6 +160,8 @@ In this table, “agent” includes the Elephant, each worker and each Goldfish.
 | CORE-0045 | After a correction, the agent SHALL repeat the affected verification activities before claiming the correction verified. | Retest evidence covers the corrected version and affected regressions. |
 | CORE-0047 | The agent SHALL disclose known limits of the verification method. | A manual arithmetic check cannot establish a live DAX result. |
 
+Code an agent writes or changes follows “Comments in code” in section 5.
+
 Evidence may be observed, independently reproduced, inferred, assumed or unknown. A source observation identifies the artifact, revision and selection. An inference states its basis. Assumptions carry the unresolved condition. Unknowns stay open. Independent reproduction requires a separate evaluator and separately derived evidence.
 
 ### Requirement governance
@@ -216,6 +218,18 @@ A skill declares its purpose, trigger, exclusions and their owners, required inp
 
 For an architecture choice, compare a simpler viable option on the same terms. Every technical author identifies applicable failure scenarios. The criteria for an architecture comparison stay the same across alternatives. The Elephant documents any reason to omit a credible alternative. The Goldfish may use the same skill version as the author while deriving its own evidence.
 
+### Comments in code
+
+These rules cover DAX, SQL, Power Query and dbt. The next reader may be a person or AI agent with only the file. On code you create or change they are part of the change, not an extra. Leave other code alone.
+
+1. Say why, not what: the business rule, the reason for a filter, join or exclusion, and any line a newcomer might wrongly “fix”.
+2. Start code that is not self-evident with a short header: purpose, grain or filter behavior, and the ticket or requirement ID. In DAX keep it after the equals sign.
+3. Give each measure a Description in plain words: meaning, unit and main exclusions within the first 200 characters, the part Copilot reads. A simple measure needs nothing more.
+4. Change comments and descriptions in the same edit as the logic. Leave history to source control.
+5. Never include credentials, personal data or client values.
+
+A comment that contradicts its code is a defect.
+
 ## 6. Execution environment and tool boundaries
 
 Before committing to a work plan, the Elephant inventories the capabilities needed by each assigned role, including the reviewer's independent data path. At each phase, resolve the required operations against the actual execution identity. Record the application, target, operation, identity or role, evidence, observation time and limitations. Reassess after a change to scope, identity, endpoint, tool version, permissions or evidence validity.
@@ -235,17 +249,11 @@ Use least privilege and approved identity controls. Keep secrets, credentials an
 
 ### Custom tooling decision
 
-**Rust is the language for custom framework utilities.** The starter pipelines are the exception. They use Python because Microsoft's fabric-cicd does, and run on the build machine. The primary target is Windows x64. Native MSVC builds and cross-compiled GNU builds must be distinguished in the build evidence. Rust lists this target in Tier 1 with host tools. Blood provides support for coding agents, but its published pre-alpha status and experimental Windows support increase replication risk. No comparative coding-agent performance result is assumed.
+**Rust is the language for custom framework utilities.** The starter pipelines are the exception. They use Python because Microsoft's fabric-cicd does, and run on the build machine. The primary target is Windows x64. Native MSVC builds and cross-compiled GNU builds must be distinguished in the build evidence. Rust lists this target in Tier 1 with host tools.
 
 The proposal keeps ordinary work in Markdown and uses native SQL, Power Query M, DAX and TMDL for their respective artifacts. A compiler is unnecessary for document review. No custom utility is required to adopt the written process. Existing authorized connectors retain responsibility for platform access and authentication.
 
-An example is a local checker for missing requirement links. The tool quality target includes a pinned stable toolchain, a dependency lockfile and small offline fixtures. Each diagnostic identifies the affected record, failed rule, expected value, observed value and the next check. Offer a readable message and a structured record from the same result. Distinguish a failed rule from a tool error. A missing file cannot count as a passing check. Keep a read-only check separate from an explicit change operation.
-
-### Evaluating a custom utility
-
-On the target machine, a clean build and a repeat build must pass the same fixtures. A valid reference passes. An unknown ID fails with the input location and offending ID. A corrected record passes on a focused rerun. A full rerun detects a separate regression. Record timings before setting any speed target.
-
-To assess how well the language serves coding agents, give a fresh coding session the failing fixture and its diagnostic, then check whether it fixes the intended record without weakening the rule or changing unrelated data. Compare time to a correct result, corrective attempts and unintended edits on identical tasks before claiming an advantage. A structural check alone cannot establish business correctness. Assess these checks separately on each supported machine.
+The tool quality target includes a pinned stable toolchain, a dependency lockfile and small offline fixtures. Each diagnostic identifies the affected record, failed rule, expected value, observed value and the next check. Offer a readable message and a structured record from the same result. Distinguish a failed rule from a tool error. A missing file cannot count as a passing check. Keep a read-only check separate from an explicit change operation.
 
 ## 7. The Goldfish protocol
 
@@ -363,4 +371,4 @@ These references explain the design choices. The operational rules above are com
 - [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html) and [RFC 8174](https://www.rfc-editor.org/rfc/rfc8174.html) informed the uppercase vocabulary.
 - [Anthropic on skills and subagents](https://claude.com/resources/articles/skills-explained) informed the separation of expertise from execution.
 - [ECC](https://github.com/affaan-m/ECC), an MIT-licensed toolkit for coding agents, informed the automatic checks on skill files and published facts. Reviewed on 30 December 2026 at release 2.2.3 from its README, changelog and AGENTS.md, and from the [ecc.tools](https://ecc.tools/) home page. It was not installed. It needs Node.js, brings 329 mostly unrelated skills, and its automatic delegation, hooks and self-updating memory conflict with sections 2 to 4. No ECC code is included.
-- [Rust platform support](https://doc.rust-lang.org/rustc/platform-support.html), [Blood project overview](https://github.com/anomalyco/blood) and [Blood release notes](https://blood-lang.org/changelog) informed the tooling decision on 29 December 2026.
+- [Rust platform support](https://doc.rust-lang.org/rustc/platform-support.html) informed the tooling decision on 29 December 2026.

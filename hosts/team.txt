@@ -103,7 +103,7 @@ Catalog, role, warehouse or compute, source snapshot and cost boundary. Require 
 
 1. Map source to target keys and data types. Check Snowflake role and warehouse, Databricks catalog and SQL warehouse, or Fabric item and SQL endpoint for the actual operation.
 2. Design a replay-safe incremental load with a watermark, late-arrival window, deterministic deduplication and deletion policy. Compare full refresh cost and correctness.
-3. Establish a reconciled grain before the semantic layer. Record freshness, timezone conversion, lineage, partitions and a recovery point. Comment code as in architecture section 5.
+3. Establish a reconciled grain before the semantic layer. Record freshness, timezone conversion, lineage, partitions and a recovery point.
 
 ## Challenge and verification
 
@@ -130,7 +130,7 @@ Approved metric definition, relationships, date table, slicers, blank rules and 
 1. Derive expected values from the reference before coding. Distinguish row and filter context, context transition, distinct entities and additive amounts.
 2. Start with a base measure. Specify which filters to keep, remove or replace. Recompute a distinct total in its own context. Use an iterator only for an explicit grain.
 3. Inspect denominators, blank handling, partial periods, multi-selection and interactions with calculation groups. Attach a reproducible DAX query or visual test.
-4. Write the code in the DAX style from the private profile: line breaks, comma position, spacing, variable names and when to use variables. Without one, match the measures already in the model. A style change must leave results unchanged. Warn before using a formatter that would undo the style. Comment code as in architecture section 5.
+4. Write the code in the DAX style from the private profile: line breaks, comma position, spacing, variable names and when to use variables. Without one, match the measures already in the model. A style change must leave results unchanged. Warn before using a formatter that would undo the style.
 
 ## Challenge and verification
 
@@ -155,7 +155,7 @@ Trusted project, adapter and version, target, dependency lock and source contrac
 ## Procedure
 
 1. Trace source, staging, intermediate and mart models with ref and source. Review macros and hooks before running project code.
-2. Document grain and tests for non-null, uniqueness, relationships and accepted values. Add a custom business reconciliation and an incremental lookback case. Comment code as in architecture section 5.
+2. Document grain and tests for non-null, uniqueness, relationships and accepted values. Add a custom business reconciliation and an incremental lookback case.
 3. Inspect the selected dependency set before an approved dev build. Compare compiled logic and downstream exposures. Retain only sanitized result evidence.
 
 ## Challenge and verification
@@ -264,7 +264,7 @@ M expressions, source metadata, locale, privacy levels, parameters and refresh c
 ## Procedure
 
 1. Trace each transformation to the required output type and grain. Move compatible filters and projections early. Inspect folding with available diagnostics.
-2. Declare locale and data types, handle missing fields deliberately and preserve errors for diagnosis. Keep secrets out of M and parameters. Keep the supplied code style. Comment code as in architecture section 5.
+2. Declare locale and data types, handle missing fields deliberately and preserve errors for diagnosis. Keep secrets out of M and parameters. Keep the supplied code style.
 3. Check parameterized partitions and service gateway bindings separately from the author session. Identify privacy and refresh dependencies.
 
 ## Challenge and verification
@@ -399,7 +399,7 @@ Schema, engine version, compatibility, relevant keys and safe row samples. Requi
 ## Procedure
 
 1. Write the intended output grain before joining. Profile duplicates, NULLs and orphan keys. Preaggregate on the correct key where joins multiply rows.
-2. Use typed parameters, an inclusive start and exclusive end, and deterministic tie breaking. Keep the organization's SQL style. Comment code as in architecture section 5. Compare query plans before introducing staging.
+2. Use typed parameters, an inclusive start and exclusive end, and deterministic tie breaking. Keep the organization's SQL style. Compare query plans before introducing staging.
 3. Preserve return column names, order, types and filters. Document transaction, concurrency and rollback implications for any proposed deployment. Give the database owner a reviewed script with its undo step, and list it on the release checklist. The report pipeline does not deploy databases.
 
 ## Challenge and verification
@@ -602,6 +602,8 @@ In this table, “agent” includes the Elephant, each worker and each Goldfish.
 | CORE-0045 | After a correction, the agent SHALL repeat the affected verification activities before claiming the correction verified. | Retest evidence covers the corrected version and affected regressions. |
 | CORE-0047 | The agent SHALL disclose known limits of the verification method. | A manual arithmetic check cannot establish a live DAX result. |
 
+Code an agent writes or changes follows “Comments in code” in section 5.
+
 Evidence may be observed, independently reproduced, inferred, assumed or unknown. A source observation identifies the artifact, revision and selection. An inference states its basis. Assumptions carry the unresolved condition. Unknowns stay open. Independent reproduction requires a separate evaluator and separately derived evidence.
 
 ### Requirement governance
@@ -660,12 +662,12 @@ For an architecture choice, compare a simpler viable option on the same terms. E
 
 ### Comments in code
 
-These rules cover DAX, SQL, Power Query and dbt. The next reader may be a person or AI agent with only the file.
+These rules cover DAX, SQL, Power Query and dbt. The next reader may be a person or AI agent with only the file. On code you create or change they are part of the change, not an extra. Leave other code alone.
 
 1. Say why, not what: the business rule, the reason for a filter, join or exclusion, and any line a newcomer might wrongly “fix”.
 2. Start code that is not self-evident with a short header: purpose, grain or filter behavior, and the ticket or requirement ID. In DAX keep it after the equals sign.
 3. Give each measure a Description in plain words: meaning, unit and main exclusions within the first 200 characters, the part Copilot reads. A simple measure needs nothing more.
-4. Change comments and descriptions in the same edit as the logic. Leave history to source control. In existing code, comment only what you change.
+4. Change comments and descriptions in the same edit as the logic. Leave history to source control.
 5. Never include credentials, personal data or client values.
 
 A comment that contradicts its code is a defect.

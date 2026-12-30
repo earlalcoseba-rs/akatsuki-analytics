@@ -238,6 +238,74 @@ fn audit_fails_on_incomplete_records() {
     fs::remove_file(d.path("gates.tsv")).unwrap();
     d.run("check BI-1", 2);
 }
+#[test]
+fn accepts_power_query_brackets_and_powershell_text_files() {
+    let d = TestDir::init();
+    d.complete();
+    d.write(
+        "design.md",
+        "Keep Source[[Name],[Data]] and Source[[Name]].",
+    );
+    d.run("packet BI-1 GF-01", 0);
+    for text in ["Owner: [[name]]", "half edited [[name"] {
+        d.write("design.md", text);
+        d.run("packet BI-1 GF-01", 2);
+    }
+    d.write("design.md", "done");
+    for big in [false, true] {
+        let bytes: Vec<u8> = "\u{feff}dev\r\n"
+            .encode_utf16()
+            .flat_map(|u| {
+                if big {
+                    u.to_be_bytes()
+                } else {
+                    u.to_le_bytes()
+                }
+            })
+            .collect();
+        fs::write(d.path("author.txt"), &bytes).unwrap();
+        d.run("check BI-1", 0);
+        fs::write(d.path("author.txt"), &bytes[..bytes.len() - 1]).unwrap();
+        d.run("check BI-1", 2);
+    }
+}
+#[test]
+fn circular_parents_are_reported() {
+    let d = TestDir::init();
+    d.complete();
+    let row = |id: &str, parent: &str| {
+        format!("{id}\tr1\tS1\t{parent}\tReport\tReport SHALL count keys\tWhy\tOwner\tApproved\tThree\tTest\tMeasure\tT1\t3\t3\tE1\tPASS\n")
+    };
+    d.rows(
+        "requirements.tsv",
+        &(row("BI-0001", "ROOT") + &row("BI-0002", "BI-0001") + &row("BI-0003", "BI-0002")),
+    );
+    d.run("check BI-1", 0);
+    d.rows(
+        "requirements.tsv",
+        &(row("BI-0001", "BI-0002") + &row("BI-0002", "BI-0001")),
+    );
+    assert!(d.run("check BI-1", 1).contains("ends at ROOT"));
+}
+#[cfg(unix)]
+#[test]
+fn unreadable_arguments_and_missing_tasks_explain_themselves() {
+    use std::os::unix::ffi::OsStrExt;
+    let d = TestDir::init();
+    for (id, part) in [
+        (&b"BI-\xff"[..], "alphanumeric task ID"),
+        (b"BI-9", "work/BI-9"),
+    ] {
+        let out = Command::new(env!("CARGO_BIN_EXE_pbi-team"))
+            .arg("check")
+            .arg(std::ffi::OsStr::from_bytes(id))
+            .current_dir(&d.0)
+            .output()
+            .unwrap();
+        assert_eq!(out.status.code(), Some(2));
+        assert!(String::from_utf8(out.stderr).unwrap().contains(part));
+    }
+}
 #[cfg(unix)]
 #[test]
 fn refuse_linked_input() {

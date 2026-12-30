@@ -144,7 +144,11 @@ fn release_version_agrees() {
 fn prompts_fit_the_smallest_host() {
     // Microsoft 365 Copilot Agent Builder accepts 8,000 characters of instructions.
     for file in ["hosts/elephant.txt", "hosts/goldfish.txt"] {
-        let n = text(file).chars().count();
+        // Count the file as checked out. Windows line endings would add to it.
+        let n = fs::read_to_string(root().join(file))
+            .unwrap()
+            .chars()
+            .count();
         assert!(n <= 8000, "{file} has {n} characters");
     }
     // Chat hosts read this whole file. The limit makes growth a decision, not an accident.

@@ -14,8 +14,13 @@ from pathlib import Path
 
 TARGETS = ("development", "production")
 LOCAL_FILES = re.compile(r"(^|/)\.pbi/(cache\.abf|localSettings\.json|unappliedChanges\.json)$|\.(abf|pbix|pbit)$", re.I)
-SECRETS = re.compile(r"(password|pwd|accountkey|sharedaccesskey|client_?secret)\\?[\"']?\s*[=:]\s*\\?[\"']?(?!\w+\()[^\s;\"'$]{4,}", re.I)
-TEXT = (".tmdl", ".json", ".pbir", ".pbism", ".bim", ".yml", ".yaml")
+# A build variable such as $(Name), ${{ name }} or $NAME is not a secret.
+SECRETS = re.compile(r"(password|pwd|accountkey|sharedaccesskey|client_?secret)\\?[\"']?\s*[=:]\s*\\?[\"']?(?![\w.]+\()(?!\$[({]|\$env:|(?-i:\$[A-Z_][A-Z0-9_]*\b))[^\s;\"']{4,}|[?&]sig=[\w%+/-]{20,}", re.I)
+# SQL compares and assigns columns with that name, so only quoted text counts there.
+SQL_SECRETS = re.compile(r"(password|pwd|secret)\s*=\s*N?'[^']{4,}'", re.I)
+CONFLICT = re.compile(r"^(<{7} |>{7} )")
+TEXT = (".tmdl", ".json", ".pbir", ".pbism", ".bim", ".yml", ".yaml", ".platform", ".pq", ".m", ".sql", ".env")
+UNREADABLE = (ValueError, KeyError, TypeError, AttributeError)
 
 
 def git(root, *args):
@@ -41,6 +46,11 @@ def objects(path, text):
     model = path.split(".SemanticModel/")[0].rsplit("/", 1)[-1]
     if path.endswith(".tmdl"):
         parent = ""
+        for block in re.split(r"(?m)^(?=\S)", text):
+            if re.match(r"relationship\s", block):
+                ends = dict(re.findall(r"(?m)^\s+(fromColumn|toColumn|isActive):\s*(.+?)\s*$", block))
+                kind = "inactive relationship" if ends.get("isActive", "").lower() == "false" else "relationship"
+                out[f"{kind} {model}/{ends.get('fromColumn')} to {ends.get('toColumn')}"] += 1
         for line in text.splitlines():
             found = re.match(r"^(\t| {4}| {2})?(table|role|measure|column|tablePermission)\s+(.+)$", line)
             if not found:
@@ -59,6 +69,9 @@ def objects(path, text):
             out[f"role {model}/{role['name']}"] += 1
             for item in role.get("tablePermissions", []):
                 out[f"row filter {model}/{role['name']}[{item['name']}]"] += 1
+        for link in data.get("relationships", []):
+            kind = "inactive relationship" if link.get("isActive") is False else "relationship"
+            out[f"{kind} {model}/{link.get('fromTable')}.{link.get('fromColumn')} to {link.get('toTable')}.{link.get('toColumn')}"] += 1
         for table in data.get("tables", []):
             out[f"table {model}/{table['name']}"] += 1
             for kind in ("measure", "column"):
@@ -156,7 +169,7 @@ def settings(text, project):
 def check(root, base=None):
     problems = []
     files = [f for f in git(root, "ls-files", "-z").split("\0") if f]
-    now, seen, project, bound = Counter(), 0, [], []
+    now, seen, project, bound, ids = Counter(), 0, [], [], {}
     for f in files:
         if LOCAL_FILES.search(f):
             problems.append(f"{f} is a local or data file. Remove it from Git and add it to .gitignore")
@@ -168,11 +181,19 @@ def check(root, base=None):
         if ".SemanticModel/" in f or ".Report/" in f:
             project.append(text)
         for number, line in enumerate(text.splitlines(), 1):
-            if SECRETS.search(line):
+            if (SQL_SECRETS if f.endswith(".sql") else SECRETS).search(line):
                 problems.append(f"{f}:{number} looks like a password or key")
+            if CONFLICT.match(line):
+                problems.append(f"{f}:{number} still has a merge conflict marker")
         try:
             if relevant(f):
                 now += objects(f, text)
+            if f.endswith("/.platform"):
+                key = json.loads(text).get("config", {}).get("logicalId", "").lower()
+                # The export API uses the zero ID as a placeholder.
+                if key.strip("0-") and key in ids:
+                    problems.append(f"{f} has the same logicalId as {ids[key]}, so deployment would fail. Give a copied report or model its own ID")
+                ids.setdefault(key, f)
             if f.endswith("definition.pbir"):
                 seen += 1
                 reference = json.loads(text).get("datasetReference", {})
@@ -181,7 +202,7 @@ def check(root, base=None):
                     bound.append((f, json.dumps(reference.get("byConnection")), text))
                 if link and not (path.parent / link["path"] / "definition.pbism").resolve().is_file():
                     problems.append(f"{f} points to a model that is not here: {link['path']}")
-        except (ValueError, KeyError, TypeError) as error:
+        except UNREADABLE as error:
             problems.append(f"{f} cannot be read: {error}")
         seen += f.endswith("definition.pbism")
         if f.endswith(("definition.pbism", "definition.pbir")) and not (path.parent / ".platform").is_file():
@@ -191,7 +212,11 @@ def check(root, base=None):
     settings_file = Path(root) / "parameter.yml"
     replaced = []
     if settings_file.is_file():
-        values = settings_file.read_text(encoding="utf-8-sig")
+        try:
+            values = settings_file.read_text(encoding="utf-8-sig")
+        except UnicodeDecodeError:
+            values = ""
+            problems.append("parameter.yml is not UTF-8 text. Save it again as UTF-8")
         problems += settings(values, "\n".join(project))
         # A filtered or pattern entry may skip the report, so only a plain one counts.
         for entry in re.split(r"(?m)^\s*- +(?=\w+:)", "\n".join(values.splitlines())):
@@ -220,7 +245,7 @@ def check(root, base=None):
             if f and relevant(f):
                 try:
                     old += objects(f, git(root, "show", f"{start}:{f}"))
-                except (ValueError, KeyError, TypeError):
+                except UNREADABLE:
                     problems.append(f"{f} cannot be read at {start[:8]}. Compare it by hand")
         allowed_file = Path(root) / "pipeline/approved-removals.txt"
         allowed = []

@@ -4,6 +4,7 @@ Versions 0.4, 0.5 and 0.6 are available as source only. The latest packaged down
 
 ## 0.6.0 · 30 December 2026
 
+- **Start:** one [skill file](start/start-team.zip) and one command, `/start-team`. No interview, tool list or connection first. Setup questions come only when you ask to install or connect something. Kit details moved from the README to [About the kit](docs/kit.md).
 - **Name:** the project, repository and Windows package are now called Akatsuki Analytics (`akatsuki-analytics`). Role names and guide IDs stay the same.
 - **Coordinator:** looks for the real need behind a request, traces effects from source to reader, sorts extras into needed, separate or small, and proposes linked sub-tickets.
 - **Tickets:** ranks assigned work, checks whether a report already answers a request, follows up quiet testers and learns from reopened tickets.

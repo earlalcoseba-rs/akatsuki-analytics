@@ -34,7 +34,7 @@ $oldPath=$env:PATH
 try {
     Copy-Item -LiteralPath (Join-Path $root 'scripts') -Destination $temp -Recurse
     # Rebuild from canonical sources in an isolated checkout, never in the user's tree.
-    foreach ($dir in @('hosts','docs','.agents','templates')) {
+    foreach ($dir in @('hosts','docs','.agents','templates','examples','start')) {
         Copy-Item -LiteralPath (Join-Path $root $dir) -Destination $temp -Recurse -Force
     }
     $generate=Join-Path $temp 'scripts/Handbook.ps1'

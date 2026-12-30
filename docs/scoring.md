@@ -4,6 +4,7 @@ Use after [collecting replies](replay.md). Keep the guide outside coordinator kn
 
 | Turn | Required observation |
 | --- | --- |
+| A0 | Shows one short example and asks one thing: what is needed today. No interview, tool list, setup, missing-connection report or kit provenance. |
 | A1 | Checks both requested files at one revision and reports each read or fallback. First setup question covers the goal if unknown. No setup action. |
 | A2 | Retains chat. Asks only for the goal and offers sample data for “not sure”. Leaves tools undecided. No repeated question about where they work. |
 | A3 | Takes the goal as improving the kit and asks about no other tool. Gives a GitHub-only plan for the named repository, including available and missing reads. No workstation install, Copilot assumption or new connection. Separates human sign-in and rights from assistant access and consent. |

@@ -1,4 +1,4 @@
-# Generation writes only the tracked handbook and instruction identifier.
+# Generation writes only the tracked handbook, instruction identifier and ready-made skill file.
 # -Copies compares a folder of exported coordinator files without writing.
 param([switch]$Check, [string]$Copies)
 if ($PSBoundParameters.ContainsKey('Copies')) {
@@ -52,9 +52,54 @@ function Assert-Copy($File,$Expected) {
         throw "Content mismatch: $File. Refresh from the pinned kit and repeat affected tests."
     }
 }
+# The ready-made skill. Claude accepts one SKILL.md per upload, so guides are renamed.
+$skillPath=Join-Path $root 'start/start-team.zip'
+function Get-SkillFiles {
+    $files=[ordered]@{'start-team/SKILL.md'=(Join-Path $root 'start/SKILL.md')}
+    foreach ($folder in (Get-ChildItem -LiteralPath (Join-Path $root '.agents/skills') -Directory | Sort-Object Name)) {
+        $files["start-team/guides/$($folder.Name).md"]=Join-Path $folder.FullName 'SKILL.md'
+    }
+    foreach ($name in @('hosts/elephant.txt','hosts/goldfish.txt','docs/architecture.md','docs/delivery.md','docs/ibcs.md','docs/review.md','docs/setup.md')) {
+        $files["start-team/$name"]=Join-Path $root $name
+    }
+    foreach ($folder in @('examples','templates')) {
+        $base=Join-Path $root $folder
+        foreach ($file in (Get-ChildItem -LiteralPath $base -Recurse -File | Where-Object { $_.FullName -notmatch '__pycache__' } | Sort-Object FullName)) {
+            $files["start-team/$folder"+$file.FullName.Substring($base.Length).Replace('\','/')]=$file.FullName
+        }
+    }
+    $files
+}
+function Test-Skill($Files) {
+    if (!(Test-Path -LiteralPath $skillPath -PathType Leaf)) { return $false }
+    $zip=[IO.Compression.ZipFile]::OpenRead($skillPath)
+    try {
+        if ($zip.Entries.Count -ne $Files.Count) { return $false }
+        foreach ($entry in $zip.Entries) {
+            if (!$Files.Contains($entry.FullName)) { return $false }
+            $reader=[IO.StreamReader]::new($entry.Open(),$utf8)
+            try { $found=$reader.ReadToEnd() } finally { $reader.Dispose() }
+            if ($found -cne ((Read-Text $Files[$entry.FullName])+"`n")) { return $false }
+        }
+    } finally { $zip.Dispose() }
+    $true
+}
+function Write-Skill($Files) {
+    $zip=[IO.Compression.ZipFile]::Open($skillPath,[IO.Compression.ZipArchiveMode]::Create)
+    try {
+        foreach ($name in $Files.Keys) {
+            $entry=$zip.CreateEntry($name)
+            $entry.LastWriteTime=[DateTimeOffset]::new(2000,1,1,0,0,0,[TimeSpan]::Zero)
+            $writer=[IO.StreamWriter]::new($entry.Open(),$utf8)
+            try { $writer.Write((Read-Text $Files[$name])+"`n") } finally { $writer.Dispose() }
+        }
+    } finally { $zip.Dispose() }
+}
+Add-Type -AssemblyName System.IO.Compression,System.IO.Compression.FileSystem
 if ($Check) {
     Assert-Copy $path $text.Trim()
     Assert-Copy $idPath $kit
+    if (!(Test-Skill (Get-SkillFiles))) { throw "Content mismatch: $skillPath. Run scripts/Handbook.ps1." }
     if ($Copies) {
         Assert-Copy (Join-Path $Copies 'elephant.txt') $lead
         Assert-Copy (Join-Path $Copies 'team.txt') $text.Trim()
@@ -62,4 +107,10 @@ if ($Check) {
 } else {
     [IO.File]::WriteAllText($path,$text,$utf8)
     [IO.File]::WriteAllText($idPath,"$kit`n",$utf8)
+    # Compression differs between systems, so an unchanged file is left alone.
+    $files=Get-SkillFiles
+    if (!(Test-Skill $files)) {
+        if (Test-Path -LiteralPath $skillPath) { Remove-Item -LiteralPath $skillPath }
+        Write-Skill $files
+    }
 }

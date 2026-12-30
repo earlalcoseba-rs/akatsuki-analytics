@@ -1,5 +1,5 @@
 use super::*;
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
 struct Audit {
     count: usize,
@@ -175,7 +175,16 @@ pub fn audit(dir: &Path, tsv: bool) -> io::Result<bool> {
                 a.issue(file, 1, needed, "missing")
             }
         }
+        let above: HashMap<_, _> = parents.iter().map(|&(_, key, up)| (key, up)).collect();
         for (n, key, parent) in parents {
+            // A chain longer than the list of records never reaches ROOT.
+            let mut top = Some(&parent);
+            for _ in 0..=above.len() {
+                top = top.and_then(|id| above.get(id));
+            }
+            if top.is_some() && parent != key {
+                a.issue(file, n, "a parent chain that ends at ROOT", parent)
+            }
             if parent == key || !seen.contains(parent) {
                 a.issue(file, n, "different existing parent ID or ROOT", parent)
             }

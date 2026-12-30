@@ -60,7 +60,8 @@ fn task(id: &str, create: bool) -> io::Result<PathBuf> {
     if create {
         fs::create_dir_all(base)?
     }
-    safe_dir(base)?;
+    safe_dir(base)
+        .map_err(|e| io::Error::new(e.kind(), format!("work: {e}. Run from the kit folder")))?;
     let folder = base.join(id);
     if create {
         fs::create_dir(&folder)?;
@@ -68,8 +69,33 @@ fn task(id: &str, create: bool) -> io::Result<PathBuf> {
             fs::write(folder.join(file), content)?
         }
     }
-    safe_dir(&folder)?;
+    safe_dir(&folder).map_err(|e| {
+        io::Error::new(
+            e.kind(),
+            format!(
+                "{}: {e}. Run from the kit folder, or create the task with new",
+                folder.display()
+            ),
+        )
+    })?;
     Ok(folder)
+}
+/// Windows PowerShell 5.1 writes UTF-16 when text is redirected to a file.
+fn decode(bytes: Vec<u8>) -> io::Result<String> {
+    let bad = || io::Error::other("expected UTF-8 text. Save the file again as UTF-8");
+    let wide = |join: fn([u8; 2]) -> u16| {
+        let pairs = bytes[2..].chunks_exact(2);
+        if !pairs.remainder().is_empty() {
+            return Err(bad());
+        }
+        let units: Vec<u16> = pairs.map(|p| join([p[0], p[1]])).collect();
+        String::from_utf16(&units).map_err(|_| bad())
+    };
+    match bytes.get(..2) {
+        Some([0xff, 0xfe]) => wide(u16::from_le_bytes),
+        Some([0xfe, 0xff]) => wide(u16::from_be_bytes),
+        _ => String::from_utf8(bytes).map_err(|_| bad()),
+    }
 }
 fn read(dir: &Path, name: &str) -> io::Result<String> {
     let path = dir.join(name);
@@ -78,15 +104,35 @@ fn read(dir: &Path, name: &str) -> io::Result<String> {
         if !meta.is_file() || meta.len() > 4_194_304 {
             return Err(io::Error::other("expected a regular text file up to 4 MiB"));
         }
-        Ok(fs::read_to_string(&path)?
+        Ok(decode(fs::read(&path)?)?
             .trim_start_matches('\u{feff}')
             .replace("\r\n", "\n"))
     };
     load().map_err(|e| io::Error::new(e.kind(), format!("{name}: {e}")))
 }
+/// Template fields look like [[text]]. Power Query also uses double brackets, as in Source[[A],[B]].
+fn placeholder(s: &str) -> bool {
+    s.match_indices("[[").any(|(at, _)| {
+        let before = &s[..at];
+        // A step name can be quoted, as in #"Changed Type"[[A]].
+        let step = before
+            .strip_suffix('"')
+            .and_then(|b| b.rfind('"').map(|q| b[..q].ends_with('#')))
+            .unwrap_or(false);
+        let code = step || before.ends_with(|c: char| c.is_alphanumeric() || c == ')' || c == '}');
+        let columns = s[at + 2..].split_once(']').is_some_and(|(name, rest)| {
+            !name.contains(['[', '\n'])
+                && rest
+                    .trim_start()
+                    .strip_prefix(',')
+                    .is_some_and(|r| r.trim_start().starts_with('['))
+        });
+        !code && !columns
+    })
+}
 fn filled(s: &str) -> bool {
     !s.trim().is_empty()
-        && !s.contains("[[")
+        && !placeholder(s)
         && !matches!(
             s.trim().to_uppercase().as_str(),
             "TBD" | "TODO" | "UNKNOWN" | "-" | "N/A" | "PENDING"
@@ -215,7 +261,10 @@ fn run(args: &[&str]) -> io::Result<bool> {
     Ok(true)
 }
 fn main() -> ExitCode {
-    let args: Vec<_> = env::args().skip(1).collect();
+    let args: Vec<_> = env::args_os()
+        .skip(1)
+        .map(|a| a.to_string_lossy().into_owned())
+        .collect();
     match run(&args.iter().map(String::as_str).collect::<Vec<_>>()) {
         Ok(true) => ExitCode::SUCCESS,
         Ok(false) => ExitCode::FAILURE,

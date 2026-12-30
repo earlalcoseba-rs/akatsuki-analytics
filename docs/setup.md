@@ -1,6 +1,6 @@
 # Workstation and service setup
 
-Use an approved Windows x64 workstation. From a reviewed, extracted copy run **Start.cmd**. Press Enter at each question for an offline introduction with sample data. No compiler is required for the interview. macOS, Linux and locked-down workstations can use the [chat setup](hosts.md), official clients below and a separate approved Windows environment for Desktop work.
+Use an approved Windows x64 workstation. From a reviewed, extracted copy run **Start.cmd**. Press Enter at each question for an offline introduction with sample data. macOS, Linux and locked-down workstations can use the [chat setup](hosts.md), official clients below and a separate approved Windows environment for Desktop work.
 
 ## GitHub in chat
 
@@ -27,7 +27,7 @@ Naming a tool does not connect it. Leave a tool unconnected to work from exporte
 2. Read the summary: your choices, what setup will look for, what it will not do, where it saves and the next step. Confirm to save it to **work/profile.json** in this copy. Declining changes nothing. Later runs show the saved choices and let you continue or change them. Keep the file in a private, writable location.
 3. Review the local inventory. Type **INSTALL** to request only the listed missing packages, extensions and Azure DevOps CLI extension. No automatic upgrades or blanket license acceptance. WinGet, VS Code and provider prompts remain interactive. Check publishers before consenting. The setup does not start or authorize an MCP server.
 4. Follow the optional access walk-through for the tools you chose to connect. Setup ends with six facts: tools, environments, integrations, permitted, verified and unverified. Each service can be skipped. Use an approved development target, verify the active account first and sign in through the provider. Interactive login can update the vendor's local account cache. The kit stores no credentials or probe responses. Provider logs and histories remain subject to their own settings.
-5. Open your [assistant](hosts.md) separately and give it the non-sensitive tool selection. Fill the task capability record for each required identity. The wizard cannot see or grant the permissions of a remote agent.
+5. Open your [assistant](hosts.md) separately and give it the non-sensitive tool selection. Fill the task capability record for each required identity.
 
 ### Selected services
 
@@ -48,7 +48,7 @@ All checks below are optional. Unverified services stay out of dependent work. N
 | GitHub | Git. No sign-in is started. | Branch names of one repository you type, with sign-in prompts turned off. Success on a public repository proves no account access. Check writes separately. |
 | Another tool | None. The name is recorded. | None. Use the vendor's approved client and record the result yourself. |
 
-For multiple tenants, sign in separately with the approved tenant and skip repeated login prompts. The [Azure REST client](https://learn.microsoft.com/en-us/cli/azure/reference-index#az-rest) uses the active credential. Power BI and Fabric probes target the commercial cloud. If delegated scopes, consent or tenant policy block the CLI, use an approved method for the same operation and record its scope. Never broaden privileges merely to pass setup.
+For multiple tenants, sign in separately with the approved tenant and skip repeated login prompts. The [Azure REST client](https://learn.microsoft.com/en-us/cli/azure/reference-index#az-rest) uses the active credential. Power BI and Fabric probes target the commercial cloud. If policy blocks the CLI, use an approved method and record its scope. Never broaden privileges merely to pass setup.
 
 ## Reconfigure or repair
 
@@ -72,7 +72,8 @@ Run from PowerShell in the kit directory. Use a quoted, comma-separated list. Th
 ```
 
 - **Profile from 0.3 or 0.4** — It still works and is not rewritten until you change it. Version 0.4 cannot read a changed profile. After going back, run its Reset mode.
-- **Installation blocked** — Use your managed software catalog or request approval. [WinGet](https://learn.microsoft.com/en-us/windows/package-manager/winget/) and [VS Code CLI](https://code.visualstudio.com/docs/configure/command-line) may be unavailable on managed machines. Keep script execution policies intact.
-- **Detection incomplete** — Reopen the terminal after installation so PATH is current. Inspect the actual app and version in its client. The inventory uses executable names, common locations and extension IDs. It may miss custom installations. Installer success does not prove compatibility.
-- **Access incomplete** — Record the failed operation and ask the service owner for the minimum necessary access. Run unrelated tasks offline. A nonzero probe exit is inconclusive about the underlying cause.
-- **Removing the kit** — Preserve authorized work in approved storage before removing the folder. Uninstall selected software separately if appropriate. Sign out using each vendor client. Removing the kit leaves vendor accounts and apps unchanged.
+- **Scripts are blocked** — Windows refuses scripts by default. On a managed PC ask IT or use the [chat setup](hosts.md). On your own PC review them, then run this. The policy stays, but these files lose their download mark: `Unblock-File .\scripts\*.ps1; powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\scripts\Setup.ps1`
+- **Installation blocked** — Use your managed software catalog or request approval. [WinGet](https://learn.microsoft.com/en-us/windows/package-manager/winget/) and [VS Code CLI](https://code.visualstudio.com/docs/configure/command-line) may be unavailable on managed machines.
+- **Detection incomplete** — Reopen the terminal after installation so PATH is current. Inspect the actual app and version in its client. The inventory uses executable names, common locations and extension IDs. It may miss custom installations.
+- **Access incomplete** — Record the failed operation and ask the service owner for the minimum necessary access. Run unrelated tasks offline.
+- **Removing the kit** — Preserve authorized work in approved storage before removing the folder. Vendor accounts and apps stay. Sign out or uninstall them separately.

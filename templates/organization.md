@@ -11,6 +11,7 @@ One developer can use this as a personal profile. Fill in only what you have. St
 | Code style for DAX, SQL and Power Query (details below) | | |
 | Report template: location, current version and change history | | |
 | Branding, canvas sizes and accessibility | | |
+| Chart notation: IBCS or house standard, abbreviations and colours | | |
 | Data handling, approved tools and access | | |
 | Review, release and restoration process | | |
 

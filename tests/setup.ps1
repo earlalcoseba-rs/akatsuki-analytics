@@ -34,7 +34,7 @@ $oldPath=$env:PATH
 try {
     Copy-Item -LiteralPath (Join-Path $root 'scripts') -Destination $temp -Recurse
     # Rebuild from canonical sources in an isolated checkout, never in the user's tree.
-    foreach ($dir in @('hosts','docs','.agents','templates')) {
+    foreach ($dir in @('hosts','docs','.agents','templates','examples','start')) {
         Copy-Item -LiteralPath (Join-Path $root $dir) -Destination $temp -Recurse -Force
     }
     $generate=Join-Path $temp 'scripts/Handbook.ps1'
@@ -72,6 +72,25 @@ try {
     Expect-Drift 'team.txt'
     Copy-Item -LiteralPath (Join-Path $temp 'hosts/team.txt') -Destination $book -Force
     & $generate -Copies $copies
+    # A damaged or altered skill file is rejected, and generating repairs it.
+    $skill=Join-Path $temp 'start/start-team.zip'
+    foreach ($case in @('damaged','renamed','altered')) {
+        if ($case -eq 'damaged') { [IO.File]::WriteAllText($skill,'not a zip',$utf8) }
+        else {
+            $zip=[IO.Compression.ZipFile]::Open($skill,[IO.Compression.ZipArchiveMode]::Update)
+            try {
+                $zip.GetEntry('start-team/SKILL.md').Delete()
+                $entry=$zip.CreateEntry($(if ($case -eq 'renamed') { 'start-team/skill.md' } else { 'start-team/SKILL.md' }))
+                $writer=[IO.StreamWriter]::new($entry.Open(),$utf8)
+                try { $writer.Write('changed') } finally { $writer.Dispose() }
+            } finally { $zip.Dispose() }
+        }
+        $rejected=$false
+        try { & $generate -Check } catch { $rejected=$_.Exception.Message.Contains('start-team.zip') }
+        Assert-True $rejected "skill file $case"
+        & $generate
+        & $generate -Check
+    }
     [IO.File]::AppendAllText((Join-Path $temp 'hosts/elephant.txt'),'updated',$utf8)
     Expect-Drift 'kit.txt'
     & $generate

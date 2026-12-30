@@ -131,7 +131,9 @@ if ($Mode -in @('Configure','Plan')) {
     $profileData=Get-Interview
     $save=$true
 } else {
-    $profileData=Update-Profile (Get-Content -LiteralPath $file -Raw -Encoding UTF8 | ConvertFrom-Json)
+    try { $stored=Get-Content -LiteralPath $file -Raw -Encoding UTF8 | ConvertFrom-Json }
+    catch { throw "Cannot read $file. Run Setup.ps1 -Mode Reset to choose again. $($_.Exception.Message)" }
+    $profileData=Update-Profile $stored
 }
 $plan=Get-TeamPlan $profileData
 if ($Mode -eq 'Plan') { $plan | ConvertTo-Json -Depth 4; return }

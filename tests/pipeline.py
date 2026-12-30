@@ -233,6 +233,64 @@ class Project(unittest.TestCase):
         (self.root / "parameter.yml").unlink()
         self.only("parameter.yml is missing")
 
+    def test_secrets_and_build_variables(self):
+        model = "Claims.SemanticModel/definition/more.tmdl"
+        for path, text in [(model, 'expression S = "Server=x;Password=Pa$$w0rd99;"\n'), (model, 'expression S = "x;Pwd=$tart1234;"\n'),
+                           (model, 'expression S = "https://x.example/f?sv=1&sig=abcdEFGH1234%2Babcdefgh"\n'), ("q.pq", 'Password="Hunter22x"\n'),
+                           ("q.sql", "CREATE LOGIN x WITH PASSWORD = N'Hunter22x'\n")]:
+            self.put(path, text)
+            self.only("looks like a password")
+            (self.root / path).unlink()
+        self.put("x.yml", "password: $(DbPassword)\nclient_secret: ${{ secrets.X }}\npwd: $DB_PASSWORD\n")
+        self.put("q.sql", "SELECT 1 FROM a JOIN b ON a.password = b.password\n")
+        self.put(model, "expression P = Password = Text.Upper(x)\n")
+        self.assertEqual(self.problems(), [])
+
+    def test_unexpected_json_is_reported_not_a_crash(self):
+        for path, text in [("Claims.Report/definition.pbir", "[]"), ("Claims.Report/definition.pbir", '{"datasetReference": null}'),
+                           ("Old.SemanticModel/model.bim", '{"model": null}'), ("Claims.Report/.platform", "[]")]:
+            old = (self.root / path).read_text(encoding="utf-8") if (self.root / path).is_file() else None
+            self.put(path, text)
+            self.only("cannot be read")
+            (self.root / path).unlink() if old is None else self.put(path, old)
+        (self.root / "parameter.yml").write_bytes(GOOD.encode("utf-16"))
+        self.assertTrue(any("not UTF-8" in p for p in self.problems()))
+
+    def test_copied_item_and_merge_conflict(self):
+        def item(key):
+            return json.dumps({"config": {"logicalId": key}})
+        key = "aaaaaaaa-0000-0000-0000-000000000001"
+        self.put("Claims.Report/.platform", item(key))
+        self.put("Copy.Report/.platform", item(key.upper()))
+        self.only("same logicalId")
+        for path in ("Claims.Report", "Copy.Report"):
+            self.put(f"{path}/.platform", item("00000000-0000-0000-0000-000000000000"))
+        self.assertEqual(self.problems(), [])
+        self.put("Claims.SemanticModel/definition/tables/T.tmdl", "<<<<<<< HEAD\ntable T\n=======\ntable T\n>>>>>>> other\n")
+        self.assertEqual(sum("merge conflict" in p for p in self.problems()), 2)
+
+    def test_removed_or_inactive_relationship(self):
+        path = "Claims.SemanticModel/definition/relationships.tmdl"
+        link = "relationship 1111\n\tfromColumn: 'Claim Lines'.DateKey\n\ttoColumn: Date.Key\n\n"
+        self.put(path, link + link.replace("DateKey", "PaidKey"))
+        self.save()
+        self.git("tag", "linked")
+        self.put(path, link.replace("1111", "2222") + link.replace("DateKey", "PaidKey"))
+        self.assertEqual(self.problems("linked"), [])
+        self.put(path, link)
+        self.only("relationship Claims/'Claim Lines'.PaidKey to Date.Key was removed", "linked")
+        self.put(path, link + link.replace("DateKey", "PaidKey").replace("\n\n", "\n\tisActive: false\n"))
+        self.only("relationship Claims/'Claim Lines'.PaidKey", "linked")
+        def model(links):
+            return json.dumps({"model": {"relationships": links}})
+        one = {"fromTable": "A", "fromColumn": "K", "toTable": "B", "toColumn": "K"}
+        self.put(path, link + link.replace("DateKey", "PaidKey"))
+        self.put("Old.SemanticModel/model.bim", model([one]))
+        self.save()
+        self.git("tag", "json-link")
+        self.put("Old.SemanticModel/model.bim", model([{**one, "isActive": False}]))
+        self.only("relationship Old/A.K to B.K", "json-link")
+
     def test_starter_settings_are_not_deployable_as_shipped(self):
         self.put("parameter.yml", (STARTER / "parameter.yml").read_text(encoding="utf-8"))
         self.assertTrue(any("REPLACE_ME" in p for p in self.problems()))

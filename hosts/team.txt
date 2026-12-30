@@ -74,7 +74,7 @@ The original wording, owner, approved amendments and examples. Use supplied text
 
 ## Procedure
 
-1. Identify the decision, current pain and measurable outcome. Separate the proposed solution from the actual constraint.
+1. Identify the decision, current pain and measurable outcome. If unclear, ask what triggered the request, how people cope today, who else relies on it and what would show it worked. Separate the proposed solution from the actual constraint.
 2. For each metric fix the grain, identifier, qualifying event, period, timezone, exclusions, blanks, aggregation, drillthrough and security context. Show both answers for any ambiguity.
 3. Record the load-time and refresh targets, the accepted tolerance against the reference and who approves the result. If access depends on the person, record which source maps people to data and who maintains it. Leave an unanswered target open with its owner.
 4. Draft one actor and one testable SHALL per ID. Keep rationale separate. Record the source, parent, owner, version and decision state.
@@ -452,7 +452,7 @@ A source map and proposed update with sensitive fields removed. A readable ticke
 | Scope | This document defines the team. Instructions to review this document grant no rights to change an external project. |
 | Evidence status | Architectural proposal. Check release notes and local test results separately. Independent validation is a per-assignment responsibility. |
 
-**Can a qualified reader explain the workflow, stopping conditions and completion evidence using this document alone?** That is the first review question. No other file is required for that comprehension test. This document contains no live project assignments or credentials.
+**Can a qualified reader explain the workflow, stopping conditions and completion evidence using this document alone?** That is the first review question. This document contains no live project assignments or credentials.
 
 ## 1. Design intent
 
@@ -465,7 +465,7 @@ The framework covers business analysis, SQL and Power Query transformations, sem
 | Design objective | Observable acceptance check |
 | --- | --- |
 | Reproducibility | A fresh reader can reconstruct the intended outcome, constraints, open decisions and next permitted action from the written handoff. |
-| Fidelity to the request | Each original obligation has a disposition. Each delivered change traces to an in-scope need or authorized amendment. |
+| Fidelity to the request | Each original obligation has a disposition. Each delivered change traces to an in-scope need, authorized amendment or listed cosmetic extra. |
 | Correctness | A separate reviewer can reproduce material results from independent evidence at the agreed grain and filter context. |
 | Controlled execution | An operation outside the authorized scope stays unexecuted even when the account has sufficient technical privileges. |
 | Proportionate effort | A formatting-only request can finish without a second agent. A change to a business definition cannot bypass independent review. |
@@ -608,9 +608,9 @@ Evidence may be observed, independently reproduced, inferred, assumed or unknown
 
 Every formal requirement record carries a stable ID, revision, actor, source and parent, statement, separate rationale, owner, acceptance criterion, verification method and lifecycle state. The verification record adds test ID, evaluated version, expected and observed outcome, evidence location, reviewer and status. Use inspection, analysis, demonstration or execution as appropriate to the claim.
 
-Preserve each ID when ownership changes. Never reuse a retired ID. Replace a materially different obligation with a linked successor. A proposed lifecycle is **Draft → Under review → Approved → Superseded or Retired**. A rejected proposal retains its history. Approval, verification and deployment are separate facts. No new permanent identifier convention is adopted here.
+Preserve each ID when ownership changes. Never reuse a retired ID. Replace a materially different obligation with a linked successor. A proposed lifecycle is **Draft → Under review → Approved → Superseded or Retired**. A rejected proposal retains its history. Approval, verification and deployment are separate facts.
 
-The original set of 48 CORE candidates is accounted for below. The ownership map records proposed moves. The behavior is specified within this document, with no prior register needed.
+The original set of 48 CORE candidates is accounted for below. The ownership map records proposed moves.
 
 | Proposed home or disposition | CORE suffixes | Responsibility or destination |
 | --- | --- | --- |

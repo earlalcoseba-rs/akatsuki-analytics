@@ -10,7 +10,7 @@
 | Scope | This document defines the team. Instructions to review this document grant no rights to change an external project. |
 | Evidence status | Architectural proposal. Check release notes and local test results separately. Independent validation is a per-assignment responsibility. |
 
-**Can a qualified reader explain the workflow, stopping conditions and completion evidence using this document alone?** That is the first review question. No other file is required for that comprehension test. This document contains no live project assignments or credentials.
+**Can a qualified reader explain the workflow, stopping conditions and completion evidence using this document alone?** That is the first review question. This document contains no live project assignments or credentials.
 
 ## 1. Design intent
 
@@ -23,7 +23,7 @@ The framework covers business analysis, SQL and Power Query transformations, sem
 | Design objective | Observable acceptance check |
 | --- | --- |
 | Reproducibility | A fresh reader can reconstruct the intended outcome, constraints, open decisions and next permitted action from the written handoff. |
-| Fidelity to the request | Each original obligation has a disposition. Each delivered change traces to an in-scope need or authorized amendment. |
+| Fidelity to the request | Each original obligation has a disposition. Each delivered change traces to an in-scope need, authorized amendment or listed cosmetic extra. |
 | Correctness | A separate reviewer can reproduce material results from independent evidence at the agreed grain and filter context. |
 | Controlled execution | An operation outside the authorized scope stays unexecuted even when the account has sufficient technical privileges. |
 | Proportionate effort | A formatting-only request can finish without a second agent. A change to a business definition cannot bypass independent review. |
@@ -166,9 +166,9 @@ Evidence may be observed, independently reproduced, inferred, assumed or unknown
 
 Every formal requirement record carries a stable ID, revision, actor, source and parent, statement, separate rationale, owner, acceptance criterion, verification method and lifecycle state. The verification record adds test ID, evaluated version, expected and observed outcome, evidence location, reviewer and status. Use inspection, analysis, demonstration or execution as appropriate to the claim.
 
-Preserve each ID when ownership changes. Never reuse a retired ID. Replace a materially different obligation with a linked successor. A proposed lifecycle is **Draft → Under review → Approved → Superseded or Retired**. A rejected proposal retains its history. Approval, verification and deployment are separate facts. No new permanent identifier convention is adopted here.
+Preserve each ID when ownership changes. Never reuse a retired ID. Replace a materially different obligation with a linked successor. A proposed lifecycle is **Draft → Under review → Approved → Superseded or Retired**. A rejected proposal retains its history. Approval, verification and deployment are separate facts.
 
-The original set of 48 CORE candidates is accounted for below. The ownership map records proposed moves. The behavior is specified within this document, with no prior register needed.
+The original set of 48 CORE candidates is accounted for below. The ownership map records proposed moves.
 
 | Proposed home or disposition | CORE suffixes | Responsibility or destination |
 | --- | --- | --- |

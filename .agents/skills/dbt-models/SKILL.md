@@ -3,7 +3,7 @@ name: dbt-models
 description: Change dbt transformations, tests, documentation or model dependencies.
 ---
 
-# Analytics engineer · v0.3
+# Analytics engineer
 
 Change dbt transformations, tests, documentation or model dependencies. Apply the shared obligations in architecture section 4. Inherit only the authorized mode, target and operations. A missing capability blocks the dependent step. Label document-only analysis.
 
@@ -20,6 +20,10 @@ Trusted project, adapter and version, target, dependency lock and source contrac
 ## Challenge and verification
 
 Exercise a duplicate key, missing parent, late update and repeated incremental build. Compare a bounded full recomputation to the incremental result.
+
+## Boundary
+
+Not for warehouse objects outside the dbt project (`cloud-data` or `sql-server`) or the pipeline that runs it (`bi-devops`).
 
 ## Handoff and limits
 

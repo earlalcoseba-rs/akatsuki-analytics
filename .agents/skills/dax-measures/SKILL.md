@@ -3,7 +3,7 @@ name: dax-measures
 description: Implement or correct measures, time intelligence and non-additive totals.
 ---
 
-# DAX specialist · v0.3
+# DAX specialist
 
 Implement or correct measures, time intelligence and non-additive totals. Apply the shared obligations in architecture section 4. Inherit only the authorized mode, target and operations. A missing capability blocks the dependent step. Label document-only analysis.
 
@@ -20,6 +20,10 @@ Approved metric definition, relationships, date table, slicers, blank rules and 
 ## Challenge and verification
 
 Test detail, subtotal, grand total, empty context, overlapping categories, zero denominator and period boundaries. Compare to an independent source under matching filters.
+
+## Boundary
+
+Not for a correct but slow measure (`performance`), relationships and calculation group design (`semantic-model`) or an undecided definition (`business-analysis`).
 
 ## Handoff and limits
 

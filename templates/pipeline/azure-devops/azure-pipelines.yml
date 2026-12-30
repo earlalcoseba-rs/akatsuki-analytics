@@ -1,0 +1,75 @@
+# Copy to azure-pipelines.yml in the repository root and create one pipeline from it.
+# Add it as Build validation in the main branch policy. That runs the checks on each pull request.
+# To deploy, a person runs it from main with a target and one merged commit.
+trigger: none
+pr: none
+parameters:
+  - name: target
+    displayName: Deploy to
+    type: string
+    default: none
+    values: [none, development, production]
+  - name: commit
+    displayName: Full 40-character commit from the main branch (deployment only)
+    type: string
+    default: none
+pool:
+  vmImage: ubuntu-latest
+stages:
+  - stage: Check
+    jobs:
+      - job: check
+        steps:
+          - checkout: self
+            fetchDepth: 0
+          - ${{ if eq(parameters.target, 'none') }}:
+              - bash: |
+                  if [ -n "$SYSTEM_PULLREQUEST_TARGETBRANCH" ]; then
+                    python3 pipeline/check.py --base "origin/${SYSTEM_PULLREQUEST_TARGETBRANCH#refs/heads/}"
+                  else
+                    python3 pipeline/check.py
+                  fi
+          - ${{ else }}:
+              - ${{ if eq(parameters.target, 'production') }}:
+                  - bash: python3 pipeline/approval.py azure production
+                    displayName: Confirm that production has an approver
+                    env:
+                      TOKEN: $(System.AccessToken)
+              - bash: |
+                  [ "$BUILD_SOURCEBRANCH" = "refs/heads/main" ] || { echo "STOP Run this from main"; exit 1; }
+                  [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo "STOP Give the full commit"; exit 1; }
+                  git merge-base --is-ancestor "$COMMIT" HEAD || { echo "STOP The commit is not on main"; exit 1; }
+                  git checkout --quiet "$COMMIT"
+                  python3 pipeline/check.py
+                displayName: Confirm that the commit is merged and passes the checks
+                env:
+                  COMMIT: ${{ parameters.commit }}
+  - ${{ if ne(parameters.target, 'none') }}:
+      - stage: Deploy
+        dependsOn: Check
+        variables:
+          - group: powerbi-${{ parameters.target }}
+        jobs:
+          - deployment: deploy
+            environment: ${{ parameters.target }}
+            strategy:
+              runOnce:
+                deploy:
+                  steps:
+                    - checkout: self
+                      fetchDepth: 0
+                    - task: AzureCLI@2
+                      inputs:
+                        azureSubscription: powerbi-${{ parameters.target }}
+                        scriptType: bash
+                        scriptLocation: inlineScript
+                        inlineScript: |
+                          set -e
+                          git checkout --quiet "$COMMIT"
+                          python3 -m venv "$AGENT_TEMPDIRECTORY/venv"
+                          "$AGENT_TEMPDIRECTORY/venv/bin/pip" install --quiet fabric-cicd==1.6.0
+                          "$AGENT_TEMPDIRECTORY/venv/bin/python" pipeline/deploy.py --target "$TARGET" --workspace-id "$WORKSPACE_ID"
+                      env:
+                        COMMIT: ${{ parameters.commit }}
+                        TARGET: ${{ parameters.target }}
+                        WORKSPACE_ID: $(WORKSPACE_ID)

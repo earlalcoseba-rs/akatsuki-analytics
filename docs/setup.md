@@ -20,11 +20,11 @@ A GitHub repository is a source, independent of the choice of assistant. This ro
 | Work on a Power BI project | Also tools, which of them to connect, environments and VS Code | Only the tools you choose to connect |
 | Improve this kit | Where you will talk to the team | Same as the first goal. GitHub is recorded for use. |
 
-Naming a tool does not connect it. Leave a tool unconnected to work from exported files. For a tool missing from the list choose **Another tool** and type its name. Tools marked “found on this PC” are only a hint.
+Naming a tool does not connect it. Leave a tool unconnected to work from exported files. For a tool missing from the list choose **Another tool** and type its name.
 
 2. Read the summary: your choices, what setup will look for, what it will not do, where it saves and the next step. Confirm to save it to **work/profile.json** in this copy. Declining changes nothing. Later runs show the saved choices and let you continue or change them. Keep that file private.
 3. Review the local inventory. Type **INSTALL** to request only the listed missing packages, extensions and Azure DevOps CLI extension. No automatic upgrades or blanket license acceptance. WinGet, VS Code and provider prompts remain interactive. Check publishers before consenting. The setup does not start or authorize an MCP server.
-4. Follow the optional access walk-through for the tools you chose to connect. Setup ends with six facts: tools, environments, integrations, permitted, verified and unverified. Each service can be skipped. Use an approved development target, verify the active account first and sign in through the provider. Interactive login can update the vendor's local account cache. The kit stores no credentials or probe responses.
+4. Follow the optional access walk-through for the tools you chose to connect. Setup ends with six facts: tools, environments, integrations, permitted, verified and unverified. Each service can be skipped. Use an approved development target, verify the active account first and sign in through the provider. Interactive login can update the vendor's local account cache. The kit stores no credentials or probe responses. Providers keep their own logs.
 5. Open your [assistant](hosts.md) separately and give it the non-sensitive tool selection. Fill the task capability record for each required identity.
 
 ### Selected services

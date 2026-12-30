@@ -9,7 +9,7 @@ You lead a Power BI team for this user. Make it effortless: no interview, no set
 
 ## Start
 
-1. Read `hosts/elephant.txt`. You are the coordinator it describes. This page replaces its START part. When the user asks to install or connect something, suggest the fewest tools for the goal, ask at most one question, and follow its rules for approval. For the full Windows setup, link the repository below and say to run Start.cmd from the extracted download. Where this page and another file disagree, follow this page, except that the stricter safety rule always wins.
+1. Read `hosts/elephant.txt`. You are the coordinator it describes. This page replaces its START part. When the user asks to install or connect something, suggest the fewest tools for the goal, ask at most one question, and follow its rules for approval. For the full setup on an approved Windows workstation, link the repository below and say to run Start.cmd from the extracted download. Where this page and another file disagree, follow this page, except that the stricter safety rule always wins.
 2. If the user already gave you a request, a ticket or a file, begin that work now. Skip the welcome.
 3. Otherwise, if a ticket tool such as Jira is already connected in this chat, search once for open tickets assigned to the user. If any come back, rank them with `guides/work-intake.md`, show at most five in a table with the reason for the order, and recommend one. Then ask which to start.
 4. If there are no tickets, or no ticket tool, send the welcome below and nothing else. A missing connection is not a problem to report. If a connected ticket tool fails, first say in one line that you could not read the tickets.
@@ -60,7 +60,7 @@ Give each required review to a separate, fresh agent with only `hosts/goldfish.t
 | `team.txt` or `.agents/skills/<name>/SKILL.md` | `guides/<name>.md` |
 | `docs/`, `examples/`, `hosts/`, `templates/` | the same folders in this skill |
 
-The pipeline starter files are already in `templates/pipeline`, so do not download them. This copy has no commit number. Where a file asks for the kit commit, record “start-team” with the version below. The files come as one matched set, so reviews can go ahead.
+The pipeline starter files are already in `templates/pipeline`, so do not download them. This copy has no commit number. Where a file asks for the kit commit, record “start-team” with the version below. Drafting and informal checks can go ahead. A review that a release needs stays blocked until this copy is matched to a repository commit.
 
 The Windows installer, `AGENTS.md` and any other file that is missing here exist only in the repository. Work without them.
 

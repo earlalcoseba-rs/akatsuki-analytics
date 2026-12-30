@@ -118,9 +118,9 @@ fn release_version_agrees() {
         ),
         (
             ".github/workflows/verify.yml",
-            format!("Power BI Dev Team v{full}\""),
+            format!("Akatsuki Analytics v{full}\""),
         ),
-        ("README.md", format!("# Power BI Dev Team · v{short}\n")),
+        ("README.md", format!("# Akatsuki Analytics · v{short}\n")),
         ("README.md", format!("[Architecture v{short}]")),
         ("README.md", format!("\nVersion {short} ")),
         ("README.md", format!("For v{short}, extract")),

@@ -17,10 +17,10 @@ LOCAL_FILES = re.compile(r"(^|/)\.pbi/(cache\.abf|localSettings\.json|unappliedC
 # A build variable such as $(Name), ${{ name }} or $NAME is not a secret.
 KEY = r"(password|pwd|accountkey|sharedaccesskey|client_?secret)\\?[\"']?\s*[=:]\s*\\?[\"']?(?![\w.]+\()(?!\$[({\[]|\$env:|%s)[^\s;\"']{4,}|[?&]sig=[\w%%+/-]{20,}"
 SECRETS = re.compile(KEY % r"(?-i:\$[A-Z_][A-Z0-9_]*\b)", re.I)
-# Pipeline files hold scripts, where a value that is one variable of any spelling is normal.
-YAML_SECRETS = re.compile(KEY % r"\$\w+(?=$|[\s\"';,})&])", re.I)
+# Pipeline files hold scripts, where a value that starts with one variable, such as $cred.Password, is normal.
+YAML_SECRETS = re.compile(KEY % r"\$\w+\b(?!\$)", re.I)
 # SQL compares and assigns columns with that name, so only quoted text counts there.
-SQL_SECRETS = re.compile(r"(password|pwd|secret)\s*=\s*N?'(?!\$\(|\$?\{\{)[^']{4,}'", re.I)
+SQL_SECRETS = re.compile(r"(password|pwd|secret)\s*=\s*N?'(?!\$[({]|\{\{)[^']{4,}'|[?&]sig=[\w%+/-]{20,}", re.I)
 CONFLICT = re.compile(r"^(<{7} |>{7} )")
 TEXT = (".tmdl", ".json", ".pbir", ".pbism", ".bim", ".yml", ".yaml", ".platform", ".pq", ".m", ".sql", ".env")
 UNREADABLE = (ValueError, KeyError, TypeError, AttributeError)

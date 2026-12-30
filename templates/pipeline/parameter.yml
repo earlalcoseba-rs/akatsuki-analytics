@@ -2,6 +2,7 @@
 # find_value is text saved in your PBIP files, normally the development connection.
 # The deployment tool replaces that text everywhere. Use the whole connection text.
 # A short name such as Sales would also rename tables and measures.
+# From definition.pbir copy text exactly as saved, including any \" in both values.
 # Every entry needs both targets. Never put a password or key here.
 # Reference: https://microsoft.github.io/fabric-cicd/latest/how_to/parameterization/
 find_replace:

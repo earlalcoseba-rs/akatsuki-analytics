@@ -55,7 +55,7 @@ Expect two claims in each category, three overall and both lines for claim 103. 
 | Keep refreshes, gateways, capacity and workspaces healthy | Platform administration |
 | Independently assess comprehension, design, readiness, technical results and business alignment | Goldfish, a fresh reviewer for each assignment |
 
-[Architecture v0.5](docs/architecture.md) is the proposed operating standard for this pilot. It maps all 48 original CORE identifiers and defines three authority levels, seven gates and five independent reviews. [Specialist guides](.agents/skills) and [private task templates](templates/task) implement the workflow. No agent runs continuously. Actual delegation, isolation and connector access depend on the host.
+[Architecture v0.5](docs/architecture.md) is the proposed operating standard for this pilot. It maps all 48 original CORE identifiers and defines three authority levels, seven gates and five independent reviews. [Specialist guides](.agents/skills), with their [sources](docs/sources.md), and [private task templates](templates/task) implement the workflow. No agent runs continuously. Actual delegation, isolation and connector access depend on the host.
 
 ## For developers
 

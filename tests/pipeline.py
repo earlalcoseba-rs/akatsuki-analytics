@@ -155,6 +155,46 @@ class Project(unittest.TestCase):
         (self.root / "Claims.Report/.platform").unlink()
         self.only("no .platform file")
 
+    def test_report_bound_by_connection_needs_a_setting(self):
+        model = "11111111-2222-3333-4444-555555555555"
+        for link in ({"connectionString": f"Data Source=x;semanticmodelid={model}"}, {"connectionString": None, "pbiModelDatabaseName": model}):
+            self.put("Claims.Report/definition.pbir", json.dumps({"datasetReference": {"byConnection": link}}))
+            self.put("parameter.yml", GOOD)
+            self.only("bound to published model")
+            self.put("parameter.yml", GOOD + f"  - find_value: {model}\n    replace_value:\n      development: {model}\n      production: 99999999-2222-3333-4444-555555555555\n")
+            self.assertEqual(self.problems(), [])
+            setting = (self.root / "parameter.yml").read_text(encoding="utf-8")
+            for extra in ("item_type: SemanticModel", "item_name: Other", "file_path: /Other.Report/definition.pbir", "is_regex: 'true'"):
+                self.put("parameter.yml", setting + f"    {extra}\n")
+                self.only("without filters or patterns")
+            self.put("parameter.yml", setting.replace(f"- find_value: {model}", f"- item_type: SemanticModel\n    find_value: {model}"))
+            self.only("without filters or patterns")
+        self.put("Claims.Report/definition.pbir", json.dumps({"datasetReference": {}}))
+        self.put("parameter.yml", GOOD)
+        self.only("without a model ID")
+
+    def test_setting_for_one_report_does_not_clear_another(self):
+        model = "11111111-2222-3333-4444-555555555555"
+        whole = f"Data Source=x;Initial Catalog=Sales;semanticmodelid={model}"
+        for name, link in (("Claims", {"connectionString": whole}), ("Other", {"connectionString": None, "pbiModelDatabaseName": model})):
+            self.put(f"{name}.Report/definition.pbir", json.dumps({"datasetReference": {"byConnection": link}}))
+            self.put(f"{name}.Report/.platform", "{}")
+        self.put("parameter.yml", GOOD + f"  - find_value: {whole}\n    replace_value:\n      development: {whole}\n      production: {whole.replace('1111', '9999')}\n")
+        self.only("Other.Report")
+
+    def test_setting_must_change_the_model_for_production(self):
+        model = "11111111-2222-3333-4444-555555555555"
+        whole = f"Data Source=Dev WS;semanticmodelid={model}"
+        self.put("Claims.Report/definition.pbir", json.dumps({"datasetReference": {"byConnection": {"connectionString": whole}}}))
+        entry = "  - find_value: {0}\n    replace_value:\n      development: {0}\n      production: {1}\n"
+        same_model = entry.format(whole, whole.replace("Dev", "Prod"))
+        good = entry.format(whole, whole.replace("Dev", "Prod").replace("1111", "9999"))
+        for settings in (same_model, entry.format("Dev WS", "Prod WS") + good):
+            self.put("parameter.yml", GOOD + settings)
+            self.only("is bound to published model")
+        self.put("parameter.yml", GOOD + good)
+        self.assertEqual(self.problems(), [])
+
     def test_settings_need_both_targets(self):
         self.put("parameter.yml", GOOD.replace("      production: prod-sql # live\n", ""))
         self.only("no value for production")

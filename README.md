@@ -32,7 +32,7 @@ Create a ChatGPT or Claude Project, or configure an agent in Microsoft 365 Copil
 2. Choose a goal: try it with sample data, work on a Power BI project, or improve this kit. Only a project asks about tools, and naming a tool does not connect it. Type **?** for help. A summary appears before anything is saved. Installation and each service check are optional.
 3. Follow the displayed host instructions. For GitHub Copilot Enterprise, Codex or Claude Code, open the extracted folder in the approved client. Check the actual agent's access before depending on a tool.
 
-The [installer](scripts/Setup.ps1) covers Power BI, Fabric, SQL Server, Snowflake, Databricks, dbt, Jira Cloud, HaloITSM, Azure DevOps Services and GitHub, and records other tools by name. It can request missing Windows packages and matching extensions. Nine CLI probes and a guided HaloITSM portal check cover specific operations. Corporate policies, licenses, login and role grants remain with the organization.
+The [installer](scripts/Setup.ps1) covers Power BI, Fabric, SQL Server, Snowflake, Databricks, dbt, Jira Cloud, Confluence Cloud, HaloITSM, Azure DevOps Services and GitHub, and records other tools by name. It can request missing Windows packages and matching extensions. Ten CLI probes and a guided HaloITSM portal check cover specific operations. Corporate policies, licenses, login and role grants remain with the organization.
 
 ## Try it in two minutes
 

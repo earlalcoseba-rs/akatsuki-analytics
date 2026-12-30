@@ -31,7 +31,7 @@ if ($Service -eq 'HaloITSM') {
     } else { Write-Warning 'UNVERIFIED | HaloITSM | ticket read' }
     return
 }
-$cli = @{PowerBI='az';Fabric='az';AzureDevOps='az';SQLServer='sqlcmd';Snowflake='snow';Databricks='databricks';dbt='dbt';Jira='acli';GitHub='git'}[$Service]
+$cli = @{PowerBI='az';Fabric='az';AzureDevOps='az';SQLServer='sqlcmd';Snowflake='snow';Databricks='databricks';dbt='dbt';Jira='acli';Confluence='acli';GitHub='git'}[$Service]
 $exe=Find-Application $cli
 if (!$exe) { Write-Warning "UNAVAILABLE | $Service | $cli. Reopen setup after installation."; return }
 Write-Host "Using $exe"
@@ -95,5 +95,11 @@ switch ($Service) {
         Invoke-Login @('jira','auth','login','--web')
         $key=Read-Field 'Approved test issue key' '^[A-Z][A-Z0-9_]*-[1-9][0-9]*$'
         Invoke-Probe @('jira','workitem','view',$key,'--fields','summary') 'issue summary read'
+    }
+    Confluence {
+        # Its sign-in is separate from Jira's, even in the same program.
+        Invoke-Login @('confluence','auth','login','--web')
+        $page=Read-Field 'Approved test page ID (the number in its web address)' '^[1-9][0-9]{0,18}$'
+        Invoke-Probe @('confluence','page','view','--id',$page) 'page read'
     }
 }

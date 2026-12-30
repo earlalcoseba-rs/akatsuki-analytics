@@ -1,6 +1,6 @@
-# Power BI Dev Team · v0.6
+# Akatsuki Analytics · v0.6
 
-Set up a reusable Power BI team in ChatGPT, Claude or Copilot. One coordinator keeps the business request in view, specialist guides cover delivery, and a fresh reviewer challenges the result. Start with synthetic data or connect only the tools you use.
+A Power BI development team kit. Set up a reusable team in ChatGPT, Claude or Copilot. One coordinator keeps the business request in view, specialist guides cover delivery, and a fresh reviewer challenges the result. Start with synthetic data or connect only the tools you use.
 
 **[Start in chat](docs/hosts.md)** · [From request to live report](docs/delivery.md) · [Run the host checks](docs/replay.md) · [Source ZIP](https://github.com/earlalcoseba-rs/power-bi-dev-team/archive/refs/heads/main.zip)
 

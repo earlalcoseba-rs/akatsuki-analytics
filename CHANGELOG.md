@@ -1,9 +1,10 @@
 # Changes
 
-Versions 0.5 and 0.6 are available as source. The latest packaged download is v0.3.0.
+Versions 0.4, 0.5 and 0.6 are available as source only. The latest packaged download is v0.3.0.
 
 ## 0.6.0 · 30 December 2026
 
+- **Name:** the project is now called Akatsuki Analytics. Role names and guide IDs stay the same.
 - **Coordinator:** looks for the real need behind a request, traces effects from source to reader, sorts extras into needed, separate or small, and proposes linked sub-tickets.
 - **Tickets:** ranks assigned work, checks whether a report already answers a request, follows up quiet testers and learns from reopened tickets.
 - **Guides:** all 16 gained checks against mistakes that raise no error. The less obvious rules are linked in [sources](docs/sources.md).
@@ -21,6 +22,12 @@ Moving from 0.5 needs a fresh review record. See [moving from an earlier version
 - New guides for BI DevOps, platform administration and documentation.
 - One route from request to GitHub or Azure DevOps deployment, with starter pipelines.
 - Wider governance and report design guides.
+
+## 0.4.0 · 30 December 2026
+
+- Setup in chat resumes from partial answers.
+- Reviews are tied to a kit commit and instruction ID.
+- Replay checks for testing each host.
 
 ## 0.3.0 · 29 December 2026
 

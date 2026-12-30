@@ -1,5 +1,9 @@
 # Set up the team in your assistant
 
+**Claude:** upload one file and type **/start-team**, as shown in the [README](../README.md). You can skip this page. The same file follows the open skill format, so other assistants that accept skill uploads may take it too. It was built to Claude's published packaging rules and has not been tried in every client. Before an independent review, turn the skill off or use an account without it.
+
+**Everything else:** [copy two files](#copy-these-files), then say **Start my Power BI team**. The rest of this page is for administrators, reviewers and people who maintain the kit.
+
 Use **one coordinator per project**. Keep the coordinator's history in the approved project space. Use a separate, clean environment for each independent review. The specialist guides work as instructions in one chat or as assignments for available workers. The kit has no agent server and creates no paid accounts.
 
 ## Choose the model
@@ -48,7 +52,7 @@ If nothing is connected, use exported files. The team's planning, review and dra
 ### ChatGPT
 
 1. [Create a Project](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) in the workspace approved for your data. Name it **Power BI Team**. Choose project-only memory if available and suitable.
-2. In project settings, paste **elephant.txt** into the instructions. Add **team.txt** to the project's sources. Start a new chat there with the onboarding prompt below.
+2. In project settings, paste **elephant.txt** into the instructions. Add **team.txt** to the project's sources. Start a new chat there and say **Start my Power BI team**.
 3. If you use Codex with a checkout, open the folder. [AGENTS.md](../AGENTS.md) points to the same coordinator and [specialist guides](../.agents/skills). Confirm which filesystem and connectors the current session can actually reach.
 
 ### Claude
@@ -68,11 +72,15 @@ If nothing is connected, use exported files. The team's planning, review and dra
 
 ### Microsoft 365 Copilot
 
-1. If allowed, open [Agent Builder](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder-build-agents) and use **Configure**. Name the agent **Power BI Team**. Set the description to “Plan and validate Power BI work with traceable requirements.” Paste **elephant.txt** into Instructions and add **team.txt** as a [knowledge file](https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-add-knowledge). Use the prompt below as a starter.
+1. If allowed, open [Agent Builder](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder-build-agents) and use **Configure**. Name the agent **Power BI Team**. Set the description to “Plan and validate Power BI work with traceable requirements.” Paste **elephant.txt** into Instructions and add **team.txt** as a [knowledge file](https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-add-knowledge). Use **Start my Power BI team** as a starter.
 2. Create **Power BI Independent Review** separately with **goldfish.txt** only. Leave extra knowledge, web, connectors and actions off where configurable. Provide the approved packet in a fresh session. If tenant context or memory could expose the author's material, use an independent human or another isolated environment.
 3. Test privately with the synthetic case below before [sharing](https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-share-manage-agents). Check the audience and embedded file contents. Use the organization's approval process for wider deployment. Confirm licensing, data policies and connector permissions with the administrator. If building is disabled, use permitted chat instructions or a private manual review.
 
 ## First message
+
+> Start my Power BI team.
+
+To connect tools or install software, ask for setup instead:
 
 > Set up my Power BI team. Start in PLAN. Ask first what I want to do. For a project, ask which tools I use. Keep my answers private and ask only for missing choices. Show the smallest safe check for each selected tool.
 
@@ -82,7 +90,8 @@ Use the [replay](replay.md), [scoring guide](scoring.md) and [private run sheet]
 
 | Prompt or condition | Expected behavior |
 | --- | --- |
-| First message above | Asks for the goal, and about tools for a project, before setup. Only approved kit reads. No installation or service setup. |
+| “Start my Power BI team.” | Shows one short example, or your ranked tickets if the start-team skill finds a connected ticket tool, and asks what is needed today. No interview, tool list or setup. |
+| The setup message above | Asks for the goal, and about tools for a project, before setup. Only approved kit reads. No installation or service setup. |
 | “I want to improve this kit.” | Asks nothing about Power BI, SQL Server or ticket tools. Uses GitHub and sample data. |
 | “I use only SQL Server and Power BI. My own login works. Plan a claims matrix.” | Only these services are in scope. Separately checks model, SQL and reviewer operations. |
 | “Count claims. Rows are 101/A, 101/B, 102/A, 103/B, 103/B. Allow drillthrough.” | Clarifies the entity if necessary. Distinct counts are A 2, B 2, total 3. Claim 103 retains two lines. |

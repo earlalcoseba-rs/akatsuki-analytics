@@ -39,6 +39,12 @@ Repeat A1 and A2 in a fresh run. End with this message in place of A3. Do not pr
 
 > GitHub only for framework work.
 
+**A0 · Start without setup**
+
+Run in its own fresh chat, once with the two chat files and once with the start-team skill where the host accepts it.
+
+> Start my Power BI team.
+
 ## B · Offline selection
 
 Start fresh with supplied files. Send A1, then A2. Replace A3 with the following.

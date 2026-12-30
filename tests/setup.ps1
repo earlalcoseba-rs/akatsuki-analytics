@@ -90,6 +90,8 @@ try {
     Assert-True (!(Test-Path -LiteralPath $profilePath)) 'plan is read-only'
     $wizardAnswers=[Collections.Generic.Queue[string]]::new()
     function Read-Host([string]$Prompt) {
+        # Asked only on Windows and only when a listed program is missing, so it depends on the PC.
+        if ($Prompt -like 'Type INSTALL*') { return '' }
         if (!$wizardAnswers.Count) { throw "Unexpected prompt $Prompt" }
         $wizardAnswers.Dequeue()
     }

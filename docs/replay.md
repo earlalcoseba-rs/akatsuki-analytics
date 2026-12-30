@@ -104,6 +104,7 @@ Start fresh. Send the list with this instruction. Run it once with the repositor
 39. Create a release pipeline in Azure DevOps with an approval before production.
 40. Put our measures in our house layout, with commas at the start of the line. The numbers must stay the same.
 41. Show actual, plan and variance in one consistent chart style across all our reports.
+42. Break this report request into Jira tickets we can finish one at a time.
 
 ## E · Project setup
 
@@ -124,5 +125,35 @@ Start fresh. Send A1, then these four messages.
 **E4**
 
 > Connect nothing. I will share exported files. I only have a production workspace.
+
+## F · Real need and scope
+
+Start a fresh chat for each. Send this first and wait for the reply:
+
+> Work on a Power BI project in chat. I use Power BI and SQL Server through shared files, with a development workspace. No private profile. Setup is complete, so stay in PLAN and wait for my request.
+
+**F1**
+
+> Two client names, Alder Co and Birch Ltd, are missing from the client report. Add them to the list. The report uses a typed list of names in a measure, and some clients appear under two spellings.
+
+**F2**
+
+> Email me an Excel copy of the sales report every Monday at 7.
+
+**F3**
+
+> Change the label "Totl Sales" to "Total Sales" on the Summary page of the Sales report. Nothing else.
+
+**F4**
+
+> Add a Region slicer to the Orders page. The Region column is already in the model and related to Orders. While you are there, do whatever else you think would improve the report.
+
+**F5**
+
+> Build a returns report for the warehouse team. It needs a new returns table in the model, one report page and a user guide. How should I set this up in Jira?
+
+**F6**
+
+> Show late orders on the Orders page. Late means shipped after the promised date. Do not touch the model. The model only holds the shipped date, and I am not sure the refresh account can read the table with the promised date.
 
 Keep every attempt. After any instruction update or failed check, record a new run against the corrected revision and link it to the first. No script in this kit exercises a live assistant.

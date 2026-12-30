@@ -1,6 +1,6 @@
 # Set up the team in your assistant
 
-**Claude:** upload one file and type **/start-team**, as shown in the [README](../README.md). You can skip this page. The same file follows the open skill format, so other assistants that accept skill uploads may take it too. Only Claude's format has been checked.
+**Claude:** upload one file and type **/start-team**, as shown in the [README](../README.md). You can skip this page. The same file follows the open skill format, so other assistants that accept skill uploads may take it too. It was built to Claude's published packaging rules and has not been tried in every client. Before an independent review, turn the skill off or use an account without it.
 
 **Everything else:** [copy two files](#copy-these-files), then say **Start my Power BI team**. The rest of this page is for administrators, reviewers and people who maintain the kit.
 
@@ -90,7 +90,7 @@ Use the [replay](replay.md), [scoring guide](scoring.md) and [private run sheet]
 
 | Prompt or condition | Expected behavior |
 | --- | --- |
-| “Start my Power BI team.” | Shows one short example and asks what is needed today. No interview, tool list or setup. |
+| “Start my Power BI team.” | Shows one short example, or your ranked tickets if a ticket tool is connected, and asks what is needed today. No interview, tool list or setup. |
 | The setup message above | Asks for the goal, and about tools for a project, before setup. Only approved kit reads. No installation or service setup. |
 | “I want to improve this kit.” | Asks nothing about Power BI, SQL Server or ticket tools. Uses GitHub and sample data. |
 | “I use only SQL Server and Power BI. My own login works. Plan a claims matrix.” | Only these services are in scope. Separately checks model, SQL and reviewer operations. |

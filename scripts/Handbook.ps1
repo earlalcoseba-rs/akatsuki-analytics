@@ -72,14 +72,20 @@ function Get-SkillFiles {
 }
 function Test-Skill($Files) {
     if (!(Test-Path -LiteralPath $skillPath -PathType Leaf)) { return $false }
-    $zip=[IO.Compression.ZipFile]::OpenRead($skillPath)
+    try { $zip=[IO.Compression.ZipFile]::OpenRead($skillPath) } catch { return $false }
     try {
-        if ($zip.Entries.Count -ne $Files.Count) { return $false }
+        # Ordinal lists also rule out duplicates and changed capitals.
+        [string[]]$have=@($zip.Entries | ForEach-Object { $_.FullName })
+        [string[]]$want=@($Files.Keys)
+        [Array]::Sort($have,[StringComparer]::Ordinal)
+        [Array]::Sort($want,[StringComparer]::Ordinal)
+        if (($have -join '|') -cne ($want -join '|')) { return $false }
         foreach ($entry in $zip.Entries) {
-            if (!$Files.Contains($entry.FullName)) { return $false }
-            $reader=[IO.StreamReader]::new($entry.Open(),$utf8)
-            try { $found=$reader.ReadToEnd() } finally { $reader.Dispose() }
-            if ($found -cne ((Read-Text $Files[$entry.FullName])+"`n")) { return $false }
+            $buffer=[IO.MemoryStream]::new()
+            $stream=$entry.Open()
+            try { $stream.CopyTo($buffer) } finally { $stream.Dispose() }
+            $expected=$utf8.GetBytes((Read-Text $Files[$entry.FullName])+"`n")
+            if ([Convert]::ToBase64String($buffer.ToArray()) -cne [Convert]::ToBase64String($expected)) { return $false }
         }
     } finally { $zip.Dispose() }
     $true

@@ -37,4 +37,4 @@ The toolchain is pinned in [rust-toolchain.toml](../rust-toolchain.toml). From a
 
 The Windows wizard helps install and check tools such as Power BI Desktop, DAX Studio and SQL Server clients. The team works without it. For v0.6, extract the [source ZIP](https://github.com/earlalcoseba-rs/akatsuki-analytics/archive/refs/heads/main.zip) and open **Start.cmd**. The optional v0.6 helper requires a source build. See [tools and access](setup.md).
 
-The last packaged Windows download is [v0.3.0](https://github.com/earlalcoseba-rs/akatsuki-analytics/releases/tag/v0.3.0). It is older than this page and uses the 0.3 packet format. Keep it with its matching files.
+The last packaged Windows download is [v0.3.0](https://github.com/earlalcoseba-rs/akatsuki-analytics/releases/tag/v0.3.0), with an unsigned Rust helper and a [SHA-256 checksum](https://github.com/earlalcoseba-rs/akatsuki-analytics/releases/download/v0.3.0/power-bi-dev-team-windows-x64.zip.sha256). It is older than this page and uses the 0.3 packet format. Keep it with its matching files.

@@ -2,19 +2,25 @@
 
 A Power BI team inside your AI assistant. Give it a ticket, a wrong number, a slow page or a report idea. It works out what is needed, builds it with you, tests it and tells you what to check.
 
+This is a pilot, tested with sample data.
+
 ## Start in Claude
 
 1. **[Download start-team.zip](https://github.com/earlalcoseba-rs/akatsuki-analytics/raw/main/start/start-team.zip)**. Do not unzip it.
-2. In Claude, open **Customize > Skills**, choose **+**, then **Create skill > Upload a skill**, and pick the file.
+2. Open [claude.ai/plugins](https://claude.ai/plugins), choose **Add > Upload plugin**, and pick the file.
 3. Start a new chat and type **/start-team**.
 
-That is all. There is nothing to install or connect, and no questions to answer first.
+That is all. No other software, no connections and no questions to answer first. The file holds only written instructions and examples, and you can [read them here](start/SKILL.md).
 
-*No Skills page? Turn on code execution under **Settings > Capabilities**. On a work account, your administrator may need to allow it.*
+**If something looks different**
+
+- **Older menu:** use **Customize > Skills > + > Create skill > Upload a skill**.
+- **Upload is missing or refused:** turn on code execution in Claude's settings. On a work account your administrator may need to allow it. Meanwhile, use the message below.
+- **The command does nothing:** type **Start my Power BI team**.
 
 ## Start in another assistant
 
-Paste this into ChatGPT, Copilot or any assistant that can open links:
+Paste this into ChatGPT, Microsoft 365 Copilot or any assistant that can open links:
 
 ```text
 Start my Power BI team. Read and follow hosts/elephant.txt from
@@ -31,12 +37,12 @@ Say **demo**, or paste something real:
 
 ## What to expect
 
-- **You approve anything that matters.** The team asks before it publishes, changes a live report, database or ticket, or changes who has access.
-- **It works with what you have.** Paste or attach files. If your assistant is already connected to a tool such as Jira, the team can use it.
-- **Keep private data private.** Follow your company's rules on what you may share with an AI. Never paste passwords or real customer records.
+- **You approve anything that matters.** The team asks before it connects to live data, publishes, changes a report, database or ticket, or changes who has access.
+- **It works with what you have.** Paste DAX, SQL, an error message or a screenshot. If your assistant is already connected to a ticket tool such as Jira, starting the team also lists your own open tickets. It only reads them.
+- **Keep private data private.** Follow your company's rules on what you may share with an AI. A PBIX file usually contains data. Never share passwords or real customer records.
 
 ## More
 
 [From request to live report](docs/delivery.md) · [Other assistants](docs/hosts.md) · [Optional Windows setup](docs/setup.md) · [How the team works](docs/kit.md) · [Changes](CHANGELOG.md)
 
-This is a pilot, tested with sample data. Never put company or customer information in this public repository, its issues or pull requests.
+Never put company or customer information in this public repository, its issues or pull requests.

@@ -6,12 +6,16 @@ use std::{
 };
 mod check;
 
-const HELP: &str = "pbi-team 0.4.0 | run from the kit folder
+const HELP: &str = concat!(
+    "pbi-team ",
+    env!("CARGO_PKG_VERSION"),
+    " | run from the kit folder
   demo
   new TASK-ID
   packet TASK-ID GF-01|GF-02|GF-03|GF-04|GF-05 [--reveal]
   check TASK-ID [--tsv]    structural audit for the full G0-G5 route
-Only new writes files. A structural check cannot grant approval or release.";
+Only new writes files. A structural check cannot grant approval or release."
+);
 const KIT: &str = include_str!("../templates/task/kit.txt");
 const STAGES: [&str; 5] = ["GF-01", "GF-02", "GF-03", "GF-04", "GF-05"];
 macro_rules! templates {

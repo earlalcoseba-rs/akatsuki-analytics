@@ -1,10 +1,10 @@
-# Power BI development team · Architecture v0.4
+# Power BI development team · Architecture v0.5
 
-**Reference design · v0.4 · Public edition**
+**Reference design · v0.5 · Public edition**
 
 | Document control | Value |
 | --- | --- |
-| Document key | PBI-ARCH / 0.4 / PUBLIC |
+| Document key | PBI-ARCH / 0.5 / PUBLIC |
 | Decision owner | Product owner of the adopting Power BI team |
 | Purpose | Independent review of the proposed architecture before implementation |
 | Scope | This document defines the team. Instructions to review this document grant no rights to change an external project. |
@@ -73,7 +73,7 @@ The Elephant may do the work directly. A worker is justified by separately testa
 ### Knowledge and reuse
 
 1. **Universal rules** apply to every agent. Section 4 contains the complete proposed common baseline for this draft.
-2. **Organization profile** supplies approved terminology, formatting, branding, data handling, permitted services and release controls.
+2. **Organization profile** supplies the report template and its version, approved terminology, formatting, branding, data handling, permitted services and release controls. It also holds the code style for SQL, DAX and Power Query. A developer's own style applies where the organization has none.
 3. **Project profile** supplies the source of truth, schema, metric definitions, report dependencies, storage mode, audience and environment.
 4. **Task record** identifies the source request, active amendments, scope, decisions, tests and exact artifact revision.
 
@@ -81,7 +81,9 @@ Keep each fact in one authoritative location. Include a versioned, authorized co
 
 ### First use and handoff identity
 
-For setup from a repository, pin a commit and check AGENTS.md and hosts/elephant.txt separately. Record the result for each path. Distinguish an authorized repository read from supplied files and from unavailable access. Reuse known answers. The first setup question asks about tools if missing. After a partial answer, ask only for the missing choice needed next. “Chat only” settles the environment. An explicit “none” or request to work offline settles the service selection. A first assignment is optional for setup.
+For setup from a repository, pin a commit and check AGENTS.md and hosts/elephant.txt separately. Record the result for each path. Distinguish an authorized repository read from supplied files and from unavailable access. Reuse known answers. The first setup question asks for the goal if it is not evident: try the kit with sample data, work on a Power BI project, or improve the kit itself. The first needs no tools. The last needs only GitHub and sample data. For a project, ask which tools are used, including unlisted ones, which of them should be connected, and which environments exist. Using a tool is separate from connecting to it. After a partial answer, ask only for the missing choice needed next. “Chat only” settles where the person works. An explicit “none” or request to work offline settles the tool selection. A first assignment is optional for setup.
+
+Close setup with six facts: tools used, environments available, integrations the host supports, permitted operations, verified operations, and whatever is unavailable or unverified. Setup itself grants no operation.
 
 GitHub repository access is independent of the assistant and editor. Keep a GitHub-only request within its named scope. Report the repository, ref, exact operation, effective identity, observed result and limitations. Do not initiate a sign-in or infer write authority from tool selection.
 
@@ -196,18 +198,23 @@ The Elephant distinguishes the requested outcome from the proposed method. An ex
 
 ### Selecting expertise
 
-A skill declares its purpose, version, trigger, exclusions, required inputs, application operations, procedure, output contract, verification cases and limits. Use the smallest set that covers the assignment. If a mandatory check has no available skill, perform it through a qualified authorized alternative or mark it blocked.
+A skill declares its purpose, trigger, exclusions and their owners, required inputs, application operations, procedure, output contract, verification cases and limits. Use the smallest set that covers the assignment. If a mandatory check has no available skill, perform it through a qualified authorized alternative or mark it blocked. The kit commit identifies the skill version.
 
-| Trigger | Expertise and evidence needed |
-| --- | --- |
-| Ambiguous KPI or scope | Business analysis and requirements engineering. Supply a worked counterexample distinguishing definitions. |
-| Changed SQL, Power Query or model | Source profiling and modeling. Establish key uniqueness, join effects, date roles and filter paths. |
-| DAX or calculation change | Measure design and reconciliation. Check detail, totals, blanks, boundary values and multiple selections. |
-| Report interaction or design | Visual design and accessibility. Demonstrate the intended user action on the target canvas. |
-| Architecture or performance change | Compare a simpler viable option when one exists. Identify the extra benefit, an invalidating condition and comparable before/after evidence. |
-| Access or release change | Governance and recovery. Identify authorized and excluded audiences, affected dependencies and restoration steps. |
+| Trigger | Skills | Evidence needed |
+| --- | --- | --- |
+| New, duplicate or conflicting tickets | `work-intake` | Source IDs, latest amendments and who owns each. |
+| Ambiguous KPI or scope | `business-analysis` | Supply a worked counterexample distinguishing definitions. |
+| Changed SQL, dbt, Power Query or model | `sql-server`, `cloud-data`, `dbt-models`, `power-query`, `semantic-model` | Establish key uniqueness, join effects, date roles and filter paths. |
+| DAX or calculation change | `dax-measures`, `reconciliation` | Check detail, totals, blanks, boundary values and multiple selections. |
+| Report interaction or design | `report-design` | Demonstrate the intended user action on the target canvas. |
+| Technical, business or user documents | `documentation` | Name the reader and the release described. |
+| Slow but correct result | `performance` | Compare a simpler viable option when one exists. Identify the extra benefit, an invalidating condition and comparable before/after evidence. |
+| Failed refresh, gateway, capacity, licensing or workspace layout | `platform-administration` | Give the timeline, the role each check needs and one competing cause. |
+| Access, ownership, classification or endorsement | `access-governance` | Identify authorized and excluded audiences, the accountable owner and affected consumers. |
+| Source control, build, environment settings or pipeline | `bi-devops` | Show a planted fault stopping the build and the restore path. |
+| Release of a named revision | `release-readiness` | Identify affected dependencies, restoration steps and the person who approves. |
 
-Every technical author identifies applicable failure scenarios. The criteria for an architecture comparison stay the same across alternatives. The Elephant documents any reason to omit a credible alternative. The Goldfish may use the same skill version as the author while deriving its own evidence.
+For an architecture choice, compare a simpler viable option on the same terms. Every technical author identifies applicable failure scenarios. The criteria for an architecture comparison stay the same across alternatives. The Elephant documents any reason to omit a credible alternative. The Goldfish may use the same skill version as the author while deriving its own evidence.
 
 ## 6. Execution environment and tool boundaries
 
@@ -228,7 +235,7 @@ Use least privilege and approved identity controls. Keep secrets, credentials an
 
 ### Custom tooling decision
 
-**Rust is the language for custom framework utilities.** The primary target is Windows x64. Native MSVC builds and cross-compiled GNU builds must be distinguished in the build evidence. Rust lists this target in Tier 1 with host tools. Blood provides support for coding agents, but its published pre-alpha status and experimental Windows support increase replication risk. No comparative coding-agent performance result is assumed.
+**Rust is the language for custom framework utilities.** The starter pipelines are the exception. They use Python because Microsoft's fabric-cicd does, and run on the build machine. The primary target is Windows x64. Native MSVC builds and cross-compiled GNU builds must be distinguished in the build evidence. Rust lists this target in Tier 1 with host tools. Blood provides support for coding agents, but its published pre-alpha status and experimental Windows support increase replication risk. No comparative coding-agent performance result is assumed.
 
 The proposal keeps ordinary work in Markdown and uses native SQL, Power Query M, DAX and TMDL for their respective artifacts. A compiler is unnecessary for document review. No custom utility is required to adopt the written process. Existing authorized connectors retain responsibility for platform access and authentication.
 
@@ -355,4 +362,5 @@ These references explain the design choices. The operational rules above are com
 - [NASA Systems Engineering Handbook, Appendix C](https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/), [Appendix D](https://www.nasa.gov/reference/appendix-d-requirements-verification-matrix/) and [Appendix E](https://www.nasa.gov/reference/appendix-e-creating-the-validation-plan-with-a-validation-requirements-matrix/) informed requirements, verification and validation.
 - [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html) and [RFC 8174](https://www.rfc-editor.org/rfc/rfc8174.html) informed the uppercase vocabulary.
 - [Anthropic on skills and subagents](https://claude.com/resources/articles/skills-explained) informed the separation of expertise from execution.
+- [ECC](https://github.com/affaan-m/ECC), an MIT-licensed toolkit for coding agents, informed the automatic checks on skill files and published facts. Reviewed on 30 December 2026 at release 2.2.3 from its README, changelog and AGENTS.md, and from the [ecc.tools](https://ecc.tools/) home page. It was not installed. It needs Node.js, brings 329 mostly unrelated skills, and its automatic delegation, hooks and self-updating memory conflict with sections 2 to 4. No ECC code is included.
 - [Rust platform support](https://doc.rust-lang.org/rustc/platform-support.html), [Blood project overview](https://github.com/anomalyco/blood) and [Blood release notes](https://blood-lang.org/changelog) informed the tooling decision on 29 December 2026.

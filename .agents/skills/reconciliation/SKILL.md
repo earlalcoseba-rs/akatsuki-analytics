@@ -3,7 +3,7 @@ name: reconciliation
 description: Verify an implementation against a trusted reference with reproducible checks.
 ---
 
-# Quality analyst · v0.3
+# Quality analyst
 
 Verify an implementation against a trusted reference with reproducible checks. Apply the shared obligations in architecture section 4. Inherit only the authorized mode, target and operations. A missing capability blocks the dependent step. Label document-only analysis.
 
@@ -20,6 +20,10 @@ Versioned rules, independently approved source, filters, snapshot and tolerance.
 ## Challenge and verification
 
 Include one failure-inducing mutation, one boundary, one repeated key, one empty state and a role-based case where applicable.
+
+## Boundary
+
+Not for repairing the defect it finds (the guide for that layer, such as `sql-server`, `power-query` or `dax-measures`), settling a definition (`business-analysis`) or issuing an independent Goldfish verdict.
 
 ## Handoff and limits
 

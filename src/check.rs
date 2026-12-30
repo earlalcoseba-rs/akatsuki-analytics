@@ -14,6 +14,7 @@ impl Audit {
             .map(|c| if c.is_control() { ' ' } else { c })
             .collect();
         if self.tsv {
+            let expected = expected.replace(char::is_control, " ");
             println!("{file}\t{line}\t{expected}\t{actual}\treview source and rerun check");
         } else {
             println!("{file}:{line} expected {expected}, found [{actual}]. Review source and rerun check.");
@@ -53,8 +54,15 @@ pub fn audit(dir: &Path, tsv: bool) -> io::Result<bool> {
             a.issue(name, 1, "completed input", "blank or placeholder")
         }
     }
+    let kit = read(dir, "kit.txt")?;
+    a.require("kit.txt", 1, KIT.trim(), kit.trim());
+    let source = read(dir, "kit-revision.txt")?;
+    let commit = source.trim();
+    if !commit_id(commit) {
+        a.issue("kit-revision.txt", 1, "full kit commit", commit)
+    }
     for stage in &STAGES[3..] {
-        if let Err(e) = expectation(dir, stage, rev) {
+        if let Err(e) = expectation(dir, stage, rev, commit) {
             a.issue(
                 &format!("{stage}-expected.md"),
                 1,

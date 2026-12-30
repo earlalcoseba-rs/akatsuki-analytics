@@ -19,7 +19,7 @@ Versioned rules, independently approved source, filters, snapshot and tolerance.
 
 ## Challenge and verification
 
-Break the report and fix it, on a draft copy and never the live one. Try odd filter mixes, an empty selection, a boundary, a missing date, a repeated key, a restricted role and one planted error. Send each failure to its guide, then rerun every case.
+Break the report and get it fixed, on an authorized draft copy, never live. Include odd filters, an empty state, a boundary, a missing date, a repeated key, a restricted role where applicable and one planted error the checks must catch. Remove it, send real failures to their guide, then rerun all.
 
 ## Boundary
 

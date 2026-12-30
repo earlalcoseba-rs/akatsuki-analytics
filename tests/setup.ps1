@@ -99,7 +99,7 @@ try {
     function Get-Saved { [IO.File]::ReadAllText($profilePath) }
     # Try is the default. It never asks about tools.
     Give @('?','','','n')
-    $output=(& $setup *>&1 | Out-String)
+    $output=(& $setup *>&1 | Out-String -Width 4096)
     Assert-True (!(Test-Path -LiteralPath $profilePath) -and !$wizardAnswers.Count) 'decline saves nothing'
     foreach ($part in @('Your choices','Will look for  nothing','Will not','Saved in','Next  ')) { Assert-True ($output.Contains($part)) "summary $part" }
     Assert-True ($output.IndexOf('Summary') -lt $output.IndexOf('Nothing was saved')) 'summary comes before saving'
@@ -115,12 +115,12 @@ try {
     Assert-True ($first -ceq (Get-Saved) -and !$wizardAnswers.Count) 'edit then decline keeps the saved file'
     # Kit has no tool question and records GitHub for use only.
     Give @('C','3','6','y')
-    $output=(& $setup *>&1 | Out-String)
+    $output=(& $setup *>&1 | Out-String -Width 4096)
     $saved=Get-Saved | ConvertFrom-Json
     Assert-True ($saved.goal -eq 'Kit' -and ($saved.tools -join ',') -eq 'GitHub' -and !$saved.connect.Count -and $output -match 'improving this kit') 'kit goal'
     # Project keeps used, connected and unlisted tools apart. Blank tool answers ask again.
     Give @('C','2','1','','1,3,10,11','bad;name','Tableau, Looker','4','2','3','n','y','n')
-    $output=(& $setup *>&1 | Out-String)
+    $output=(& $setup *>&1 | Out-String -Width 4096)
     $saved=Get-Saved | ConvertFrom-Json
     Assert-True (!$wizardAnswers.Count -and ($saved.tools -join ',') -eq 'PowerBI,SQLServer,GitHub,Other' -and $saved.otherTool -eq 'Tableau, Looker') 'used tools'
     Assert-True (($saved.connect -join ',') -eq 'SQLServer' -and ($saved.environments -join ',') -eq 'Production') 'connected tool and environment'
@@ -151,7 +151,7 @@ try {
     # What the person reads must match what is stored, whatever case was typed.
     $labels=@{ChatGPT='ChatGPT (browser or app)';Claude='Claude (browser or app)';M365='Microsoft 365 Copilot (browser or app)';Copilot='GitHub Copilot in VS Code';Codex='Codex in VS Code';ClaudeCode='Claude Code';Existing='Another assistant, or not sure yet';Manual='No assistant, just the written guides'}
     foreach ($client in $HostsList) {
-        $output=(& $setup -Mode Configure -Goal kit -Assistant $client.ToLowerInvariant() *>&1 | Out-String)
+        $output=(& $setup -Mode Configure -Goal kit -Assistant $client.ToLowerInvariant() *>&1 | Out-String -Width 4096)
         $saved=Get-Saved | ConvertFrom-Json
         Assert-True ($output -match [regex]::Escape("Assistant: $($labels[$client])") -and $saved.assistant -ceq $client -and $saved.goal -ceq 'Kit') "label $client"
         Assert-True ($output -match 'saving now') 'configure says it saves'
@@ -161,7 +161,7 @@ try {
     Assert-True ((@($Goals.Keys) -join ',') -eq 'Try,Project,Kit' -and (@($Places.Keys) -join ',') -eq 'Development,Test,Production,LocalFiles') 'goal and environment order'
     Assert-True ($Places['Development'] -match '^A development' -and $Places['Test'] -match '^A test' -and $Places['Production'] -eq 'Production' -and $Places['LocalFiles'] -match '^Files') 'environment labels'
     # A connected project names what will be looked for. Enter at the connect question means none.
-    $output=(& $setup -Mode Configure -Tools ' PowerBI , SQLServer ' -Connect SQLServer -Environments 'Production,LocalFiles' *>&1 | Out-String)
+    $output=(& $setup -Mode Configure -Tools ' PowerBI , SQLServer ' -Connect SQLServer -Environments 'Production,LocalFiles' *>&1 | Out-String -Width 4096)
     Assert-True ($output -match 'Will look for  Microsoft\.Sqlcmd\. Missing ones are installed only if you type INSTALL' -and $output -match 'production, files on this PC') 'summary lists the plan'
     Give @('C','2','1','1,11',' Tableau ','','1,2','y')
     & $setup 6>$null
@@ -172,15 +172,15 @@ try {
     Assert-True (!(& $setup -Mode Plan -Tools PowerBI -Connect '' | ConvertFrom-Json).apps.Count) 'empty connect means none'
     foreach ($name in @(('a'*80),'Tableau, Looker','9 Lives')) { Assert-True (Test-OtherName $name) "accept name $name" }
     foreach ($name in @('',('a'*81),'-x','.x',"caf$([char]233)","a`n",'a;b','$(x)')) { Assert-True (!(Test-OtherName $name)) "reject name $name" }
-    $output=(& $setup -Mode Configure -Goal Try -Assistant Claude *>&1 | Out-String)
+    $output=(& $setup -Mode Configure -Goal Try -Assistant Claude *>&1 | Out-String -Width 4096)
     Assert-True ($output.Contains('Will not       sign in, change permissions, change business data or publish without asking you')) 'will not text'
     Give @('')
-    $output=(& $setup *>&1 | Out-String)
+    $output=(& $setup *>&1 | Out-String -Width 4096)
     Assert-True ($output.Contains('Permitted      Nothing beyond reading and planning. Setup grants no permission to change, publish or share.')) 'permitted text'
     # Only the exact word installs.
     $source=[IO.File]::ReadAllText($setup)
     Assert-True ($source -match "or Enter to skip'\) -ceq 'INSTALL'\) \{\s+Install-Selections" -and ([regex]::Matches($source,'Install-Selections')).Count -eq 1) 'install gate'
-    $output=(& $setup -Mode Check -Goal Kit *>&1 | Out-String)
+    $output=(& $setup -Mode Check -Goal Kit *>&1 | Out-String -Width 4096)
     Assert-True ($output -match 'Ignoring Goal') 'ignored options are reported'
     foreach ($case in @(
         @{},@{Goal='Try';Environments='Production'},@{Goal='Kit';Environments='Test'},@{Goal='Try';Tools='PowerBI'},@{Goal='Try';Connect='PowerBI'},@{Goal='Kit';Tools='PowerBI'},
@@ -227,7 +227,7 @@ try {
     foreach ($service in $keys) {
         Give @('y')
         Give $answersByTool[$service]
-        $output=(& $connect -Service $service *>&1 | Out-String)
+        $output=(& $connect -Service $service *>&1 | Out-String -Width 4096)
         Assert-True ($output -notmatch 'PRIVATE_TEST_VALUE') 'suppress probe output'
         if ($service -eq 'HaloITSM') { Assert-True ($output -match 'MANUAL') 'human only' }
         else { Assert-True ($output -match 'PROBE OK') "probe $service $output" }
@@ -250,7 +250,7 @@ try {
     Assert-True ([IO.File]::ReadAllText($connect).Contains("AZURE_EXTENSION_USE_DYNAMIC_INSTALL='no'")) 'no silent extension install'
     $env:TEAM_TEST_RESULT='5'
     Give @('y','dev')
-    $output=(& $connect -Service Snowflake *>&1 | Out-String)
+    $output=(& $connect -Service Snowflake *>&1 | Out-String -Width 4096)
     Assert-True ($output -match 'UNVERIFIED' -and $output -notmatch 'PROBE OK') 'nonzero exit'
     Give @('y','n','bad&command')
     $rejected=$false
@@ -261,17 +261,17 @@ try {
     # verified retry so shell wrappers see its result instead of the test failure.
     $env:TEAM_TEST_RESULT='0'
     Give @('y','dev')
-    $output=(& $connect -Service Snowflake *>&1 | Out-String)
+    $output=(& $connect -Service Snowflake *>&1 | Out-String -Width 4096)
     Assert-True ($output -match 'PROBE OK' -and $LASTEXITCODE -eq 0) 'retry after failure'
     # A successful check reaches the closing status with the right scope.
     & $setup -Mode Configure -Tools GitHub -Assistant Claude 6>$null
     Give @('','y','y','example/kit')
-    $output=(& $setup *>&1 | Out-String)
+    $output=(& $setup *>&1 | Out-String -Width 4096)
     Assert-True (!$wizardAnswers.Count -and $output -match 'Verified       GitHub \| branch names read \| readable from this PC, account access not shown\. Seen from this PC, not by the assistant\.' -and
-        $output -match 'Unverified     GitHub beyond that one check\. Also account permissions, every write and any access by the assistant\.') 'verified status'
+        $output -match 'Unverified     GitHub beyond that one check\. Also account permissions, every write and any access by the assistant\.') "verified status $output"
     & $setup -Mode Configure -Tools HaloITSM -Assistant Claude 6>$null
     Give @('','y','y','y')
-    $output=(& $setup *>&1 | Out-String)
+    $output=(& $setup *>&1 | Out-String -Width 4096)
     Assert-True (!$wizardAnswers.Count -and $output -match 'Verified       nothing yet' -and $output -match 'You confirmed yourself: HaloITSM' -and $output -match 'Unverified     HaloITSM') 'manual check is reported but not verified'
     # The read check must silence every sign-in prompt, then restore the settings.
     $before=@($env:GIT_ASKPASS,$env:GIT_TERMINAL_PROMPT,$env:GCM_INTERACTIVE)

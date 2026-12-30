@@ -45,7 +45,7 @@ function Read-Yes([string]$Prompt,[string]$Help,[string]$Default) {
     } $Default)[0]
 }
 function Get-Interview {
-    Write-Host 'Power BI Dev Team   /   First-time setup' -ForegroundColor Cyan
+    Write-Host 'Akatsuki Analytics   /   First-time setup' -ForegroundColor Cyan
     Write-Host 'Type ? at any question for help. Nothing is saved or installed until you confirm.'
     Write-Host "`nWhat do you want to do?"
     Show-Options @($Goals.Values)

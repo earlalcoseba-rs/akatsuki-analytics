@@ -12,6 +12,8 @@ WITH Lines AS (
         , ( 5, 103, 'B' )
     ) V ( LineID, ClaimID, Category )
 )
+-- The empty grouping set recounts claims for the total. Adding the category rows
+-- would count claim 101 twice.
 SELECT
       COALESCE( Category, 'Total' ) AS Category
     , COUNT( DISTINCT ClaimID ) AS DistinctClaims

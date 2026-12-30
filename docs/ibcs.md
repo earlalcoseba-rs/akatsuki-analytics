@@ -95,7 +95,7 @@ Remove decorative backgrounds, borders, shadows, 3D, icons and colours without a
 
 They return an SVG image. For each one set **Data category** to **Image URL** and add it to a table or matrix. Set the image height to 24 and the width to 240 in the visual's [format settings](https://learn.microsoft.com/power-bi/visuals/power-bi-visualization-matrix-visual-format-settings).
 
-Replace `[Actual]`, `[Plan]` and `'Product'[Category]` with your own names and apply your own code style.
+Add a Description to each measure. Replace `[Actual]`, `[Plan]` and `'Product'[Category]` with your own names and apply your own code style.
 
 - **Only actual against plan or budget.** A comparison with previous year needs a solid lighter bar and a single solid lighter axis line. A forecast needs hatched bars and pin heads. Change the drawing, not only the measure names.
 - **Same scale on every row.** In the first two charts the scale comes from the largest visible row. Use one row field and no column field, because other fields create separate scales. If the row field is sorted by another column of that table, add that column inside ALLSELECTED.
@@ -111,10 +111,13 @@ Solid bar for actual, outline for plan. It returns nothing when both are missing
 
 ```dax
 AC and PL chart =
+// Purpose: draw actual over plan as one small image per row.
+// Filters: every visible row shares one scale. Totals and negative values return blank.
 VAR _ac = [Actual]
 VAR _pl = [Plan]
 VAR _max =
     MAXX (
+        // ALLSELECTED keeps one scale. VALUES here would give each row its own scale.
         ALLSELECTED ( 'Product'[Category] ),
         MAX ( [Actual], [Plan] )
     )
@@ -139,6 +142,8 @@ Bars start from a double line, which marks plan as the reference. Set `_goodSign
 
 ```dax
 Delta PL chart =
+// Purpose: draw actual minus plan as a bar to the right (above plan) or left (below).
+// Filters: scaled to the largest visible difference. Totals and missing values return blank.
 VAR _goodSign = 1
 VAR _hasBoth = NOT ISBLANK ( [Actual] ) && NOT ISBLANK ( [Plan] )
 VAR _delta = [Actual] - [Plan]
@@ -183,8 +188,11 @@ A thin pin with a dark head for actual. The scale is fixed, so it does not chang
 
 ```dax
 Delta PL % chart =
+// Purpose: draw the difference as a share of plan.
+// Filters: fixed scale, so rows and filters never change it. Totals and missing actuals return blank.
 VAR _goodSign = 1
 VAR _pl = [Plan]
+// Differences beyond the cap end in a triangle, so one outlier does not flatten the rest.
 VAR _cap = 0.5
 VAR _delta = DIVIDE ( [Actual] - _pl, _pl )
 VAR _length = ROUND ( DIVIDE ( MIN ( ABS ( _delta ), _cap ), _cap ) * 55, 0 )

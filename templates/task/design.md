@@ -1,6 +1,6 @@
 # Frozen specification for a single work unit
 
-[[State the objective, decision owner, audience, scope, exclusions, mode, approved target and constraints. Reference source IDs without including the conversation. Include the authorized definitions, business grain, examples, filter and security rules, and outstanding decisions.]]
+[[Identify the kit commit, instruction ID and work revision. State the objective, decision owner, audience, scope, exclusions, mode, approved target and constraints. Reference source IDs without including the conversation. Include the authorized definitions, business grain, examples, filter and security rules, and outstanding decisions.]]
 
 ## Design and assignment
 

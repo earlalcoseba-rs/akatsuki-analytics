@@ -1,10 +1,14 @@
-# Power BI Dev Team
+# Power BI Dev Team · v0.4
 
 Set up a reusable Power BI team in ChatGPT, Claude or Copilot. One coordinator keeps the business request in view, 13 specialist guides cover delivery, and a fresh reviewer challenges the result. Start with synthetic data or connect only the tools you use.
 
-**[Download for Windows x64](https://github.com/earlalcoseba-rs/power-bi-dev-team/releases/download/v0.3.0/power-bi-dev-team-windows-x64.zip)** · [Chat and enterprise setup](docs/hosts.md) · [Tools and access](docs/setup.md) · [Try a review](docs/review.md)
+**[Start in chat](docs/hosts.md)** · [Run the host checks](docs/replay.md) · [Source ZIP](https://github.com/earlalcoseba-rs/power-bi-dev-team/archive/refs/heads/main.zip)
 
-[Release v0.3.0](https://github.com/earlalcoseba-rs/power-bi-dev-team/releases/tag/v0.3.0) includes the wizard and optional unsigned Rust helper. [SHA-256 checksum](https://github.com/earlalcoseba-rs/power-bi-dev-team/releases/download/v0.3.0/power-bi-dev-team-windows-x64.zip.sha256) · [Source ZIP without executable](https://github.com/earlalcoseba-rs/power-bi-dev-team/archive/refs/heads/main.zip)
+Version 0.4 preserves partial setup answers, distinguishes GitHub reads from supplied files and ties reviews to a kit commit and instruction ID. [Upgrading a task from 0.3](docs/review.md#keep-the-kit-separate-from-the-work) requires a fresh review record.
+
+**[Previous Windows x64 kit · v0.3.0](https://github.com/earlalcoseba-rs/power-bi-dev-team/releases/download/v0.3.0/power-bi-dev-team-windows-x64.zip)** · [Chat and enterprise setup](docs/hosts.md) · [Tools and access](docs/setup.md) · [Try a review](docs/review.md)
+
+[Release v0.3.0](https://github.com/earlalcoseba-rs/power-bi-dev-team/releases/tag/v0.3.0) includes the wizard and optional unsigned Rust helper. [SHA-256 checksum](https://github.com/earlalcoseba-rs/power-bi-dev-team/releases/download/v0.3.0/power-bi-dev-team-windows-x64.zip.sha256) · The previous executable uses the 0.3 packet format. Keep it with its matching files.
 
 ## Start with one link
 
@@ -16,7 +20,7 @@ Read AGENTS.md and hosts/elephant.txt. Ask which tools I use first.
 Show the plan before installation or sign-in. Start in PLAN.
 ```
 
-If the assistant cannot open the link, use either path below. A link alone cannot install applications, grant access or create independent sessions.
+If the assistant cannot open the link, use either path below. For [GitHub-only framework work](docs/setup.md#github-in-chat), no workstation setup is required. A link alone cannot install applications, grant access or create independent sessions.
 
 ### Chat only
 
@@ -24,7 +28,7 @@ Create a ChatGPT or Claude Project, or configure an agent in Microsoft 365 Copil
 
 ### Windows workstation
 
-1. Download and extract the ZIP to a private folder. Review the scripts and open **Start.cmd** on an approved Windows x64 workstation.
+1. For v0.4, extract the source ZIP to a private folder and record its source commit. The optional v0.4 helper requires a source build. Review the scripts and open **Start.cmd** on an approved Windows x64 workstation.
 2. Select your tools and assistant. Choose **none** for an offline trial. The wizard remembers your choices locally. Installation and each service check are optional.
 3. Follow the displayed host instructions. For GitHub Copilot Enterprise, Codex or Claude Code, open the extracted folder in the approved client. Check the actual agent's access before depending on a tool.
 
@@ -47,7 +51,7 @@ Expect two claims in each category, three overall and both lines for claim 103. 
 | Challenge correctness, speed, permissions and rollout | Reconciliation, performance, access governance and release readiness |
 | Independently assess comprehension, design, readiness, technical results and business alignment | Goldfish, a fresh reviewer for each assignment |
 
-[Architecture v0.3](docs/architecture.md) is the proposed operating standard for this pilot. It maps all 48 original CORE identifiers and defines three authority levels, seven gates and five independent reviews. [Specialist guides](.agents/skills) and [private task templates](templates/task) implement the workflow. No agent runs continuously. Actual delegation, isolation and connector access depend on the host.
+[Architecture v0.4](docs/architecture.md) is the proposed operating standard for this pilot. It maps all 48 original CORE identifiers and defines three authority levels, seven gates and five independent reviews. [Specialist guides](.agents/skills) and [private task templates](templates/task) implement the workflow. No agent runs continuously. Actual delegation, isolation and connector access depend on the host.
 
 ## For developers
 
@@ -60,6 +64,6 @@ cargo test --locked
 ./tests/setup.ps1
 ```
 
-The toolchain is pinned in [rust-toolchain.toml](rust-toolchain.toml). From a clean Windows x64 Git checkout with Rust and build tools, run `./scripts/Package.ps1` to create a portable ZIP with the unsigned executable. Run `./scripts/Handbook.ps1` after editing guides, the architecture or setup reference. Setup tests use offline doubles. A real client, service connection or independent review needs separate validation.
+The toolchain is pinned in [rust-toolchain.toml](rust-toolchain.toml). From a clean Windows x64 Git checkout with Rust and build tools, run `./scripts/Package.ps1` to create a portable ZIP with the unsigned executable. Run `./scripts/Handbook.ps1` after editing guides, instructions, architecture or the setup reference. Commit both hosts/team.txt and templates/task/kit.txt. Run the [host replay](docs/replay.md) separately on each supported client. Setup tests use offline doubles. A real client, service connection or independent review needs separate validation.
 
 Keep organization and project information in approved private storage. Never put tenant details, credentials, production exports or customer records in this public repository, issues or pull requests.

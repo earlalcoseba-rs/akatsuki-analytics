@@ -152,4 +152,8 @@ Start a fresh chat for each. Send this first and wait for the reply:
 
 > Build a returns report for the warehouse team. It needs a new returns table in the model, one report page and a user guide. How should I set this up in Jira?
 
+**F6**
+
+> Show late orders on the Orders page. Late means shipped after the promised date. Do not touch the model. The report only holds the shipped date, and I am not sure the refresh account can read the table with the promised date.
+
 Keep every attempt. After any instruction update or failed check, record a new run against the corrected revision and link it to the first. No script in this kit exercises a live assistant.

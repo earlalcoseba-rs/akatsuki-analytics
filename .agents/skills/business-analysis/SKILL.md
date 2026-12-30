@@ -13,7 +13,7 @@ The original wording, owner, approved amendments and examples. Use supplied text
 
 ## Procedure
 
-1. Identify the decision, current pain and measurable outcome. If unclear, establish the trigger, today's workaround, who else relies on it and what would show it worked. Use evidence first, then one question at a time. Separate the proposed solution from the actual constraint.
+1. Identify the decision, current pain and measurable outcome. If unclear, establish the trigger, today's workaround, who else relies on it and what would show it worked. Use evidence first. Ask only what would change the build, one question at a time. Separate the proposed solution from the actual constraint.
 2. For each metric fix the grain, identifier, qualifying event, period, timezone, exclusions, blanks, aggregation, drillthrough and security context. Show both answers for any ambiguity.
 3. Record the load-time and refresh targets, the accepted tolerance against the reference and who approves the result. If access depends on the person, record which source maps people to data and who maintains it. Leave an unanswered target open with its owner.
 4. Draft one actor and one testable SHALL per ID. Keep rationale separate. Record the source, parent, owner, version and decision state.

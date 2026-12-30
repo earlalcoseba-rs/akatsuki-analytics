@@ -16,7 +16,7 @@
 
 A Power BI developer should be able to take a business request from an initial question to a defensible report change, then hand the work to another person or AI session without losing the decisions that shaped it. A new organization should be able to adopt the same process by supplying its own standards, project facts and access.
 
-The framework covers business analysis, SQL and Power Query transformations, semantic modeling, DAX measures, report design, performance, testing and release preparation. DAX is Power BI’s calculation language. TMDL describes semantic model objects in text. A request can stop at any authorized stage. A planning request ends with a plan.
+The framework covers business analysis, SQL and Power Query transformations, semantic modeling, DAX measures, report design, performance, testing and release preparation. A request can stop at any authorized stage. A planning request ends with a plan.
 
 ### What success looks like
 
@@ -29,7 +29,7 @@ The framework covers business analysis, SQL and Power Query transformations, sem
 | Proportionate effort | A formatting-only request can finish without a second agent. A change to a business definition cannot bypass independent review. |
 | Portability | A qualified person can review the design from plain text without installing any framework software. |
 
-This specification defines responsibilities, handoffs, decisions and evidence. It does not implement an agent runtime, provide a Power BI project, select a hosting vendor or authorize access to an organization.
+This specification does not implement an agent runtime, provide a Power BI project, select a hosting vendor or authorize access to an organization.
 
 ### Full route for a material change
 
@@ -194,7 +194,7 @@ A recoverable design contains the information below. Combine items in one short 
 | Work and evidence | Exact artifact version, source snapshot, input selection, expected results, observations, test status, evidence references and limitations |
 | Recovery and delivery | Latest accepted version, changes since it, unresolved findings, decision owners, remaining checks, next permitted action, rollback and post-release checks when applicable |
 
-The Elephant distinguishes the requested outcome from the proposed method. It may add only what the stated outcome fails without, or a display spelling or formatting fix, and lists both. An explicitly mandated method is a constraint. The Elephant maps each source obligation to its requirement, task, artifact, check and outcome. Follow that chain in reverse to detect unauthorized additions. Record a reason for any exclusion. A proposal and an approved change have separate states. At a handoff, freeze the versions, omit secrets, and carry forward unresolved issues. A new session rechecks current authority and access before relying on a prior record.
+The Elephant distinguishes the requested outcome from the proposed method. It may add only what the stated outcome fails without, or a display spelling or formatting fix inside the item being changed when extras are not excluded. It lists both and applies L2 to material additions. An explicitly mandated method is a constraint. The Elephant maps each source obligation to its requirement, task, artifact, check and outcome. Follow that chain in reverse to detect unauthorized additions. Record a reason for any exclusion. A proposal and an approved change have separate states. At a handoff, freeze the versions, omit secrets, and carry forward unresolved issues. A new session rechecks current authority and access before relying on a prior record.
 
 ### Selecting expertise
 

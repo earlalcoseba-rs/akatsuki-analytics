@@ -107,7 +107,7 @@ fn expectation(dir: &Path, stage: &str, revision: &str, commit: &str) -> io::Res
     let mut lines = s.lines();
     if lines.next() != Some(revision)
         || lines.next() != Some(binding(stage, commit).as_str())
-        || !filled(&lines.collect::<Vec<_>>().join("\n"))
+        || !lines.any(filled)
     {
         return Err(io::Error::other(format!(
             "{file} needs the two exact header lines from the initial packet and a frozen assessment"
@@ -168,12 +168,15 @@ fn summarize(rows: &str) -> io::Result<([usize; 3], Vec<&str>)> {
         let [line, id, cat] = parts.as_slice() else {
             return Err(io::Error::other("invalid fixture"));
         };
-        sets[match *cat {
+        let category = match *cat {
             "A" => 0,
             "B" => 1,
             _ => return Err(io::Error::other("unknown category")),
-        }]
-        .insert(*id);
+        };
+        if id.trim().is_empty() {
+            continue;
+        }
+        sets[category].insert(*id);
         sets[2].insert(*id);
         if *id == "103" {
             detail.push(*line)
@@ -227,12 +230,14 @@ mod tests {
     fn counts_and_line_detail_change_independently() {
         let rows = include_str!("../examples/claims.tsv").trim_end();
         let disjoint = rows.replace("2\t101\tB", "2\t104\tB");
+        let blanks = format!("{rows}\n6\t\tB\n7\t   \tA");
         let lost = rows.strip_suffix("\n5\t103\tB").unwrap();
         let repeated = format!("{rows}\n6\t103\tB");
         let added = format!("{rows}\n6\t104\tB");
         for (input, counts, lines) in [
             (rows, [2, 2, 3], vec!["4", "5"]),
             (&disjoint, [2, 2, 4], vec!["4", "5"]),
+            (&blanks, [2, 2, 3], vec!["4", "5"]),
             (lost, [2, 2, 3], vec!["4"]),
             (&repeated, [2, 2, 3], vec!["4", "5", "6"]),
             (&added, [2, 3, 4], vec!["4", "5"]),

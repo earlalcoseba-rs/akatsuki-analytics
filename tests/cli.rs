@@ -145,7 +145,14 @@ fn reveals_require_matching_prediction() {
             d.write(&file, body);
             assert!(d.run(&cmd, 2).is_empty());
         }
-        for body in ["", " \t\n ", " TODO ", "[[assessment]]"] {
+        for body in [
+            "",
+            " \t\n ",
+            " TODO ",
+            "[[assessment]]",
+            "TODO\nTODO",
+            "TBD\n \n PENDING ",
+        ] {
             d.write(&file, &format!("r1\n{id}\n{body}"));
             assert!(d.run(&cmd, 2).is_empty());
         }

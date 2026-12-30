@@ -1,11 +1,11 @@
 ---
 name: power-query
-description: Transform sources or repair refresh issues in M.
+description: Transform sources in Power Query, or repair M code that fails or returns wrong data.
 ---
 
-# Power Query developer · v0.3
+# Power Query developer
 
-Transform sources or repair refresh issues in M. Apply the shared obligations in architecture section 4. Inherit only the authorized mode, target and operations. A missing capability blocks the dependent step. Label document-only analysis.
+Transform sources in Power Query, or repair M code that fails or returns wrong data. Apply the shared obligations in architecture section 4. Inherit only the authorized mode, target and operations. A missing capability blocks the dependent step. Label document-only analysis.
 
 ## Inputs and access
 
@@ -20,6 +20,10 @@ M expressions, source metadata, locale, privacy levels, parameters and refresh c
 ## Challenge and verification
 
 Test nulls, invalid dates, a renamed source column, adjacent partitions with no overlap and source row counts before and after joins.
+
+## Boundary
+
+Not for schedules, credentials or gateway failures (`platform-administration`) or per-environment settings in a pipeline (`bi-devops`).
 
 ## Handoff and limits
 

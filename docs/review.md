@@ -8,7 +8,7 @@ Use a clean, pinned kit. Copy the full 40-character Git commit of that kit into 
 
 Include all three values on manual handoffs. The helper verifies the commit's format and checks the task's instruction ID against the compiled value. It cannot authenticate a supplied commit, inspect a remote assistant or detect changed evidence under a reused ID. Preserve the snapshot and use a new work revision whenever content changes. Unresolved provenance blocks dependent verification.
 
-**Moving from 0.3.** Preserve the original task and its evidence. To continue under 0.4, create a new task, identify its predecessor, carry over only the authorized source and still-applicable decisions, record the new kit information and use a new work revision. Repeat affected reviews. Never relabel old predictions or copy old PASS rows into the new record.
+**Moving from an earlier version.** Preserve the original task and its evidence. To continue under 0.5, create a new task, identify its predecessor, carry over only the authorized source and still-applicable decisions, record the new kit information and use a new work revision. Repeat affected reviews. Never relabel old predictions or copy old PASS rows into the new record.
 
 ## First task
 
@@ -44,7 +44,7 @@ GF-04 | kit <40-character commit> | instructions <contents of kit.txt>
 
 For review of the framework document itself, include the identifiers above and send only [architecture.md](architecture.md) and the following assignment in an empty context.
 
-> Perform GF-01 on PBI-ARCH / 0.4 / PUBLIC. Review only. Use only the supplied text. Disclose prior exposure and uncertain isolation. Reconstruct intent, components, authority, handoff, gates, dependencies, open decisions and next permitted action. Cite sections. Identify hidden assumptions and observable consequences. Return findings and PASS, FAIL or BLOCKED based on comprehension alone. Do not edit, browse or implement.
+> Perform GF-01 on PBI-ARCH / 0.5 / PUBLIC. Review only. Use only the supplied text. Disclose prior exposure and uncertain isolation. Reconstruct intent, components, authority, handoff, gates, dependencies, open decisions and next permitted action. Cite sections. Identify hidden assumptions and observable consequences. Return findings and PASS, FAIL or BLOCKED based on comprehension alone. Do not edit, browse or implement.
 
 ## Optional Rust helper
 

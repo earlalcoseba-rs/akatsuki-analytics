@@ -9,9 +9,22 @@ $Services = [ordered]@{
     'Jira'       = 'Jira Cloud'
     'HaloITSM'   = 'HaloITSM'
     'AzureDevOps'= 'Azure DevOps Services'
+    'GitHub'     = 'GitHub'
+    'Other'      = 'Another tool (you type its name)'
 }
-$HostsList = @('ChatGPT','Claude','Copilot','M365','Codex','ClaudeCode','Existing','Manual')
-$HostsText = @('ChatGPT Project','Claude Project','GitHub Copilot Enterprise in VS Code','Microsoft 365 Copilot','Codex in VS Code','Claude Code (existing client)','Other AI assistant','Manual / no assistant')
+$Goals = [ordered]@{
+    'Try'     = 'Try the team with sample data. No data tools to install or connect.'
+    'Project' = 'Work on a Power BI project.'
+    'Kit'     = 'Improve this kit itself. Uses GitHub and sample data only.'
+}
+$Places = [ordered]@{
+    'Development' = 'A development workspace or database'
+    'Test'        = 'A test workspace or database'
+    'Production'  = 'Production'
+    'LocalFiles'  = 'Files on this PC only'
+}
+$HostsList = @('ChatGPT','Claude','M365','Copilot','Codex','ClaudeCode','Existing','Manual')
+$HostsText = @('ChatGPT (browser or app)','Claude (browser or app)','Microsoft 365 Copilot (browser or app)','GitHub Copilot in VS Code','Codex in VS Code','Claude Code','Another assistant, or not sure yet','No assistant, just the written guides')
 $HostGuide = @{
     ChatGPT='Create a ChatGPT Project. Copy hosts/elephant.txt to Project instructions. Add hosts/team.txt as a project source.'
     Claude='Create a Claude Project. Copy hosts/elephant.txt to project instructions. Add hosts/team.txt to project knowledge.'
@@ -44,7 +57,11 @@ $Packages = @{
     Jira=@('Atlassian.AtlassianCLI')
     HaloITSM=@()
     AzureDevOps=@('Git.Git','Microsoft.AzureCLI')
+    GitHub=@('Git.Git')
+    Other=@()
 }
+# Programs that belong to one tool only. Shared programs such as az or git prove nothing.
+$OwnProgram = @{PowerBI='PBIDesktop';SQLServer='sqlcmd';Snowflake='snow';Databricks='databricks';dbt='dbt';Jira='acli'}
 $Extensions = @{
     PowerBI='analysis-services.powerbi-modeling-mcp'
     SQLServer='ms-mssql.mssql'
@@ -54,22 +71,55 @@ $Extensions = @{
     dbt='dbtlabsinc.dbt'
     Jira='atlassian.atlascode'
 }
-function Get-Selection([string]$Answer) {
-    $keys = @($Services.Keys)
-    if ($Answer -eq 'all') { return $keys }
+function Get-Selection([string]$Answer,[string[]]$Keys=@($Services.Keys)) {
+    $Answer = "$Answer".Trim()
+    if ($Answer -eq 'all') { return $Keys | Where-Object { $_ -ne 'Other' } }
     if ($Answer -eq 'none') { return }
     if ([string]::IsNullOrWhiteSpace($Answer)) { throw 'Choose numbers, all or none.' }
-    $items = foreach ($token in ($Answer.Trim() -split '[,\s]+')) {
-        if ($token -match '^[1-9]$') { $keys[[int]$token - 1] }
-        elseif ($keys -contains $token) { $keys | Where-Object { $_ -eq $token } }
-        else { throw "Unknown tool '$token'. Use the listed numbers or names." }
+    $items = foreach ($token in ($Answer -split '[,\s]+')) {
+        if ($token -match '^[1-9][0-9]?$' -and [int]$token -le $Keys.Count) { $Keys[[int]$token - 1] }
+        elseif ($Keys -contains $token) { $Keys | Where-Object { $_ -eq $token } }
+        else { throw "Unknown choice '$token'. Use the listed numbers or names." }
     }
     $items | Select-Object -Unique
 }
+function New-Profile([string]$Goal,[string[]]$Tools=@(),[string]$OtherTool='',[string[]]$Connect=@(),[string[]]$Where=@(),[string]$Assistant,[string]$Editor) {
+    if ($Assistant -in @('Copilot','Codex')) { $Editor='Code' }
+    # Typed values can differ in case. Store the listed spelling.
+    $Goal=@($Goals.Keys | Where-Object { $_ -eq $Goal })[0]
+    $Assistant=@($HostsList | Where-Object { $_ -eq $Assistant })[0]
+    [pscustomobject]@{schema=2;goal=$Goal;tools=@($Tools);otherTool=$OtherTool;connect=@($Connect);environments=@($Where);assistant=$Assistant;editor=$Editor}
+}
+# Profiles from 0.3 and 0.4 meant "use and connect" for every listed tool.
+function Update-Profile($Profile) {
+    if ($Profile.schema -ne 1 -or $Profile.tools -isnot [array]) { return $Profile }
+    New-Profile 'Project' $Profile.tools '' $Profile.tools @() $Profile.assistant $Profile.editor
+}
+function Test-OtherName([string]$Name) { $Name -cmatch '\A[A-Za-z0-9][A-Za-z0-9 .,_+-]{0,79}\z' }
 function Get-TeamPlan($Profile) {
-    if ($Profile.schema -ne 1 -or $Profile.assistant -notin $HostsList -or
-        $Profile.editor -notin @('Code','Existing') -or $Profile.tools -isnot [array]) {
+    $Profile = Update-Profile $Profile
+    if ($Profile.schema -ne 2 -or $Profile.goal -notin $Goals.Keys -or $Profile.assistant -notin $HostsList -or
+        $Profile.editor -notin @('Code','Existing') -or $Profile.tools -isnot [array] -or
+        $Profile.connect -isnot [array] -or $Profile.environments -isnot [array]) {
         throw 'Invalid local profile. Run Setup.ps1 -Mode Reset to choose again.'
+    }
+    foreach ($key in $Profile.tools) {
+        if ($key -isnot [string] -or $key -notin $Services.Keys) { throw 'Unknown tool in profile.' }
+    }
+    foreach ($key in $Profile.environments) {
+        if ($key -isnot [string] -or $key -notin $Places.Keys) { throw 'Unknown environment in profile.' }
+    }
+    foreach ($key in $Profile.connect) {
+        if ($key -eq 'Other' -or $key -notin $Profile.tools) { throw "Cannot connect '$key'. Choose it as a tool first. An unlisted tool cannot be connected by setup." }
+    }
+    if (($Profile.tools -contains 'Other') -ne [bool]$Profile.otherTool -or
+        ($Profile.otherTool -and !(Test-OtherName $Profile.otherTool))) {
+        throw 'An unlisted tool needs a plain name: letters, digits, spaces and . , _ + - up to 80 characters.'
+    }
+    if ($Profile.goal -ne 'Project' -and $Profile.environments.Count) { throw 'Only the Project goal records environments.' }
+    if (($Profile.goal -eq 'Try' -and $Profile.tools.Count) -or
+        ($Profile.goal -eq 'Kit' -and (($Profile.tools -join ',') -ne 'GitHub'))) {
+        throw "The $($Profile.goal) goal sets its own tools. Leave out -Tools, or use -Goal Project."
     }
     $apps = @()
     $addons = @()
@@ -77,15 +127,14 @@ function Get-TeamPlan($Profile) {
     if ($Profile.assistant -eq 'Copilot') { $addons += 'GitHub.copilot-chat' }
     if ($Profile.assistant -eq 'Codex') { $addons += 'openai.chatgpt' }
     if ($addons.Count -and $Profile.editor -ne 'Code') { throw 'Selected assistant needs VS Code.' }
-    foreach ($key in $Profile.tools) {
-        if ($key -isnot [string] -or $key -notin $Services.Keys) { throw 'Unknown tool in profile.' }
+    foreach ($key in $Profile.connect) {
         $apps += $Packages[$key]
         if ($Profile.editor -eq 'Code' -and $Extensions.ContainsKey($key)) { $addons += $Extensions[$key] }
     }
     [pscustomobject]@{
         apps=@($apps | Select-Object -Unique)
         extensions=@($addons | Select-Object -Unique)
-        devops=($Profile.tools -contains 'AzureDevOps')
+        devops=($Profile.connect -contains 'AzureDevOps')
     }
 }
 function Find-Application([string]$Name) {

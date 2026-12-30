@@ -27,6 +27,7 @@
 
 ## Delivery
 
+- Organization template and version used
 - Target environment, affected reports and access expectations
 - Performance target or baseline
 - Dependencies, release authority and rollback

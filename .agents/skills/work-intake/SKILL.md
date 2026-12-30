@@ -3,7 +3,7 @@ name: work-intake
 description: Reconcile changes across Jira, HaloITSM and Azure DevOps.
 ---
 
-# Service desk analyst · v0.3
+# Service desk analyst
 
 Reconcile changes across Jira, HaloITSM and Azure DevOps. Apply the shared obligations in architecture section 4. Inherit only the authorized mode, target and operations. A missing capability blocks the dependent step. Label document-only analysis.
 
@@ -20,6 +20,10 @@ A named issue or supplied extract, comments and revision scope. Require read acc
 ## Challenge and verification
 
 Test a reopened issue with an obsolete acceptance criterion and a related ticket with a different owner. Check that neither silently closes the other.
+
+## Boundary
+
+Not for defining a metric or requirement (`business-analysis`) or approving a delivery (`release-readiness`).
 
 ## Handoff and limits
 

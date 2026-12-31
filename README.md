@@ -6,9 +6,9 @@ This is a pilot, tested with sample data.
 
 ## Start in Claude
 
-1. **[Download start-team.zip](https://github.com/earlalcoseba-rs/akatsuki-analytics/raw/main/start/start-team.zip)**. Do not unzip it.
+1. **[Download kuchiyose-no-jutsu.zip](https://github.com/earlalcoseba-rs/akatsuki-analytics/raw/main/start/kuchiyose-no-jutsu.zip)**. Do not unzip it.
 2. Open [claude.ai/plugins](https://claude.ai/plugins), choose **Add > Upload plugin**, and pick the file.
-3. Start a new chat and type **/start-team**.
+3. Start a new chat and type **/kuchiyose-no-jutsu**. The name means “summoning technique”.
 
 That is all. No other software, no connections and no questions to answer first. The file holds only written instructions and examples, and you can [read them here](start/SKILL.md).
 
@@ -38,7 +38,7 @@ Say **demo**, or paste something real:
 ## What to expect
 
 - **You approve anything that matters.** The team asks before it connects to live data, publishes, changes a report, database or ticket, or changes who has access.
-- **It works with what you have.** Paste DAX, SQL, an error message or a screenshot. If Claude is already connected to a ticket tool such as Jira, `/start-team` also lists your own open tickets. It only reads them.
+- **It works with what you have.** Paste DAX, SQL, an error message or a screenshot. If Claude is already connected to a ticket tool such as Jira, `/kuchiyose-no-jutsu` also lists your own open tickets. It only reads them.
 - **Keep private data private.** Follow your company's rules on what you may share with an AI. A PBIX file usually contains data. Never share passwords or real customer records.
 
 ## More

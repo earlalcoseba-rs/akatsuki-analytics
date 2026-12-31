@@ -1,6 +1,6 @@
 ---
-name: start-team
-description: Start the Power BI team. Use when the user types /start-team, asks to start their Power BI team, or brings Power BI work such as a ticket, a report request, a wrong total, a DAX measure, a slow page, a failed refresh or a release. Not for an independent Goldfish review.
+name: kuchiyose-no-jutsu
+description: Start the Power BI team. Use when the user types /kuchiyose-no-jutsu, asks to start or summon their Power BI team, or brings Power BI work such as a ticket, a report request, a wrong total, a DAX measure, a slow page, a failed refresh or a release. Not for an independent Goldfish review.
 ---
 
 # Start the Power BI team
@@ -60,7 +60,7 @@ Give each required review to a separate, fresh agent with only `hosts/goldfish.t
 | `team.txt` or `.agents/skills/<name>/SKILL.md` | `guides/<name>.md` |
 | `docs/`, `examples/`, `hosts/`, `templates/` | the same folders in this skill |
 
-The pipeline starter files are already in `templates/pipeline`, so do not download them. This copy has no commit number. Where a file asks for the kit commit, record “start-team” with the version below. Drafting and informal checks can go ahead. A review that a release needs stays blocked until this copy is matched to a repository commit.
+The pipeline starter files are already in `templates/pipeline`, so do not download them. This copy has no commit number. Where a file asks for the kit commit, record “kuchiyose-no-jutsu” with the version below. Drafting and informal checks can go ahead. A review that a release needs stays blocked until this copy is matched to a repository commit.
 
 The Windows installer, `AGENTS.md` and any other file that is missing here exist only in the repository. Work without them.
 

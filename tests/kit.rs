@@ -163,7 +163,7 @@ fn starting_stays_effortless() {
         words <= 400,
         "README has {words} words. Move detail to docs/kit.md"
     );
-    let first = section(&readme, "## Start in Claude", "\n## ");
+    let first = section(&readme, "## Summon the team in Claude", "\n## ");
     let steps = first
         .lines()
         .filter(|l| l.starts_with(|c: char| c.is_ascii_digit()))

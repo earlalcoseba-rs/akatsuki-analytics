@@ -5,6 +5,7 @@ Versions 0.4, 0.5 and 0.6 are available as source only. The latest packaged down
 ## 0.6.0 · 30 December 2026
 
 - **Start:** one [skill file](start/kuchiyose-no-jutsu.zip) and one command, `/kuchiyose-no-jutsu`. No interview, tool list or connection first. Setup questions come only when you ask to install or connect something. Kit details moved from the README to [About the kit](docs/kit.md).
+- **Wording:** the front page and welcome have a light Akatsuki tone. Steps, commands and approval rules stay plain.
 - **Front page:** a banner and a download button in black, red and white. The artwork is original.
 - **Name:** the project, repository, Windows package and Rust helper are now called Akatsuki Analytics (`akatsuki-analytics`). Role names and guide IDs stay the same.
 - **Coordinator:** looks for the real need behind a request, traces effects from source to reader, sorts extras into needed, separate or small, and proposes linked sub-tickets.

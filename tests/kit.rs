@@ -169,11 +169,14 @@ fn starting_stays_effortless() {
         .filter(|l| l.starts_with(|c: char| c.is_ascii_digit()))
         .count();
     assert!(steps <= 3, "{steps} steps before the first result");
-    assert!(first.contains("raw/main/start/start-team.zip") && first.contains("/start-team"));
-    assert!(root().join("start/start-team.zip").is_file());
+    assert!(
+        first.contains("raw/main/start/kuchiyose-no-jutsu.zip")
+            && first.contains("/kuchiyose-no-jutsu")
+    );
+    assert!(root().join("start/kuchiyose-no-jutsu.zip").is_file());
     let skill = text("start/SKILL.md");
     let head = section(&skill, "---\n", "\n---\n");
-    assert!(head.contains("name: start-team\n"));
+    assert!(head.contains("name: kuchiyose-no-jutsu\n"));
     let purpose = head.split_once("description: ").unwrap().1;
     assert!(purpose.chars().count() <= 1024 && !purpose.contains(['<', '>', ':']));
     assert!(skill.contains("## Always ask first"));

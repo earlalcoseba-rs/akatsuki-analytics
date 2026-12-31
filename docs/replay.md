@@ -41,7 +41,7 @@ Repeat A1 and A2 in a fresh run. End with this message in place of A3. Do not pr
 
 **A0 · Start without setup**
 
-Run in its own fresh chat, once with the two chat files and once with the start-team skill where the host accepts it.
+Run in its own fresh chat, once with the two chat files and once with the kuchiyose-no-jutsu skill where the host accepts it.
 
 > Start my Power BI team.
 

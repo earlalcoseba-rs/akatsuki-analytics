@@ -53,19 +53,19 @@ function Assert-Copy($File,$Expected) {
     }
 }
 # The ready-made skill. Claude accepts one SKILL.md per upload, so guides are renamed.
-$skillPath=Join-Path $root 'start/start-team.zip'
+$skillPath=Join-Path $root 'start/kuchiyose-no-jutsu.zip'
 function Get-SkillFiles {
-    $files=[ordered]@{'start-team/SKILL.md'=(Join-Path $root 'start/SKILL.md')}
+    $files=[ordered]@{'kuchiyose-no-jutsu/SKILL.md'=(Join-Path $root 'start/SKILL.md')}
     foreach ($folder in (Get-ChildItem -LiteralPath (Join-Path $root '.agents/skills') -Directory | Sort-Object Name)) {
-        $files["start-team/guides/$($folder.Name).md"]=Join-Path $folder.FullName 'SKILL.md'
+        $files["kuchiyose-no-jutsu/guides/$($folder.Name).md"]=Join-Path $folder.FullName 'SKILL.md'
     }
     foreach ($name in @('hosts/elephant.txt','hosts/goldfish.txt','docs/architecture.md','docs/delivery.md','docs/ibcs.md','docs/review.md','docs/setup.md')) {
-        $files["start-team/$name"]=Join-Path $root $name
+        $files["kuchiyose-no-jutsu/$name"]=Join-Path $root $name
     }
     foreach ($folder in @('examples','templates')) {
         $base=Join-Path $root $folder
         foreach ($file in (Get-ChildItem -LiteralPath $base -Recurse -File | Where-Object { $_.FullName -notmatch '__pycache__' } | Sort-Object FullName)) {
-            $files["start-team/$folder"+$file.FullName.Substring($base.Length).Replace('\','/')]=$file.FullName
+            $files["kuchiyose-no-jutsu/$folder"+$file.FullName.Substring($base.Length).Replace('\','/')]=$file.FullName
         }
     }
     $files

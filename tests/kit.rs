@@ -200,12 +200,17 @@ fn only_the_current_name_is_used() {
         "hosts/elephant.txt",
         "hosts/goldfish.txt",
         "hosts/team.txt",
+        "docs/images/banner.svg",
+        "docs/images/download.svg",
         "scripts/Catalog.ps1",
+        "scripts/Connect.ps1",
         "scripts/Handbook.ps1",
         "scripts/Package.ps1",
         "scripts/Setup.ps1",
         "src/main.rs",
+        "templates/pipeline/deploy.py",
         "tests/cli.rs",
+        "tests/setup.ps1",
     ] {
         files.push(root().join(name));
     }

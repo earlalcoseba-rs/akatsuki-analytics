@@ -1,6 +1,6 @@
 # Akatsuki Analytics · v0.6
 
-![From ticket to live report. A Power BI team inside your AI assistant.](docs/images/banner.svg)
+![From ticket to live report](docs/images/banner.svg)
 
 A Power BI team inside your AI assistant. Give it a ticket, a wrong number, a slow page or a report idea. It works out what is needed, builds it with you, tests it and tells you what to check.
 

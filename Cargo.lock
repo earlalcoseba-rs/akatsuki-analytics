@@ -3,5 +3,5 @@
 version = 4
 
 [[package]]
-name = "pbi-team"
+name = "akatsuki-analytics"
 version = "0.6.0"

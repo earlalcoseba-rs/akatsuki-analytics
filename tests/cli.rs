@@ -19,7 +19,7 @@ impl TestDir {
     fn init() -> Self {
         static NEXT: AtomicUsize = AtomicUsize::new(0);
         let p = env::temp_dir().join(format!(
-            "pbi-team-test-{}-{}",
+            "akatsuki-analytics-test-{}-{}",
             std::process::id(),
             NEXT.fetch_add(1, Ordering::Relaxed)
         ));
@@ -29,7 +29,7 @@ impl TestDir {
         d
     }
     fn run(&self, cmd: &str, code: i32) -> String {
-        let out = Command::new(env!("CARGO_BIN_EXE_pbi-team"))
+        let out = Command::new(env!("CARGO_BIN_EXE_akatsuki-analytics"))
             .args(cmd.split_whitespace())
             .current_dir(&self.0)
             .output()
@@ -301,7 +301,7 @@ fn unreadable_arguments_and_missing_tasks_explain_themselves() {
         (&b"BI-\xff"[..], "alphanumeric task ID"),
         (b"BI-9", "work/BI-9"),
     ] {
-        let out = Command::new(env!("CARGO_BIN_EXE_pbi-team"))
+        let out = Command::new(env!("CARGO_BIN_EXE_akatsuki-analytics"))
             .arg("check")
             .arg(std::ffi::OsStr::from_bytes(id))
             .current_dir(&d.0)

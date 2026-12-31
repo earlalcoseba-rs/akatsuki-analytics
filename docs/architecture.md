@@ -1,4 +1,4 @@
-# Power BI development team · Architecture v0.6
+# Akatsuki Analytics · Architecture v0.6
 
 **Reference design · v0.6 · Public edition**
 

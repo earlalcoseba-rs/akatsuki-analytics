@@ -1,5 +1,5 @@
 [package]
-name = "pbi-team"
+name = "akatsuki-analytics"
 version = "0.6.0"
 edition = "2021"
 rust-version = "1.90"

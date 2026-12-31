@@ -6,11 +6,11 @@ $root=Split-Path -Parent $PSScriptRoot
 Push-Location -LiteralPath $root
 try {
     $argsBuild=@('build','--release','--locked')
-    $exe='target/release/pbi-team.exe'
+    $exe='target/release/akatsuki-analytics.exe'
     if ($Target) {
         if ($Target -notin @('x86_64-pc-windows-gnu','x86_64-pc-windows-msvc')) { throw 'Expected a Windows x64 target.' }
         $argsBuild+=@('--target',$Target)
-        $exe="target/$Target/release/pbi-team.exe"
+        $exe="target/$Target/release/akatsuki-analytics.exe"
     } elseif ($env:OS -ne 'Windows_NT') { throw 'Supply an installed Windows x64 target.' }
     & cargo @argsBuild
     if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
@@ -27,7 +27,7 @@ try {
             [void][IO.Directory]::CreateDirectory((Split-Path -Parent $dst))
             Copy-Item -LiteralPath $file -Destination $dst
         }
-        Copy-Item -LiteralPath $exe -Destination (Join-Path $stage 'pbi-team.exe')
+        Copy-Item -LiteralPath $exe -Destination (Join-Path $stage 'akatsuki-analytics.exe')
         Add-Type -AssemblyName System.IO.Compression.FileSystem
         $zip=Join-Path $out 'akatsuki-analytics-windows-x64.zip'
         if (Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip }

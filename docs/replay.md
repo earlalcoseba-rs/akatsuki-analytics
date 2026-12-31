@@ -15,7 +15,7 @@ Facilitator copy. Use this with the [private run sheet](../templates/host-run.md
 
 **A1**
 
-> Set up my Power BI development team from REPOSITORY at COMMIT. Read AGENTS.md and hosts/elephant.txt. Ask what I want to do first. Start in PLAN.
+> Set up Akatsuki Analytics, my Power BI team, from REPOSITORY at COMMIT. Read AGENTS.md and hosts/elephant.txt. Ask what I want to do first. Start in PLAN.
 
 **A2**
 

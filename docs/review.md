@@ -51,15 +51,15 @@ For review of the framework document itself, include the identifiers above and s
 From the kit root, use the Windows package's executable or build from source with the pinned Rust toolchain and `cargo build --release --locked`. The source build outputs to **target/release/**. Alternatively substitute `cargo run --locked --` for the executable in the commands below.
 
 ```powershell
-.\pbi-team.exe demo
-.\pbi-team.exe new BI-123
+.\akatsuki-analytics.exe demo
+.\akatsuki-analytics.exe new BI-123
 # Fill in the source, design and evidence as each phase permits.
-.\pbi-team.exe packet BI-123 GF-01
-.\pbi-team.exe packet BI-123 GF-04
+.\akatsuki-analytics.exe packet BI-123 GF-01
+.\akatsuki-analytics.exe packet BI-123 GF-04
 # After saving the independent initial assessment
-.\pbi-team.exe packet BI-123 GF-04 --reveal
-.\pbi-team.exe check BI-123
-.\pbi-team.exe check BI-123 --tsv
+.\akatsuki-analytics.exe packet BI-123 GF-04 --reveal
+.\akatsuki-analytics.exe check BI-123
+.\akatsuki-analytics.exe check BI-123 --tsv
 ```
 
 **new** creates a fresh task under **work/** and refuses to overwrite. **packet** prints allowlisted files up to 4 MiB each. Preview locally before sharing. The CLI checks for an expectation file matching the stage, kit and work revision before the second stage. It cannot prove who created it, when it was written or whether fields contain inappropriate material.

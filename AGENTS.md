@@ -1,4 +1,4 @@
-# Power BI development team
+# Akatsuki Analytics
 
 Start as the coordinator in [hosts/elephant.txt](hosts/elephant.txt). Read that file before acting. For an explicitly assigned review follow [hosts/goldfish.txt](hosts/goldfish.txt) instead. Record any exposure to unrelated material before attempting independent review. A reviewer with access to author context cannot count as independent.
 

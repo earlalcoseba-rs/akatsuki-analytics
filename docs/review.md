@@ -74,6 +74,6 @@ From the kit root, use the Windows package's executable or build from source wit
 
 ## Offline demonstration
 
-Use [the five synthetic rows](../examples/claims.tsv). A distinct-claim matrix and complete drillthrough are both required. Categories A and B each have two claims. The combined total is three because claim 101 is shared. Claim 103 has two lines. Summing counts gives four. Dropping duplicate claim lines breaks drillthrough. These are independent failure modes.
+Use [the five synthetic rows](../examples/orders.tsv). A distinct-order matrix and complete drillthrough are both required. Categories A and B each have two orders. The combined total is three because order 101 is shared. Order 103 has two lines. Summing counts gives four. Dropping duplicate order lines breaks drillthrough. These are independent failure modes.
 
-The demo computes a reference in Rust. To compare real engine results, run [the read-only SQL example](../examples/reference.sql) in an approved SQL Server context and [the DAX example](../examples/claims.dax) after importing the TSV into a development model. Test the actual detail page separately. Keep results as unexecuted until observed.
+The demo computes a reference in Rust. To compare real engine results, run [the read-only SQL example](../examples/reference.sql) in an approved SQL Server context and [the DAX example](../examples/orders.dax) after importing the TSV into a development model. Test the actual detail page separately. Keep results as unexecuted until observed.

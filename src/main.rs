@@ -235,11 +235,11 @@ fn summarize(rows: &str) -> io::Result<([usize; 3], Vec<&str>)> {
     Ok((sets.map(|s| s.len()), detail))
 }
 fn demo() -> io::Result<()> {
-    let (counts, detail) = summarize(include_str!("../examples/claims.tsv"))?;
+    let (counts, detail) = summarize(include_str!("../examples/orders.tsv"))?;
     if counts != [2, 2, 3] || detail != ["4", "5"] {
         return Err(io::Error::other("fixture mismatch"));
     }
-    println!("Synthetic reference | A={} B={} distinct total={} | claim 103 lines {} | DAX and SQL unrun",counts[0],counts[1],counts[2],detail.join(", "));
+    println!("Synthetic reference | A={} B={} distinct total={} | order 103 lines {} | DAX and SQL unrun",counts[0],counts[1],counts[2],detail.join(", "));
     Ok(())
 }
 fn run(args: &[&str]) -> io::Result<bool> {
@@ -281,7 +281,7 @@ mod tests {
 
     #[test]
     fn counts_and_line_detail_change_independently() {
-        let rows = include_str!("../examples/claims.tsv").trim_end();
+        let rows = include_str!("../examples/orders.tsv").trim_end();
         let disjoint = rows.replace("2\t101\tB", "2\t104\tB");
         let blanks = format!("{rows}\n6\t\tB\n7\t   \tA");
         let lost = rows.strip_suffix("\n5\t103\tB").unwrap();

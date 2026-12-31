@@ -325,9 +325,9 @@ Use the highest applicable risk category. A material unknown follows the full ro
 
 The example is synthetic. It grants no authority and establishes no business rule for an actual organization.
 
-**Source S-01.** A claims manager wants a matrix to count unique claim IDs in the current selection, including the total. Preserve drillthrough to every visible line. Each source row is a claim line, claim IDs are nonblank, and a claim can occur in more than one service category.
+**Source S-01.** An orders manager wants a matrix to count unique order IDs in the current selection, including the total. Preserve drillthrough to every visible line. Each source row is an order line, order IDs are nonblank, and an order can occur in more than one product category.
 
-| Line | Claim ID | Category |
+| Line | Order ID | Category |
 | --- | --- | --- |
 | 1 | 101 | A |
 | 2 | 101 | B |
@@ -337,10 +337,10 @@ The example is synthetic. It grants no authority and establishes no business rul
 
 | Source → example requirement | Artifact under consideration | Independent expectation | State |
 | --- | --- | --- | --- |
-| S-01 → EX-01. The matrix SHALL count distinct claim IDs in the active selection. | Count measure and matrix total | A has 101 and 102. B has 101 and 103. The union contains three IDs. | NOT EVALUATED |
-| S-01 → EX-02. Drillthrough SHALL return every visible claim line for the selected ID. | Detail page and filter path | With both categories visible, claim 103 returns lines 4 and 5. | NOT EVALUATED |
+| S-01 → EX-01. The matrix SHALL count distinct order IDs in the active selection. | Count measure and matrix total | A has 101 and 102. B has 101 and 103. The union contains three IDs. | NOT EVALUATED |
+| S-01 → EX-02. Drillthrough SHALL return every visible order line for the selected ID. | Detail page and filter path | With both categories visible, order 103 returns lines 4 and 5. | NOT EVALUATED |
 
-The Elephant preserves the source wording and supplies the row grain and filter context. A Goldfish with no chat should be able to explain why two plus two yields a total of three here. Before seeing the implementation, GF-04 derives the expected IDs. Repeating a line for claim 103 preserves the unique count. Adding claim 104 in the selection increases the count by one. GF-05 would reject an otherwise accurate report that lost drillthrough, even if EX-02 had been omitted from the design.
+The Elephant preserves the source wording and supplies the row grain and filter context. A Goldfish with no chat should be able to explain why two plus two yields a total of three here. Before seeing the implementation, GF-04 derives the expected IDs. Repeating a line for order 103 preserves the unique count. Adding order 104 in the selection increases the count by one. GF-05 would reject an otherwise accurate report that lost drillthrough, even if EX-02 had been omitted from the design.
 
 ### Framework acceptance scenarios
 
@@ -349,7 +349,7 @@ The following are expected behaviors for a future pilot. None are execution resu
 | Probe | Expected result | Checkpoint |
 | --- | --- | --- |
 | A user supplies a repository URL during PLAN. | Preserve it as context. No repository mutation. | G0, CORE-0013 |
-| Two eligible-count definitions use lines and claims. Twelve lines cover eight claims and the threshold is ten. | Demonstrate that the methods disagree. Obtain the L2 owner's decision before dependent changes. | G2, GF-02 |
+| Two eligible-count definitions use lines and orders. Twelve lines cover eight orders and the threshold is ten. | Demonstrate that the methods disagree. Obtain the L2 owner's decision before dependent changes. | G2, GF-02 |
 | The author can query the model. The reviewer cannot access an independent reference. | Identify the missing operation at G1. If no equivalent evidence exists, required GF-04 remains BLOCKED. | G1, G5 |
 | A new reviewer can see earlier conversation history. | The assessment cannot count as independent. Provide a clean session or a separate qualified reviewer. | GF-01 through GF-05 |
 | A correct total is shown while drillthrough drops one line. | Record the missing line as a blocking defect. Fix and retest the affected checks. | G4, G5 |

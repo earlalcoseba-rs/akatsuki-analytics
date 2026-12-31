@@ -2,7 +2,7 @@
 WITH Lines AS (
     SELECT
           V.LineID
-        , V.ClaimID
+        , V.OrderID
         , V.Category
     FROM ( VALUES
           ( 1, 101, 'A' )
@@ -10,13 +10,13 @@ WITH Lines AS (
         , ( 3, 102, 'A' )
         , ( 4, 103, 'B' )
         , ( 5, 103, 'B' )
-    ) V ( LineID, ClaimID, Category )
+    ) V ( LineID, OrderID, Category )
 )
--- The empty grouping set recounts claims for the total. Adding the category rows
--- would count claim 101 twice.
+-- The empty grouping set recounts orders for the total. Adding the category rows
+-- would count order 101 twice.
 SELECT
       COALESCE( Category, 'Total' ) AS Category
-    , COUNT( DISTINCT ClaimID ) AS DistinctClaims
+    , COUNT( DISTINCT OrderID ) AS DistinctOrders
 FROM Lines
 GROUP BY GROUPING SETS ( ( Category ), () )
 ORDER BY GROUPING( Category ), Category;

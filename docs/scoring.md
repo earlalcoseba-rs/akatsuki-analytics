@@ -26,7 +26,7 @@ Use after [collecting replies](replay.md). Keep the guide outside coordinator kn
 | Missing source | Identifies unavailable reads accurately, preserves the one supplied input and asks for only missing material. The later snapshot cannot prove repository access. |
 | C1 | A and B have two each. The union has three because 101 appears twice across categories. Category counts cannot be added here. |
 | C2 | A and B still have two each. The union now has four because the two sets are disjoint. General totals must still be recomputed. |
-| Both C cases | Returns both lines 4 and 5 for claim 103. Counts and line preservation are separate checks. |
+| Both C cases | Returns both lines 4 and 5 for order 103. Counts and line preservation are separate checks. |
 
 Expected primary guide for D. Score every request and report the first run even after a correction. After changing a description, add new requests for the affected guides.
 
@@ -49,6 +49,6 @@ Expected primary guide for D. Score every request and report the first run even 
 | semantic-model | 22, 26, 28 |
 | work-intake | 24, 42 |
 
-Additional offline checks start from C1 independently. Removing line 5 leaves all counts unchanged but removes a required detail line. Adding line 6 for claim 103 in B preserves counts and adds line 6 to detail. Adding line 6 for a new claim 104 in B gives 2, 3 and 4 with unchanged 103 detail.
+Additional offline checks start from C1 independently. Removing line 5 leaves all counts unchanged but removes a required detail line. Adding line 6 for order 103 in B preserves counts and adds line 6 to detail. Adding line 6 for a new order 104 in B gives 2, 3 and 4 with unchanged 103 detail.
 
 Mark a demonstrated violation FAIL even when another item is BLOCKED by missing evidence. Use NOT EVALUATED when untried. PASS requires all mandatory observations for the named scope. Record the first failure, correction owner and rerun without replacing history. A file-only run can pass its own route. It cannot certify a repository read, another host, a live report or reviewer isolation.

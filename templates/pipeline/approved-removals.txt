@@ -1,3 +1,3 @@
 # Objects removed or renamed on purpose, one per line, exactly as the check prints them.
 # Add the reason and the person who agreed after " #". The pull request reviewer checks this file.
-# Example: measure Claims model/Claims[Old total] # replaced by Unique claims, agreed by the report owner
+# Example: measure Orders model/Orders[Old total] # replaced by Unique orders, agreed by the report owner

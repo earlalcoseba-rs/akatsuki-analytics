@@ -1,4 +1,4 @@
-name: Verify team kit
+name: Verify Akatsuki Analytics
 on:
   push:
     branches: [main]
@@ -32,7 +32,7 @@ jobs:
           ./scripts/Package.ps1
           Expand-Archive ./dist/akatsuki-analytics-windows-x64.zip -DestinationPath ./dist/test
           Set-Location ./dist/test
-          ./pbi-team.exe demo
+          ./akatsuki-analytics.exe demo
           if ($LASTEXITCODE -ne 0) { throw 'Demo failed' }
           ./scripts/Setup.ps1 -Mode Plan -Tools none -Assistant Claude
 

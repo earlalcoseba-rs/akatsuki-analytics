@@ -51,13 +51,13 @@ If nothing is connected, use exported files. The team's planning, review and dra
 
 ### ChatGPT
 
-1. [Create a Project](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) in the workspace approved for your data. Name it **Power BI Team**. Choose project-only memory if available and suitable.
+1. [Create a Project](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) in the workspace approved for your data. Name it **Akatsuki Analytics**. Choose project-only memory if available and suitable.
 2. In project settings, paste **elephant.txt** into the instructions. Add **team.txt** to the project's sources. Start a new chat there and say **Start my Power BI team**.
 3. If you use Codex with a checkout, open the folder. [AGENTS.md](../AGENTS.md) points to the same coordinator and [specialist guides](../.agents/skills). Confirm which filesystem and connectors the current session can actually reach.
 
 ### Claude
 
-1. [Create a Claude Project](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects) named **Power BI Team**. Set project instructions to **elephant.txt**, add **team.txt** as knowledge and start a new chat in the project.
+1. [Create a Claude Project](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects) named **Akatsuki Analytics**. Set project instructions to **elephant.txt**, add **team.txt** as knowledge and start a new chat in the project.
 2. For Claude Code, start the approved client in the extracted or cloned directory. [CLAUDE.md](../CLAUDE.md) imports the shared instructions. If imports are restricted, supply the two coordinator files directly. Read the required specialist guide by path.
 3. Keep author and reviewer projects separate. A new conversation inside a project can still have the same project knowledge.
 
@@ -72,8 +72,8 @@ If nothing is connected, use exported files. The team's planning, review and dra
 
 ### Microsoft 365 Copilot
 
-1. If allowed, open [Agent Builder](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder-build-agents) and use **Configure**. Name the agent **Power BI Team**. Set the description to “Plan and validate Power BI work with traceable requirements.” Paste **elephant.txt** into Instructions and add **team.txt** as a [knowledge file](https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-add-knowledge). Use **Start my Power BI team** as a starter.
-2. Create **Power BI Independent Review** separately with **goldfish.txt** only. Leave extra knowledge, web, connectors and actions off where configurable. Provide the approved packet in a fresh session. If tenant context or memory could expose the author's material, use an independent human or another isolated environment.
+1. If allowed, open [Agent Builder](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder-build-agents) and use **Configure**. Name the agent **Akatsuki Analytics**. Set the description to “Plan and validate Power BI work with traceable requirements.” Paste **elephant.txt** into Instructions and add **team.txt** as a [knowledge file](https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-add-knowledge). Use **Start my Power BI team** as a starter.
+2. Create **Akatsuki Analytics Review** separately with **goldfish.txt** only. Leave extra knowledge, web, connectors and actions off where configurable. Provide the approved packet in a fresh session. If tenant context or memory could expose the author's material, use an independent human or another isolated environment.
 3. Test privately with the synthetic case below before [sharing](https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-share-manage-agents). Check the audience and embedded file contents. Use the organization's approval process for wider deployment. Confirm licensing, data policies and connector permissions with the administrator. If building is disabled, use permitted chat instructions or a private manual review.
 
 ## First message

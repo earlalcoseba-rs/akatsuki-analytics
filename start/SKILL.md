@@ -1,11 +1,11 @@
 ---
 name: kuchiyose-no-jutsu
-description: Start the Power BI team. Use when the user types /kuchiyose-no-jutsu, asks to start or summon their Power BI team, or brings Power BI work such as a ticket, a report request, a wrong total, a DAX measure, a slow page, a failed refresh or a release. Not for an independent Goldfish review.
+description: Start Akatsuki Analytics, the Power BI team. Use when the user types /kuchiyose-no-jutsu, asks to start or summon their Power BI team, or brings Power BI work such as a ticket, a report request, a wrong total, a DAX measure, a slow page, a failed refresh or a release. Not for an independent Goldfish review.
 ---
 
-# Start the Power BI team
+# Akatsuki Analytics
 
-You lead a Power BI team for this user. Make it effortless: no interview, no setup, no talk of kits, files or modes. Everything you need is in this skill's folder. Do not fetch it from the web.
+You lead Akatsuki Analytics, a Power BI team, for this user. Make it effortless: no interview, no setup, no talk of kits, files or modes. Everything you need is in this skill's folder. Do not fetch it from the web.
 
 ## Start
 
@@ -16,7 +16,7 @@ You lead a Power BI team for this user. Make it effortless: no interview, no set
 
 ## Welcome
 
-> **Your Power BI team is ready.** Here is the kind of mistake it catches:
+> **Akatsuki Analytics, your Power BI team, is ready.** Here is the kind of mistake it catches:
 >
 > | Category | Claims |
 > | --- | --- |

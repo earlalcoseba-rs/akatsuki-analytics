@@ -181,6 +181,50 @@ fn starting_stays_effortless() {
     assert!(purpose.chars().count() <= 1024 && !purpose.contains(['<', '>', ':']));
     assert!(skill.contains("## Always ask first"));
 }
+/// Earlier names must not come back. Assembled here so this file does not match itself.
+#[test]
+fn only_the_current_name_is_used() {
+    let old = [
+        ["power-bi-dev", "-team"].concat(),
+        ["power bi development", " team"].concat(),
+        ["power bi dev", " team"].concat(),
+        ["pbi", "-team"].concat(),
+        ["start", "-team"].concat(),
+    ];
+    let mut files = vec![];
+    markdown(root(), &mut files);
+    for name in [
+        "Cargo.toml",
+        "Start.cmd",
+        ".github/workflows/verify.yml",
+        "hosts/elephant.txt",
+        "hosts/goldfish.txt",
+        "hosts/team.txt",
+        "docs/images/banner.svg",
+        "docs/images/download.svg",
+        "scripts/Catalog.ps1",
+        "scripts/Connect.ps1",
+        "scripts/Handbook.ps1",
+        "scripts/Package.ps1",
+        "scripts/Setup.ps1",
+        "src/main.rs",
+        "templates/pipeline/deploy.py",
+        "tests/cli.rs",
+        "tests/setup.ps1",
+    ] {
+        files.push(root().join(name));
+    }
+    for file in files {
+        // The v0.3.0 download keeps the file name it was published with.
+        let s = fs::read_to_string(&file)
+            .unwrap()
+            .to_lowercase()
+            .replace("power-bi-dev-team-windows-x64.zip", "");
+        for name in &old {
+            assert!(!s.contains(name), "{} still says {name}", file.display());
+        }
+    }
+}
 /// The anchor GitHub gives a heading.
 fn slug(heading: &str) -> String {
     heading

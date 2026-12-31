@@ -1,10 +1,14 @@
 # Akatsuki Analytics · v0.6
 
+![From ticket to live report](docs/images/banner.svg)
+
 A Power BI team inside your AI assistant. Give it a ticket, a wrong number, a slow page or a report idea. It works out what is needed, builds it with you, tests it and tells you what to check.
 
 This is a pilot, tested with sample data.
 
 ## Start in Claude
+
+[![Download for Claude](docs/images/download.svg)](https://github.com/earlalcoseba-rs/akatsuki-analytics/raw/main/start/kuchiyose-no-jutsu.zip)
 
 1. **[Download kuchiyose-no-jutsu.zip](https://github.com/earlalcoseba-rs/akatsuki-analytics/raw/main/start/kuchiyose-no-jutsu.zip)**. Do not unzip it.
 2. Open [claude.ai/plugins](https://claude.ai/plugins), choose **Add > Upload plugin**, and pick the file.

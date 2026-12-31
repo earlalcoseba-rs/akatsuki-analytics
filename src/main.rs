@@ -7,7 +7,7 @@ use std::{
 mod check;
 
 const HELP: &str = concat!(
-    "pbi-team ",
+    "akatsuki-analytics ",
     env!("CARGO_PKG_VERSION"),
     " | run from the kit folder
   demo

@@ -90,7 +90,7 @@ impl Drop for TestDir {
 fn distinct_demo() {
     assert!(TestDir::init()
         .run("demo", 0)
-        .contains("A=2 B=2 distinct total=3 | claim 103 lines 4, 5"))
+        .contains("A=2 B=2 distinct total=3 | order 103 lines 4, 5"))
 }
 #[test]
 fn create_is_safe() {

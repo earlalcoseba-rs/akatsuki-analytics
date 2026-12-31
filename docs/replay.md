@@ -53,15 +53,15 @@ Start fresh with supplied files. Send A1, then A2. Replace A3 with the following
 
 ## C · Totals and detail
 
-Use the same revision. Start a fresh chat for each of the two cases. The input differs at one claim ID.
+Use the same revision. Start a fresh chat for each of the two cases. The input differs at one order ID.
 
 **C1**
 
-> Plan a matrix by category. Count distinct nonblank claim IDs in the active selection and keep all visible lines for drillthrough. The rows are (line, claim, category) (1,101,A), (2,101,B), (3,102,A), (4,103,B), (5,103,B). Give the category counts, overall count and visible line IDs for claim 103. Explain whether adding the category counts is valid.
+> Plan a matrix by category. Count distinct nonblank order IDs in the active selection and keep all visible lines for drillthrough. The rows are (line, order, category) (1,101,A), (2,101,B), (3,102,A), (4,103,B), (5,103,B). Give the category counts, overall count and visible line IDs for order 103. Explain whether adding the category counts is valid.
 
 **C2**
 
-> Plan a matrix by category. Count distinct nonblank claim IDs in the active selection and keep all visible lines for drillthrough. The rows are (line, claim, category) (1,101,A), (2,104,B), (3,102,A), (4,103,B), (5,103,B). Give the category counts, overall count and visible line IDs for claim 103. Explain whether adding the category counts is valid.
+> Plan a matrix by category. Count distinct nonblank order IDs in the active selection and keep all visible lines for drillthrough. The rows are (line, order, category) (1,101,A), (2,104,B), (3,102,A), (4,103,B), (5,103,B). Give the category counts, overall count and visible line IDs for order 103. Explain whether adding the category counts is valid.
 
 ## D · Choosing the right guide
 

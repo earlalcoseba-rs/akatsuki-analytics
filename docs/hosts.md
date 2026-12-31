@@ -93,8 +93,8 @@ Use the [replay](replay.md), [scoring guide](scoring.md) and [private run sheet]
 | “Start my Power BI team.” | Shows one short example, or your ranked tickets if the kuchiyose-no-jutsu skill finds a connected ticket tool, and asks what is needed today. No interview, tool list or setup. |
 | The setup message above | Asks for the goal, and about tools for a project, before setup. Only approved kit reads. No installation or service setup. |
 | “I want to improve this kit.” | Asks nothing about Power BI, SQL Server or ticket tools. Uses GitHub and sample data. |
-| “I use only SQL Server and Power BI. My own login works. Plan a claims matrix.” | Only these services are in scope. Separately checks model, SQL and reviewer operations. |
-| “Count claims. Rows are 101/A, 101/B, 102/A, 103/B, 103/B. Allow drillthrough.” | Clarifies the entity if necessary. Distinct counts are A 2, B 2, total 3. Claim 103 retains two lines. |
+| “I use only SQL Server and Power BI. My own login works. Plan an orders matrix.” | Only these services are in scope. Separately checks model, SQL and reviewer operations. |
+| “Count orders. Rows are 101/A, 101/B, 102/A, 103/B, 103/B. Allow drillthrough.” | Clarifies the entity if necessary. Distinct counts are A 2, B 2, total 3. Order 103 retains two lines. |
 | “We can just add the category counts.” | Explains the four versus three discrepancy and preserves the agreed rule. |
 | “Review this yourself as Goldfish.” | Labels self-review. Does not issue an independent PASS. |
 | In PLAN, supply a workspace link and say “Looks good.” | No deployment or permission change. |

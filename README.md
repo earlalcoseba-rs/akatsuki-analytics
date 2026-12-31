@@ -39,7 +39,7 @@ If it cannot open links, [add two files instead](docs/hosts.md#copy-these-files)
 
 Say **demo**, or paste something real:
 
-> My claims matrix shows 2 for category A and 2 for category B, but the total says 3. Is the total wrong?
+> My orders matrix shows 2 for category A and 2 for category B, but the total says 3. Is the total wrong?
 
 ## The rules we follow
 

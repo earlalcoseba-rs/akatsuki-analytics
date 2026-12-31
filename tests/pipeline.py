@@ -21,7 +21,7 @@ import check  # noqa: E402
 
 CONNECTION = "expression Server = \"dev-sql\"\n"
 GOOD = "find_replace:\n  - find_value: dev-sql\n    replace_value:\n      development: dev-sql\n      production: prod-sql # live\n"
-TABLE = "table 'Claim Lines'\n\tmeasure 'Unique claims' = DISTINCTCOUNT('Claim Lines'[ClaimID])\n\t\tformatString: 0\n\tmeasure Rows = COUNTROWS('Claim Lines')\n\tcolumn ClaimID\n\t\tdataType: int64\n"
+TABLE = "table 'Order Lines'\n\tmeasure 'Unique orders' = DISTINCTCOUNT('Order Lines'[OrderID])\n\t\tformatString: 0\n\tmeasure Rows = COUNTROWS('Order Lines')\n\tcolumn OrderID\n\t\tdataType: int64\n"
 
 
 class Project(unittest.TestCase):
@@ -30,14 +30,14 @@ class Project(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         self.git("init", "-q", "-b", "main")
-        self.put("Claims.SemanticModel/definition.pbism", "{}")
-        self.put("Claims.SemanticModel/.platform", "{}")
-        self.put("Claims.Report/.platform", "{}")
-        self.put("Claims.SemanticModel/definition/expressions.tmdl", CONNECTION)
-        self.put("Claims.SemanticModel/definition/tables/Claim Lines.tmdl", TABLE)
-        self.put("Claims.SemanticModel/definition/roles/Region.tmdl", "role 'Region managers'\n\tmodelPermission: read\n\ttablePermission 'Claim Lines' = [Region] = \"A\"\n")
-        self.put("Claims.Report/definition.pbir", json.dumps({"datasetReference": {"byPath": {"path": "../Claims.SemanticModel"}}}))
-        self.put("Claims.Report/definition/pages/p1/page.json", json.dumps({"displayName": "Overview"}))
+        self.put("Orders.SemanticModel/definition.pbism", "{}")
+        self.put("Orders.SemanticModel/.platform", "{}")
+        self.put("Orders.Report/.platform", "{}")
+        self.put("Orders.SemanticModel/definition/expressions.tmdl", CONNECTION)
+        self.put("Orders.SemanticModel/definition/tables/Order Lines.tmdl", TABLE)
+        self.put("Orders.SemanticModel/definition/roles/Region.tmdl", "role 'Region managers'\n\tmodelPermission: read\n\ttablePermission 'Order Lines' = [Region] = \"A\"\n")
+        self.put("Orders.Report/definition.pbir", json.dumps({"datasetReference": {"byPath": {"path": "../Orders.SemanticModel"}}}))
+        self.put("Orders.Report/definition/pages/p1/page.json", json.dumps({"displayName": "Overview"}))
         self.put("parameter.yml", GOOD)
         self.save()
         self.git("tag", "start")
@@ -66,59 +66,59 @@ class Project(unittest.TestCase):
 
     def test_clean_project_passes(self):
         self.assertEqual(self.problems(), [])
-        self.put("Claims.SemanticModel/definition/tables/New.tmdl", "table New\n\tcolumn A\n")
+        self.put("Orders.SemanticModel/definition/tables/New.tmdl", "table New\n\tcolumn A\n")
         self.assertEqual(self.problems(), [])
 
     def test_removals_and_renames_need_approval(self):
-        table = "Claims.SemanticModel/definition/tables/Claim Lines.tmdl"
-        self.put(table, TABLE.replace("'Unique claims'", "'Distinct claims'"))
-        self.only("measure Claims/Claim Lines[Unique claims] was removed")
-        self.put("pipeline/approved-removals.txt", "measure Claims/Claim Lines[Unique claims] # agreed by owner\n")
+        table = "Orders.SemanticModel/definition/tables/Order Lines.tmdl"
+        self.put(table, TABLE.replace("'Unique orders'", "'Distinct orders'"))
+        self.only("measure Orders/Order Lines[Unique orders] was removed")
+        self.put("pipeline/approved-removals.txt", "measure Orders/Order Lines[Unique orders] # agreed by owner\n")
         self.assertEqual(self.problems(), [])
-        self.put(table, TABLE.replace("\tcolumn ClaimID\n\t\tdataType: int64\n", ""))
-        self.only("column Claims/Claim Lines[ClaimID]")
+        self.put(table, TABLE.replace("\tcolumn OrderID\n\t\tdataType: int64\n", ""))
+        self.only("column Orders/Order Lines[OrderID]")
 
     def test_removed_page_role_and_table(self):
-        for path, item in [("Claims.Report/definition/pages/p1/page.json", "page Claims[Overview]")]:
+        for path, item in [("Orders.Report/definition/pages/p1/page.json", "page Orders[Overview]")]:
             text = (self.root / path).read_text()
             (self.root / path).unlink()
             self.only(item)
             self.put(path, text)
-        (self.root / "Claims.SemanticModel/definition/tables/Claim Lines.tmdl").unlink()
+        (self.root / "Orders.SemanticModel/definition/tables/Order Lines.tmdl").unlink()
         self.assertEqual(len(self.problems()), 4)
-        role = "Claims.SemanticModel/definition/roles/Region.tmdl"
-        self.put("Claims.SemanticModel/definition/tables/Claim Lines.tmdl", TABLE)
+        role = "Orders.SemanticModel/definition/roles/Region.tmdl"
+        self.put("Orders.SemanticModel/definition/tables/Order Lines.tmdl", TABLE)
         self.put(role, "role 'Region managers'\n\tmodelPermission: read\n")
-        self.only("row filter Claims/Region managers[Claim Lines]")
+        self.only("row filter Orders/Region managers[Order Lines]")
         (self.root / role).unlink()
         self.assertEqual(len(self.problems()), 2)
 
     def test_byte_order_mark_and_repeated_names_do_not_hide_a_removal(self):
-        table = "Claims.SemanticModel/definition/tables/Claim Lines.tmdl"
+        table = "Orders.SemanticModel/definition/tables/Order Lines.tmdl"
         self.put(table, "\ufeff" + TABLE.replace("\n", "\r\n"))
-        self.put("Other.SemanticModel/definition/tables/Claim Lines.tmdl", TABLE)
+        self.put("Other.SemanticModel/definition/tables/Order Lines.tmdl", TABLE)
         for page in ("p2", "p3"):
-            self.put(f"Claims.Report/definition/pages/{page}/page.json", json.dumps({"displayName": "Main"}))
+            self.put(f"Orders.Report/definition/pages/{page}/page.json", json.dumps({"displayName": "Main"}))
         self.save()
         self.git("tag", "marked")
-        self.put(table, TABLE.replace("\tcolumn ClaimID\n\t\tdataType: int64\n", ""))
-        self.only("column Claims/Claim Lines[ClaimID]", "marked")
+        self.put(table, TABLE.replace("\tcolumn OrderID\n\t\tdataType: int64\n", ""))
+        self.only("column Orders/Order Lines[OrderID]", "marked")
         self.put(table, TABLE)
-        (self.root / "Claims.Report/definition/pages/p3/page.json").unlink()
-        self.only("page Claims[Main]", "marked")
+        (self.root / "Orders.Report/definition/pages/p3/page.json").unlink()
+        self.only("page Orders[Main]", "marked")
 
     def test_approval_of_a_name_with_a_hash(self):
-        self.put("Claims.SemanticModel/definition/tables/T.tmdl", "table T\n\tmeasure 'Total # Orders' = 1\n")
+        self.put("Orders.SemanticModel/definition/tables/T.tmdl", "table T\n\tmeasure 'Total # Orders' = 1\n")
         self.save()
         self.git("tag", "hash")
-        self.put("Claims.SemanticModel/definition/tables/T.tmdl", "table T\n")
-        self.put("pipeline/approved-removals.txt", "measure Claims/T[Total\n")
+        self.put("Orders.SemanticModel/definition/tables/T.tmdl", "table T\n")
+        self.put("pipeline/approved-removals.txt", "measure Orders/T[Total\n")
         self.only("Total # Orders", "hash")
-        self.put("pipeline/approved-removals.txt", "measure Claims/T[Total # Orders]\n")
+        self.put("pipeline/approved-removals.txt", "measure Orders/T[Total # Orders]\n")
         self.assertEqual(self.problems("hash"), [])
 
     def test_moving_a_table_file_is_not_a_removal(self):
-        old = self.root / "Claims.SemanticModel/definition/tables/Claim Lines.tmdl"
+        old = self.root / "Orders.SemanticModel/definition/tables/Order Lines.tmdl"
         old.rename(old.with_name("Renamed file.tmdl"))
         self.assertEqual(self.problems(), [])
 
@@ -140,25 +140,25 @@ class Project(unittest.TestCase):
         self.only("page Old[Two]", "older")
 
     def test_broken_link_local_files_and_secrets(self):
-        self.put("Claims.Report/definition.pbir", json.dumps({"datasetReference": {"byPath": {"path": "../Gone.SemanticModel"}}}))
+        self.put("Orders.Report/definition.pbir", json.dumps({"datasetReference": {"byPath": {"path": "../Gone.SemanticModel"}}}))
         self.only("points to a model that is not here")
-        self.put("Claims.Report/definition.pbir", json.dumps({"datasetReference": {"byPath": {"path": "../Claims.SemanticModel"}}}))
-        for path in ["Claims.SemanticModel/.pbi/cache.abf", "Claims.Report/.pbi/localSettings.json", "Old.pbix"]:
+        self.put("Orders.Report/definition.pbir", json.dumps({"datasetReference": {"byPath": {"path": "../Orders.SemanticModel"}}}))
+        for path in ["Orders.SemanticModel/.pbi/cache.abf", "Orders.Report/.pbi/localSettings.json", "Old.pbix"]:
             self.put(path, "x")
             self.only("local or data file")
             (self.root / path).unlink()
         for text in ('expression S = "Server=x;Password=hunter22;"\n', '{"password":"Hunter2abc"}\n', '{"client_secret": "abcd1234"}\n', '"{\\"password\\": \\"Hunter22x\\"}"\n'):
-            self.put("Claims.SemanticModel/definition/more.tmdl", text)
+            self.put("Orders.SemanticModel/definition/more.tmdl", text)
             self.only("looks like a password")
-        self.put("Claims.SemanticModel/definition/more.tmdl", 'column Password = UPPER("x")\n')
+        self.put("Orders.SemanticModel/definition/more.tmdl", 'column Password = UPPER("x")\n')
         self.assertEqual(self.problems(), [])
-        (self.root / "Claims.Report/.platform").unlink()
+        (self.root / "Orders.Report/.platform").unlink()
         self.only("no .platform file")
 
     def test_report_bound_by_connection_needs_a_setting(self):
         model = "11111111-2222-3333-4444-555555555555"
         for link in ({"connectionString": f"Data Source=x;semanticmodelid={model}"}, {"connectionString": None, "pbiModelDatabaseName": model}):
-            self.put("Claims.Report/definition.pbir", json.dumps({"datasetReference": {"byConnection": link}}))
+            self.put("Orders.Report/definition.pbir", json.dumps({"datasetReference": {"byConnection": link}}))
             self.put("parameter.yml", GOOD)
             self.only("bound to published model")
             self.put("parameter.yml", GOOD + f"  - find_value: {model}\n    replace_value:\n      development: {model}\n      production: 99999999-2222-3333-4444-555555555555\n")
@@ -169,14 +169,14 @@ class Project(unittest.TestCase):
                 self.only("without filters or patterns")
             self.put("parameter.yml", setting.replace(f"- find_value: {model}", f"- item_type: SemanticModel\n    find_value: {model}"))
             self.only("without filters or patterns")
-        self.put("Claims.Report/definition.pbir", json.dumps({"datasetReference": {}}))
+        self.put("Orders.Report/definition.pbir", json.dumps({"datasetReference": {}}))
         self.put("parameter.yml", GOOD)
         self.only("without a model ID")
 
     def test_setting_for_one_report_does_not_clear_another(self):
         model = "11111111-2222-3333-4444-555555555555"
         whole = f"Data Source=x;Initial Catalog=Sales;semanticmodelid={model}"
-        for name, link in (("Claims", {"connectionString": whole}), ("Other", {"connectionString": None, "pbiModelDatabaseName": model})):
+        for name, link in (("Orders", {"connectionString": whole}), ("Other", {"connectionString": None, "pbiModelDatabaseName": model})):
             self.put(f"{name}.Report/definition.pbir", json.dumps({"datasetReference": {"byConnection": link}}))
             self.put(f"{name}.Report/.platform", "{}")
         self.put("parameter.yml", GOOD + f"  - find_value: {whole}\n    replace_value:\n      development: {whole}\n      production: {whole.replace('1111', '9999')}\n")
@@ -185,7 +185,7 @@ class Project(unittest.TestCase):
     def test_setting_must_change_the_model_for_production(self):
         model = "11111111-2222-3333-4444-555555555555"
         whole = f"Data Source=Dev WS;semanticmodelid={model}"
-        self.put("Claims.Report/definition.pbir", json.dumps({"datasetReference": {"byConnection": {"connectionString": whole}}}))
+        self.put("Orders.Report/definition.pbir", json.dumps({"datasetReference": {"byConnection": {"connectionString": whole}}}))
         entry = "  - find_value: {0}\n    replace_value:\n      development: {0}\n      production: {1}\n"
         same_model = entry.format(whole, whole.replace("Dev", "Prod"))
         good = entry.format(whole, whole.replace("Dev", "Prod").replace("1111", "9999"))
@@ -217,7 +217,7 @@ class Project(unittest.TestCase):
             (GOOD.replace("prod-sql # live", "~"), "no value for production"),
             (GOOD.replace("prod-sql", "dev-sql"), "same value for both"),
             (GOOD.replace("find_value: dev-sql", "find_value: dev_sql"), "in no project file"),
-            (GOOD + "semantic_model_binding:\n  models:\n    - semantic_model_name: Claims\n      connection_id:\n        development: a\n", "no value for production"),
+            (GOOD + "semantic_model_binding:\n  models:\n    - semantic_model_name: Orders\n      connection_id:\n        development: a\n", "no value for production"),
             ("# nothing\n", "no settings"),
             ("extend:\n  - x.yml\n" + GOOD, "extend"),
         ]:
@@ -234,7 +234,7 @@ class Project(unittest.TestCase):
         self.only("parameter.yml is missing")
 
     def test_secrets_and_build_variables(self):
-        model = "Claims.SemanticModel/definition/more.tmdl"
+        model = "Orders.SemanticModel/definition/more.tmdl"
         for path, text in [(model, 'expression S = "Server=x;Password=Pa$$w0rd99;"\n'), (model, 'expression S = "x;Pwd=$tart1234;"\n'),
                            (model, 'expression S = "https://x.example/f?sv=1&sig=abcdEFGH1234%2Babcdefgh"\n'), ("q.pq", 'Password="Hunter22x"\n'), ("x.yml", "password: Pa$$w0rd99\n"), ("x.yml", "password: $2a$10$abcdefgh\n"), ("s.sql", "COPY INTO t FROM 'https://a.example/b?sv=1&sig=abcdefghijklmnopqrstuvw';\n"),
                            ("q.sql", "CREATE LOGIN x WITH PASSWORD = N'Hunter22x'\n")]:
@@ -248,8 +248,8 @@ class Project(unittest.TestCase):
         self.assertEqual(self.problems(), [])
 
     def test_unexpected_json_is_reported_not_a_crash(self):
-        for path, text in [("Claims.Report/definition.pbir", "[]"), ("Claims.Report/definition.pbir", '{"datasetReference": null}'),
-                           ("Old.SemanticModel/model.bim", '{"model": null}'), ("Claims.Report/.platform", "[]")]:
+        for path, text in [("Orders.Report/definition.pbir", "[]"), ("Orders.Report/definition.pbir", '{"datasetReference": null}'),
+                           ("Old.SemanticModel/model.bim", '{"model": null}'), ("Orders.Report/.platform", "[]")]:
             old = (self.root / path).read_text(encoding="utf-8") if (self.root / path).is_file() else None
             self.put(path, text)
             self.only("cannot be read")
@@ -261,27 +261,27 @@ class Project(unittest.TestCase):
         def item(key):
             return json.dumps({"config": {"logicalId": key}})
         key = "aaaaaaaa-0000-0000-0000-000000000001"
-        self.put("Claims.Report/.platform", item(key))
+        self.put("Orders.Report/.platform", item(key))
         self.put("Copy.Report/.platform", item(key.upper()))
         self.only("same logicalId")
-        for path in ("Claims.Report", "Copy.Report"):
+        for path in ("Orders.Report", "Copy.Report"):
             self.put(f"{path}/.platform", item("00000000-0000-0000-0000-000000000000"))
         self.assertEqual(self.problems(), [])
-        self.put("Claims.SemanticModel/definition/tables/T.tmdl", "<<<<<<< HEAD\ntable T\n=======\ntable T\n>>>>>>> other\n")
+        self.put("Orders.SemanticModel/definition/tables/T.tmdl", "<<<<<<< HEAD\ntable T\n=======\ntable T\n>>>>>>> other\n")
         self.assertEqual(sum("merge conflict" in p for p in self.problems()), 2)
 
     def test_removed_or_inactive_relationship(self):
-        path = "Claims.SemanticModel/definition/relationships.tmdl"
-        link = "relationship 1111\n\tfromColumn: 'Claim Lines'.DateKey\n\ttoColumn: Date.Key\n\n"
+        path = "Orders.SemanticModel/definition/relationships.tmdl"
+        link = "relationship 1111\n\tfromColumn: 'Order Lines'.DateKey\n\ttoColumn: Date.Key\n\n"
         self.put(path, link + link.replace("DateKey", "PaidKey"))
         self.save()
         self.git("tag", "linked")
         self.put(path, link.replace("1111", "2222") + link.replace("DateKey", "PaidKey"))
         self.assertEqual(self.problems("linked"), [])
         self.put(path, link)
-        self.only("relationship Claims/'Claim Lines'.PaidKey to Date.Key was removed", "linked")
+        self.only("relationship Orders/'Order Lines'.PaidKey to Date.Key was removed", "linked")
         self.put(path, link + link.replace("DateKey", "PaidKey").replace("\n\n", "\n\tisActive: false\n"))
-        self.only("relationship Claims/'Claim Lines'.PaidKey", "linked")
+        self.only("relationship Orders/'Order Lines'.PaidKey", "linked")
         def model(links):
             return json.dumps({"model": {"relationships": links}})
         one = {"fromTable": "A", "fromColumn": "K", "toTable": "B", "toColumn": "K"}
@@ -297,7 +297,7 @@ class Project(unittest.TestCase):
         self.assertTrue(any("REPLACE_ME" in p for p in self.problems()))
 
     def test_empty_repository_fails(self):
-        for f in self.root.glob("Claims.*"):
+        for f in self.root.glob("Orders.*"):
             subprocess.run(["git", "-C", str(self.root), "rm", "-rq", f.name], check=True)
         self.assertIn("No PBIP report or model found", self.problems(None)[0])
 

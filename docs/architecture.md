@@ -126,7 +126,7 @@ The owner may authorize multiple modes in one instruction. A reviewer can have a
 | L2 · Consultation required | Plausible interpretations change an outcome, scope, shared design or acceptance criterion. | Give the decision owner the conflict, evidence, consequences and recommendation. Pause only dependent work until resolved. |
 | L3 · Explicit authorization required | A controlled action is proposed, including a remote write, production change, privilege change, destructive operation or external disclosure. | Require an existing or new grant covering the action, target, scope and constraints from its authorized approver. Stop on revocation or a mismatch. |
 
-One choice can need both L2 resolution and L3 authorization. For example, agreeing on a new KPI definition leaves publication authority unchanged. Reuse a valid grant within its scope. A worker receives at most the intersection of delegated authority, active mode and available permissions.
+One choice can need both L2 resolution and L3 authorization. Open each approval request with whether it can be undone, how, and who it affects. Mark unknowns. Reuse a valid grant within its scope. A worker receives at most the intersection of delegated authority, active mode and available permissions.
 
 **Material** means capable of changing a reported business result, an intended user action, a mandatory criterion, a shared dependency, cost commitment, access boundary or protected data exposure. When evidence cannot settle whether the impact is material, apply the more protective review route while investigating.
 

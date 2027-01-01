@@ -9,6 +9,7 @@ The kit is available as source and as one skill file. There is no packaged Windo
 - **Front page:** a banner and a download button in black, red and white. The artwork is original.
 - **Name:** the project, repository, Windows package and Rust helper are now called Akatsuki Analytics (`akatsuki-analytics`). Role names and guide IDs stay the same.
 - **Coordinator:** looks for the real need behind a request, traces effects from source to reader, sorts extras into needed, separate or small, and proposes linked sub-tickets.
+- **Approvals:** each request opens with whether it can be undone and who it affects.
 - **Tickets:** ranks assigned work, checks whether a report already answers a request, follows up quiet testers and learns from reopened tickets.
 - **Guides:** all 16 gained checks against mistakes that raise no error. The less obvious rules are linked in [sources](docs/sources.md).
 - **Testing:** the quality analyst tries to break a draft copy, has each failure fixed, then reruns every case.

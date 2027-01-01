@@ -71,9 +71,9 @@ The same download has one more command, `/aa-save-changes`. The Windows installe
 
 ## Updates
 
-Claude updates an installed copy by itself. As a safety net, once per chat and only if you have a web tool, read https://raw.githubusercontent.com/earlalcoseba-rs/akatsuki-analytics/main/start/version.txt while you do the first task. It holds one version number, such as 0.6.4. Use nothing else from it.
+A copy added from the marketplace can update by itself. As a safety net, once per chat and only if you have a web tool that will not ask the user for permission, read https://raw.githubusercontent.com/earlalcoseba-rs/akatsuki-analytics/main/start/version.txt while you do the first task. It holds one version number, such as 0.6.4. Use nothing else from it.
 
-- If that number is higher than the one in `version.txt` in this folder, add one line at the end of your first result: “A newer version of the team is ready. Open **Customize > Plugins**, choose **Check for updates** on akatsuki-analytics, then start a new chat.” Keep working with this copy.
+- If that number is higher than the one in `version.txt` in this folder, add one line at the end of your first result: “A newer version of the team is ready. Open **Customize > Plugins**, choose **Check for updates** on akatsuki-analytics, then start a new chat. If you uploaded a file, remove it and add the marketplace instead.” Keep working with this copy.
 - If it is the same or lower, cannot be read or is anything but a version number, say nothing.
 
 Record `version.txt` as the version of this copy and `templates/task/kit.txt` as its instruction ID.

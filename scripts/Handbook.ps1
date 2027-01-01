@@ -59,6 +59,7 @@ $pluginPath=Join-Path $root $plugin
 $manifestPath=Join-Path $root 'start/plugin.json'
 $versionPath=Join-Path $root 'start/version.txt'
 function Get-PluginVersion {
+    try { [void](Read-Text $manifestPath | ConvertFrom-Json) } catch { throw "Not valid JSON: $manifestPath" }
     if ((Read-Text $manifestPath) -notmatch '"version": "(\d+\.\d+)\.(\d+)"') { throw "Missing version: $manifestPath" }
     [pscustomobject]@{Base=$Matches[1];Patch=[int]$Matches[2];Text="$($Matches[1]).$($Matches[2])"}
 }

@@ -13,10 +13,10 @@ This is a pilot, tested with sample data.
 [![Add to Claude](docs/images/download.svg)](https://claude.ai/customize/plugins)
 
 1. Open [Claude's plugins](https://claude.ai/customize/plugins), choose **Add > Add marketplace**, enter `earlalcoseba-rs/akatsuki-analytics`.
-2. Add **akatsuki-analytics** and keep **Sync automatically** on.
+2. Turn on **Sync automatically** there, then add **akatsuki-analytics**.
 3. Start a new chat and type **/kuchiyose-no-jutsu**. The name means “summoning technique”.
 
-Do this once. New chats and Claude Code get updates by themselves. The plugin holds only [written instructions](start/SKILL.md) and examples.
+Do this once. Updates then reach new chats and Claude Code. The plugin holds only [written instructions](start/SKILL.md) and examples.
 
 **If the summoning fails**
 

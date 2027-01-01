@@ -1,6 +1,6 @@
 # Set up the team in your assistant
 
-**Claude:** upload one file and type **/kuchiyose-no-jutsu**, as shown in the [README](../README.md). You can skip this page. The same file follows the open skill format, so other assistants that accept skill uploads may take it too. It was built to Claude's published packaging rules and has not been tried in every client. Before an independent review, turn the skill off or use an account without it.
+**Claude:** upload one file and type **/kuchiyose-no-jutsu**, as shown in the [README](../README.md). You can skip this page. The file is a Claude plugin with two commands, **/kuchiyose-no-jutsu** and **/aa-save-changes**. Claude Code may show them with **akatsuki-analytics:** in front. If you uploaded the earlier skill file, remove it first so that the old copy does not answer. If your Claude offers only **Upload a skill**, unzip the file and upload the **kuchiyose-no-jutsu** folder from **skills** as its own ZIP. That copy has no **/aa-save-changes**: type **save progress to HANDOFF.md** instead. It was built to Claude's published packaging rules and has not been tried in every client. Before an independent review, turn the plugin off or use an account without it.
 
 **Everything else:** [copy two files](#copy-these-files), then say **Start my Power BI team**. The rest of this page is for administrators, reviewers and people who maintain the kit.
 
@@ -46,6 +46,7 @@ If nothing is connected, use exported files. The team's planning, review and dra
 | [elephant.txt](../hosts/elephant.txt) | Coordinator instructions. Open the file and copy the text. |
 | [team.txt](../hosts/team.txt) | Upload this one file to the coordinator. It contains the specialist guides, architecture rules, delivery route and setup reference. |
 | [ibcs.md](ibcs.md), only if you use IBCS | Upload to the coordinator beside team.txt. It holds the message, structure and chart rules with chart measures. |
+| [handoff.md](handoff.md) and its [template](../templates/handoff.md), only for work in a project folder | Upload to the coordinator beside team.txt. They hold the rules for saving progress and continuing a teammate's project. |
 | Your completed [organization profile](../templates/organization.md), optional | Private coordinator knowledge. It holds your report template location and code style. Never commit it here. |
 | [goldfish.txt](../hosts/goldfish.txt) | Reviewer instructions only. Send with a single [review packet](review.md). The Rust packet command already includes it. |
 

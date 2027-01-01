@@ -79,8 +79,8 @@ try {
         else {
             $zip=[IO.Compression.ZipFile]::Open($skill,[IO.Compression.ZipArchiveMode]::Update)
             try {
-                $zip.GetEntry('kuchiyose-no-jutsu/SKILL.md').Delete()
-                $entry=$zip.CreateEntry($(if ($case -eq 'renamed') { 'kuchiyose-no-jutsu/skill.md' } else { 'kuchiyose-no-jutsu/SKILL.md' }))
+                $zip.GetEntry('skills/kuchiyose-no-jutsu/SKILL.md').Delete()
+                $entry=$zip.CreateEntry($(if ($case -eq 'renamed') { 'skills/kuchiyose-no-jutsu/skill.md' } else { 'skills/kuchiyose-no-jutsu/SKILL.md' }))
                 $writer=[IO.StreamWriter]::new($entry.Open(),$utf8)
                 try { $writer.Write('changed') } finally { $writer.Dispose() }
             } finally { $zip.Dispose() }

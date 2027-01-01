@@ -4,7 +4,7 @@
 
 **Wrong numbers hide in the shadows. This team hunts them down.**
 
-Summon a Power BI team in your AI assistant with a ticket, a wrong number, a slow page or a report idea. It works out what is needed, builds it with you, tests it and tells you what to check.
+Summon a Power BI team in your AI assistant with a ticket, a wrong number, a slow page or a report idea. It works out what is needed, builds it and tests it.
 
 This is a pilot, tested with sample data.
 
@@ -20,13 +20,14 @@ You need no other software or connections. The file holds only written instructi
 
 **If the summoning fails**
 
-- **Older menu:** use **Customize > Skills > + > Create skill > Upload a skill**.
-- **Upload is missing or refused:** turn on code execution in Claude's settings. On a work account your administrator may need to allow it. Meanwhile, use the message below.
+- **Older menu:** use **Customize > Plugins**, or [upload a skill](docs/hosts.md).
+- **Updating:** remove the old copy first.
+- **Upload is missing or refused:** turn on code execution in Claude's settings. Work accounts may need an administrator. Meanwhile, use the message below.
 - **The command does nothing:** type **Start my Power BI team**.
 
 ## Summon it in another assistant
 
-Paste this into ChatGPT, Microsoft 365 Copilot or another assistant that opens links:
+Paste this into an assistant that opens links:
 
 ```text
 Start my Power BI team. Read and follow hosts/elephant.txt from
@@ -40,6 +41,10 @@ If it cannot open links, [add two files instead](docs/hosts.md#copy-these-files)
 Say **demo**, or paste something real:
 
 > My orders matrix shows 2 for category A and 2 for category B, but the total says 3. Is the total wrong?
+
+## Pass the mission on
+
+Out of usage? [A teammate can continue](docs/handoff.md). **/aa-save-changes** saves progress.
 
 ## The rules we follow
 

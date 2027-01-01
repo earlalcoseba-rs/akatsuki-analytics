@@ -31,7 +31,7 @@ cargo test --locked
 python tests/pipeline.py
 ```
 
-The toolchain is pinned in [rust-toolchain.toml](../rust-toolchain.toml). From a clean Windows x64 Git checkout with Rust and build tools, run `./scripts/Package.ps1` to create a portable ZIP with the unsigned executable. Run `./scripts/Handbook.ps1` after editing guides, instructions, architecture, the delivery route, the setup reference, [start/SKILL.md](../start/SKILL.md) or any file the skill contains. Commit hosts/team.txt, templates/task/kit.txt and start/kuchiyose-no-jutsu.zip. The checks fail if the skill file is out of date. Run the [host replay](replay.md) separately on each supported client. Setup tests use offline doubles. A real client, service connection or independent review needs separate validation.
+The toolchain is pinned in [rust-toolchain.toml](../rust-toolchain.toml). From a clean Windows x64 Git checkout with Rust and build tools, run `./scripts/Package.ps1` to create a portable ZIP with the unsigned executable. Run `./scripts/Handbook.ps1` after editing guides, instructions, architecture, the delivery route, the setup reference, [start/SKILL.md](../start/SKILL.md), the [commands](../start/commands) or any file the plugin contains. Commit hosts/team.txt, templates/task/kit.txt and start/kuchiyose-no-jutsu.zip. The checks fail if the skill file is out of date. Run the [host replay](replay.md) separately on each supported client. Setup tests use offline doubles. A real client, service connection or independent review needs separate validation.
 
 ## Workstation setup, optional
 

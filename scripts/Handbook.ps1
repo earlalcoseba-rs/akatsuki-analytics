@@ -52,20 +52,24 @@ function Assert-Copy($File,$Expected) {
         throw "Content mismatch: $File. Refresh from the pinned kit and repeat affected tests."
     }
 }
-# The ready-made skill. Claude accepts one SKILL.md per upload, so guides are renamed.
+# The ready-made plugin: one upload with every command. Guides are renamed so they do not become commands.
 $skillPath=Join-Path $root 'start/kuchiyose-no-jutsu.zip'
 function Get-SkillFiles {
-    $files=[ordered]@{'kuchiyose-no-jutsu/SKILL.md'=(Join-Path $root 'start/SKILL.md')}
-    foreach ($folder in (Get-ChildItem -LiteralPath (Join-Path $root '.agents/skills') -Directory | Sort-Object Name)) {
-        $files["kuchiyose-no-jutsu/guides/$($folder.Name).md"]=Join-Path $folder.FullName 'SKILL.md'
+    $files=[ordered]@{'.claude-plugin/plugin.json'=(Join-Path $root 'start/plugin.json')
+        'skills/kuchiyose-no-jutsu/SKILL.md'=(Join-Path $root 'start/SKILL.md')}
+    foreach ($file in (Get-ChildItem -LiteralPath (Join-Path $root 'start/commands') -Filter '*.md' | Sort-Object Name)) {
+        $files["skills/$($file.BaseName)/SKILL.md"]=$file.FullName
     }
-    foreach ($name in @('hosts/elephant.txt','hosts/goldfish.txt','docs/architecture.md','docs/delivery.md','docs/ibcs.md','docs/review.md','docs/setup.md')) {
-        $files["kuchiyose-no-jutsu/$name"]=Join-Path $root $name
+    foreach ($folder in (Get-ChildItem -LiteralPath (Join-Path $root '.agents/skills') -Directory | Sort-Object Name)) {
+        $files["skills/kuchiyose-no-jutsu/guides/$($folder.Name).md"]=Join-Path $folder.FullName 'SKILL.md'
+    }
+    foreach ($name in @('hosts/elephant.txt','hosts/goldfish.txt','docs/architecture.md','docs/delivery.md','docs/handoff.md','docs/ibcs.md','docs/review.md','docs/setup.md')) {
+        $files["skills/kuchiyose-no-jutsu/$name"]=Join-Path $root $name
     }
     foreach ($folder in @('examples','templates')) {
         $base=Join-Path $root $folder
         foreach ($file in (Get-ChildItem -LiteralPath $base -Recurse -File | Where-Object { $_.FullName -notmatch '__pycache__' } | Sort-Object FullName)) {
-            $files["kuchiyose-no-jutsu/$folder"+$file.FullName.Substring($base.Length).Replace('\','/')]=$file.FullName
+            $files["skills/kuchiyose-no-jutsu/$folder"+$file.FullName.Substring($base.Length).Replace('\','/')]=$file.FullName
         }
     }
     $files

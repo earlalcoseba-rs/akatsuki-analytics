@@ -120,6 +120,7 @@ fn release_version_agrees() {
             ".github/workflows/verify.yml",
             format!("Akatsuki Analytics v{full}\""),
         ),
+        ("start/plugin.json", format!("\"version\": \"{full}\"")),
         ("README.md", format!("# Akatsuki Analytics · v{short}\n")),
         ("docs/kit.md", format!("[Architecture v{short}]")),
         ("docs/kit.md", format!("For v{short}, extract")),
@@ -180,6 +181,35 @@ fn starting_stays_effortless() {
     let purpose = head.split_once("description: ").unwrap().1;
     assert!(purpose.chars().count() <= 1024 && !purpose.contains(['<', '>', ':']));
     assert!(skill.contains("## Always ask first"));
+    let mut commands = BTreeSet::new();
+    for entry in fs::read_dir(root().join("start/commands")).unwrap() {
+        let file = entry.unwrap().file_name().into_string().unwrap();
+        let name = file.strip_suffix(".md").unwrap().to_string();
+        let body = text(&format!("start/commands/{file}"));
+        let head = section(&body, "---\n", "\n---\n");
+        assert!(head.contains(&format!("name: {name}\n")), "{name}: name");
+        let purpose = head.split_once("description: ").unwrap().1;
+        assert!(
+            purpose.chars().count() <= 1024 && !purpose.contains(['<', '>', ':']),
+            "{name}: description"
+        );
+        for page in ["README.md", "docs/hosts.md", "start/SKILL.md"] {
+            assert!(
+                text(page).contains(&format!("/{name}")),
+                "{page} omits {name}"
+            );
+        }
+        commands.insert(name);
+    }
+    assert_eq!(commands.len(), 1);
+    let save = text("start/commands/aa-save-changes.md");
+    // The save command names these headings for a copy that arrives without the template.
+    let headings: Vec<String> = text("templates/handoff.md")
+        .lines()
+        .filter_map(|l| l.strip_prefix("## ").map(String::from))
+        .collect();
+    assert_eq!(headings.len(), 8);
+    assert!(headings.iter().all(|h| save.contains(h.as_str())));
 }
 /// Earlier names must not come back. Assembled here so this file does not match itself.
 #[test]
@@ -208,6 +238,7 @@ fn only_the_current_name_is_used() {
         "scripts/Package.ps1",
         "scripts/Setup.ps1",
         "src/main.rs",
+        "start/plugin.json",
         "templates/pipeline/deploy.py",
         "tests/cli.rs",
         "tests/setup.ps1",

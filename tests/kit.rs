@@ -120,7 +120,7 @@ fn release_version_agrees() {
             ".github/workflows/verify.yml",
             format!("Akatsuki Analytics v{full}\""),
         ),
-        ("start/plugin.json", format!("\"version\": \"{full}\"")),
+        ("start/plugin.json", format!("\"version\": \"{short}.")),
         ("README.md", format!("# Akatsuki Analytics · v{short}\n")),
         ("docs/kit.md", format!("[Architecture v{short}]")),
         ("docs/kit.md", format!("For v{short}, extract")),
@@ -171,10 +171,18 @@ fn starting_stays_effortless() {
         .count();
     assert!(steps <= 3, "{steps} steps before the first result");
     assert!(
-        first.contains("raw/main/start/kuchiyose-no-jutsu.zip")
+        first.contains("`earlalcoseba-rs/akatsuki-analytics`")
+            && first.contains("raw/main/start/kuchiyose-no-jutsu.zip")
             && first.contains("/kuchiyose-no-jutsu")
     );
     assert!(root().join("start/kuchiyose-no-jutsu.zip").is_file());
+    // Claude finds the plugin through this file.
+    let source = "plugins/akatsuki-analytics";
+    assert!(text(".claude-plugin/marketplace.json").contains(&format!("\"./{source}\"")));
+    assert!(root()
+        .join(source)
+        .join(".claude-plugin/plugin.json")
+        .is_file());
     let skill = text("start/SKILL.md");
     let head = section(&skill, "---\n", "\n---\n");
     assert!(head.contains("name: kuchiyose-no-jutsu\n"));
@@ -239,6 +247,7 @@ fn only_the_current_name_is_used() {
         "scripts/Setup.ps1",
         "src/main.rs",
         "start/plugin.json",
+        ".claude-plugin/marketplace.json",
         "templates/pipeline/deploy.py",
         "tests/cli.rs",
         "tests/setup.ps1",
@@ -268,7 +277,7 @@ fn markdown(dir: &Path, out: &mut Vec<PathBuf>) {
         let p = e.unwrap().path();
         let name = p.file_name().unwrap().to_string_lossy().into_owned();
         if p.is_dir() {
-            if !["target", "work", "dist", ".git", ".local"].contains(&name.as_str()) {
+            if !["target", "work", "dist", ".git", ".local", "plugins"].contains(&name.as_str()) {
                 markdown(&p, out)
             }
         } else if name.ends_with(".md") {

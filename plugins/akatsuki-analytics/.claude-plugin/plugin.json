@@ -1,0 +1,7 @@
+{
+  "name": "akatsuki-analytics",
+  "version": "0.6.1",
+  "description": "A Power BI team for Claude. Start it with /kuchiyose-no-jutsu and save progress with /aa-save-changes.",
+  "author": { "name": "Akatsuki Analytics" },
+  "homepage": "https://github.com/earlalcoseba-rs/akatsuki-analytics"
+}

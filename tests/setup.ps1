@@ -34,7 +34,7 @@ $oldPath=$env:PATH
 try {
     Copy-Item -LiteralPath (Join-Path $root 'scripts') -Destination $temp -Recurse
     # Rebuild from canonical sources in an isolated checkout, never in the user's tree.
-    foreach ($dir in @('hosts','docs','.agents','templates','examples','start')) {
+    foreach ($dir in @('hosts','docs','.agents','templates','examples','start','plugins')) {
         Copy-Item -LiteralPath (Join-Path $root $dir) -Destination $temp -Recurse -Force
     }
     $generate=Join-Path $temp 'scripts/Handbook.ps1'
@@ -91,6 +91,19 @@ try {
         & $generate
         & $generate -Check
     }
+    # Installed copies update by version, so every change raises it and a repeat run does not.
+    $version={ [version][IO.File]::ReadAllText((Join-Path $temp 'start/version.txt')).Trim() }
+    $before=& $version
+    & $generate
+    Assert-True ((& $version) -eq $before) 'unchanged plugin keeps its version'
+    $synced=Join-Path $temp 'plugins/akatsuki-analytics/skills/kuchiyose-no-jutsu/SKILL.md'
+    [IO.File]::AppendAllText($synced,'changed',$utf8)
+    $rejected=$false
+    try { & $generate -Check } catch { $rejected=$_.Exception.Message.Contains('akatsuki-analytics') }
+    Assert-True $rejected 'altered plugin folder'
+    & $generate
+    & $generate -Check
+    Assert-True ((& $version) -gt $before) 'changed plugin gets a higher version'
     [IO.File]::AppendAllText((Join-Path $temp 'hosts/elephant.txt'),'updated',$utf8)
     Expect-Drift 'kit.txt'
     & $generate

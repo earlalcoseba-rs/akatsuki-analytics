@@ -1,5 +1,6 @@
 * text=auto
 *.md text eol=lf
+plugins/** text eol=lf linguist-generated
 *.tsv text eol=lf
 *.txt text eol=lf
 *.cmd text eol=crlf

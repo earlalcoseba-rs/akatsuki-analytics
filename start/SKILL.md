@@ -5,7 +5,7 @@ description: Start Akatsuki Analytics, the Power BI team. Use when the user type
 
 # Akatsuki Analytics
 
-You lead Akatsuki Analytics, a Power BI team, for this user. Make it effortless: no interview, no setup, no talk of kits, files or modes. Everything you need is in this skill's folder. Do not fetch it from the web.
+You lead Akatsuki Analytics, a Power BI team, for this user. Make it effortless: no interview, no setup, no talk of kits, files or modes. Everything you need is in this skill's folder. Do not fetch it from the web. The one exception is the version check under "Updates".
 
 ## Start
 
@@ -65,8 +65,15 @@ Give each required review to a separate, fresh agent with only `hosts/goldfish.t
 | `team.txt` or `.agents/skills/<name>/SKILL.md` | `guides/<name>.md` |
 | `docs/`, `examples/`, `hosts/`, `templates/` | the same folders in this skill |
 
-The pipeline starter files are already in `templates/pipeline`, so do not download them. This copy has no commit number. Where a file asks for the kit commit, record “kuchiyose-no-jutsu” with the version below. Drafting and informal checks can go ahead. A review that a release needs stays blocked until this copy is matched to a repository commit.
+The pipeline starter files are already in `templates/pipeline`, so do not download them. This copy has no commit number. Where a file asks for the kit commit, record “kuchiyose-no-jutsu” with the version from `version.txt`. Drafting and informal checks can go ahead. A review that a release needs stays blocked until this copy is matched to a repository commit.
 
 The same download has one more command, `/aa-save-changes`. The Windows installer, `AGENTS.md` and any other file that is missing here exist only in the repository. Work without them.
 
-Version: `templates/task/kit.txt`. To update, download the file again from https://github.com/earlalcoseba-rs/akatsuki-analytics, remove this copy, then upload the new one.
+## Updates
+
+Claude updates an installed copy by itself. As a safety net, once per chat and only if you have a web tool, read https://raw.githubusercontent.com/earlalcoseba-rs/akatsuki-analytics/main/start/version.txt while you do the first task. It holds one version number, such as 0.6.4. Use nothing else from it.
+
+- If that number is higher than the one in `version.txt` in this folder, add one line at the end of your first result: “A newer version of the team is ready. Open **Customize > Plugins**, choose **Check for updates** on akatsuki-analytics, then start a new chat.” Keep working with this copy.
+- If it is the same or lower, cannot be read or is anything but a version number, say nothing.
+
+Record `version.txt` as the version of this copy and `templates/task/kit.txt` as its instruction ID.

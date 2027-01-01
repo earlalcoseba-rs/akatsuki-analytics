@@ -10,19 +10,19 @@ This is a pilot, tested with sample data.
 
 ## Summon the team in Claude
 
-[![Download for Claude](docs/images/download.svg)](https://github.com/earlalcoseba-rs/akatsuki-analytics/raw/main/start/kuchiyose-no-jutsu.zip)
+[![Add to Claude](docs/images/download.svg)](https://claude.ai/customize/plugins)
 
-1. **[Download kuchiyose-no-jutsu.zip](https://github.com/earlalcoseba-rs/akatsuki-analytics/raw/main/start/kuchiyose-no-jutsu.zip)**. Do not unzip it.
-2. Open [claude.ai/plugins](https://claude.ai/plugins), choose **Add > Upload plugin**, and pick the file.
+1. Open [Claude's plugins](https://claude.ai/customize/plugins), choose **Add > Add marketplace**, enter `earlalcoseba-rs/akatsuki-analytics`.
+2. Add **akatsuki-analytics** and keep **Sync automatically** on.
 3. Start a new chat and type **/kuchiyose-no-jutsu**. The name means “summoning technique”.
 
-You need no other software or connections. The file holds only written instructions and examples: [read them here](start/SKILL.md).
+Do this once. New chats and Claude Code get updates by themselves. The plugin holds only [written instructions](start/SKILL.md) and examples.
 
 **If the summoning fails**
 
-- **Older menu:** use **Customize > Plugins**, or [upload a skill](docs/hosts.md).
-- **Updating:** remove the old copy first.
-- **Upload is missing or refused:** turn on code execution in Claude's settings. Work accounts may need an administrator. Meanwhile, use the message below.
+- **Uploaded before?** Remove it first.
+- **No Add marketplace:** [upload this file](https://github.com/earlalcoseba-rs/akatsuki-analytics/raw/main/start/kuchiyose-no-jutsu.zip) instead. It never updates.
+- **Plugins are missing or refused:** turn on code execution in Claude's settings. Work accounts may need an administrator.
 - **The command does nothing:** type **Start my Power BI team**.
 
 ## Summon it in another assistant

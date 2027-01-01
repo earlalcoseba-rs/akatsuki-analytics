@@ -22,7 +22,7 @@ try {
         $files=@(& git ls-files)
         if ($LASTEXITCODE -ne 0 -or 'Start.cmd' -notin $files) { throw 'Use a git checkout.' }
         foreach ($file in $files) {
-            if ($file -notmatch '^(\.agents/skills/|\.github/agents/|\.github/copilot-instructions\.md$|docs/|examples/|hosts/|templates/|start/|scripts/(Setup|Catalog|Connect|Handbook)\.ps1$|README\.md$|CHANGELOG\.md$|AGENTS\.md$|CLAUDE\.md$|Start\.cmd$|\.gitignore$)') { continue }
+            if ($file -notmatch '^(\.agents/skills/|\.github/agents/|\.github/copilot-instructions\.md$|docs/|examples/|hosts/|templates/|start/|plugins/|\.claude-plugin/|scripts/(Setup|Catalog|Connect|Handbook)\.ps1$|README\.md$|CHANGELOG\.md$|AGENTS\.md$|CLAUDE\.md$|Start\.cmd$|\.gitignore$)') { continue }
             $dst=Join-Path $stage $file
             [void][IO.Directory]::CreateDirectory((Split-Path -Parent $dst))
             Copy-Item -LiteralPath $file -Destination $dst

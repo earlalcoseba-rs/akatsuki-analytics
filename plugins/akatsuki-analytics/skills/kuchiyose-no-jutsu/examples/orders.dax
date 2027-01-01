@@ -1,0 +1,13 @@
+// Import examples/orders.tsv as a table named orders with numeric order_id.
+// Run both queries in DAX query view on a development copy.
+// Count orders, not lines: an order can sit in two categories, so category counts
+// must not be added to get the total.
+DEFINE
+    MEASURE 'orders'[# Orders] = DISTINCTCOUNT ( 'orders'[order_id] )
+EVALUATE
+    SUMMARIZECOLUMNS (
+        ROLLUPADDISSUBTOTAL ( 'orders'[category], "IsTotal" ),
+        "Orders", [# Orders]
+    )
+EVALUATE
+    FILTER ( 'orders', 'orders'[order_id] = 103 )

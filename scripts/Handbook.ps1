@@ -1,4 +1,4 @@
-# Generation writes only the tracked handbook, instruction identifier and ready-made skill file.
+# Generation writes only the tracked handbook, instruction identifier and the plugin: its version, folder and ZIP.
 # -Copies compares a folder of exported coordinator files without writing.
 param([switch]$Check, [string]$Copies)
 if ($PSBoundParameters.ContainsKey('Copies')) {
@@ -52,11 +52,22 @@ function Assert-Copy($File,$Expected) {
         throw "Content mismatch: $File. Refresh from the pinned kit and repeat affected tests."
     }
 }
-# The ready-made plugin: one upload with every command. Guides are renamed so they do not become commands.
+# The ready-made plugin, as a folder that Claude syncs from this repository and as one file to upload.
+# Guides are renamed so they do not become commands.
+$plugin='plugins/akatsuki-analytics'
+$pluginPath=Join-Path $root $plugin
+$manifestPath=Join-Path $root 'start/plugin.json'
+$versionPath=Join-Path $root 'start/version.txt'
+function Get-PluginVersion {
+    try { [void](Read-Text $manifestPath | ConvertFrom-Json) } catch { throw "Not valid JSON: $manifestPath" }
+    if ((Read-Text $manifestPath) -notmatch '"version": "(\d+\.\d+)\.(\d+)"') { throw "Missing version: $manifestPath" }
+    [pscustomobject]@{Base=$Matches[1];Patch=[int]$Matches[2];Text="$($Matches[1]).$($Matches[2])"}
+}
 $skillPath=Join-Path $root 'start/kuchiyose-no-jutsu.zip'
 function Get-SkillFiles {
     $files=[ordered]@{'.claude-plugin/plugin.json'=(Join-Path $root 'start/plugin.json')
-        'skills/kuchiyose-no-jutsu/SKILL.md'=(Join-Path $root 'start/SKILL.md')}
+        'skills/kuchiyose-no-jutsu/SKILL.md'=(Join-Path $root 'start/SKILL.md')
+        'skills/kuchiyose-no-jutsu/version.txt'=$versionPath}
     foreach ($file in (Get-ChildItem -LiteralPath (Join-Path $root 'start/commands') -Filter '*.md' | Sort-Object Name)) {
         $files["skills/$($file.BaseName)/SKILL.md"]=$file.FullName
     }
@@ -105,11 +116,35 @@ function Write-Skill($Files) {
         }
     } finally { $zip.Dispose() }
 }
+function Test-Plugin($Files) {
+    if (!(Test-Path -LiteralPath $pluginPath -PathType Container)) { return $false }
+    $base=(Get-Item -LiteralPath $pluginPath -Force).FullName
+    [string[]]$have=@(Get-ChildItem -LiteralPath $base -Recurse -File -Force | ForEach-Object { $_.FullName.Substring($base.Length+1).Replace('\','/') })
+    [string[]]$want=@($Files.Keys)
+    [Array]::Sort($have,[StringComparer]::Ordinal)
+    [Array]::Sort($want,[StringComparer]::Ordinal)
+    if (($have -join '|') -cne ($want -join '|')) { return $false }
+    foreach ($name in $want) {
+        if ((Read-Text (Join-Path $base $name)) -cne (Read-Text $Files[$name])) { return $false }
+    }
+    $true
+}
+function Write-Plugin($Files) {
+    if (Test-Path -LiteralPath $pluginPath) { Remove-Item -LiteralPath $pluginPath -Recurse -Force }
+    foreach ($name in $Files.Keys) {
+        $target=Join-Path $pluginPath $name
+        [void][IO.Directory]::CreateDirectory((Split-Path -Parent $target))
+        [IO.File]::WriteAllText($target,(Read-Text $Files[$name])+"`n",$utf8)
+    }
+}
 Add-Type -AssemblyName System.IO.Compression,System.IO.Compression.FileSystem
 if ($Check) {
     Assert-Copy $path $text.Trim()
     Assert-Copy $idPath $kit
-    if (!(Test-Skill (Get-SkillFiles))) { throw "Content mismatch: $skillPath. Run scripts/Handbook.ps1." }
+    Assert-Copy $versionPath (Get-PluginVersion).Text
+    $files=Get-SkillFiles
+    if (!(Test-Skill $files)) { throw "Content mismatch: $skillPath. Run scripts/Handbook.ps1." }
+    if (!(Test-Plugin $files)) { throw "Content mismatch: $pluginPath. Run scripts/Handbook.ps1." }
     if ($Copies) {
         Assert-Copy (Join-Path $Copies 'elephant.txt') $lead
         Assert-Copy (Join-Path $Copies 'team.txt') $text.Trim()
@@ -119,8 +154,14 @@ if ($Check) {
     [IO.File]::WriteAllText($idPath,"$kit`n",$utf8)
     # Compression differs between systems, so an unchanged file is left alone.
     $files=Get-SkillFiles
-    if (!(Test-Skill $files)) {
+    if (!(Test-Skill $files) -or !(Test-Plugin $files)) {
+        # Installed copies update only when the version rises, so every change raises it.
+        $version=Get-PluginVersion
+        $next="$($version.Base).$($version.Patch+1)"
+        [IO.File]::WriteAllText($manifestPath,(Read-Text $manifestPath).Replace('"version": "'+$version.Text+'"','"version": "'+$next+'"')+"`n",$utf8)
+        [IO.File]::WriteAllText($versionPath,"$next`n",$utf8)
         if (Test-Path -LiteralPath $skillPath) { Remove-Item -LiteralPath $skillPath }
         Write-Skill $files
+        Write-Plugin $files
     }
 }

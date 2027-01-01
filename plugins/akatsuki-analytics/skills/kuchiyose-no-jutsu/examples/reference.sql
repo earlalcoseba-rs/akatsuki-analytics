@@ -1,0 +1,22 @@
+-- SQL Server. Synthetic rows only. Read-only cross-check of the matrix.
+WITH Lines AS (
+    SELECT
+          V.LineID
+        , V.OrderID
+        , V.Category
+    FROM ( VALUES
+          ( 1, 101, 'A' )
+        , ( 2, 101, 'B' )
+        , ( 3, 102, 'A' )
+        , ( 4, 103, 'B' )
+        , ( 5, 103, 'B' )
+    ) V ( LineID, OrderID, Category )
+)
+-- The empty grouping set recounts orders for the total. Adding the category rows
+-- would count order 101 twice.
+SELECT
+      COALESCE( Category, 'Total' ) AS Category
+    , COUNT( DISTINCT OrderID ) AS DistinctOrders
+FROM Lines
+GROUP BY GROUPING SETS ( ( Category ), () )
+ORDER BY GROUPING( Category ), Category;

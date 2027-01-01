@@ -1,0 +1,12 @@
+# Values that differ between workspaces. Copy to the repository root and keep this layout.
+# find_value is text saved in your PBIP files, normally the development connection.
+# The deployment tool replaces that text everywhere. Use the whole connection text.
+# A short name such as Sales would also rename tables and measures.
+# From definition.pbir copy text exactly as saved, including any \" in both values.
+# Every entry needs both targets. Never put a password or key here.
+# Reference: https://microsoft.github.io/fabric-cicd/latest/how_to/parameterization/
+find_replace:
+  - find_value: 'Sql.Database("REPLACE_ME development server", "REPLACE_ME development database"'
+    replace_value:
+      development: 'Sql.Database("REPLACE_ME development server", "REPLACE_ME development database"'
+      production: 'Sql.Database("REPLACE_ME production server", "REPLACE_ME production database"'

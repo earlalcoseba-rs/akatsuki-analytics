@@ -1,0 +1,12 @@
+{
+  "name": "akatsuki-analytics",
+  "description": "Akatsuki Analytics, a Power BI team for Claude.",
+  "owner": { "name": "Akatsuki Analytics" },
+  "plugins": [
+    {
+      "name": "akatsuki-analytics",
+      "description": "A Power BI team for Claude. Start it with /kuchiyose-no-jutsu and save progress with /aa-save-changes.",
+      "source": "./plugins/akatsuki-analytics"
+    }
+  ]
+}

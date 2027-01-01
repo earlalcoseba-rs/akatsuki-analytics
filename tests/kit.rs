@@ -121,7 +121,7 @@ fn release_version_agrees() {
             format!("Akatsuki Analytics v{full}\""),
         ),
         ("start/plugin.json", format!("\"version\": \"{short}.")),
-        ("README.md", format!("# Akatsuki Analytics · v{short}\n")),
+        ("README.md", format!("# Akatsuki Analytics · v{short}.")),
         ("docs/kit.md", format!("[Architecture v{short}]")),
         ("docs/kit.md", format!("For v{short}, extract")),
         ("docs/kit.md", format!("optional v{short} helper")),

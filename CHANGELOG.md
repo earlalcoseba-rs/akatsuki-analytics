@@ -1,10 +1,12 @@
 # Changes
 
-The kit is available as source and as one skill file. There is no packaged Windows download at the moment.
+The kit is available as source and as one plugin file. There is no packaged Windows download at the moment.
 
 ## 0.6.0 · 30 December 2026
 
-- **Start:** one [skill file](start/kuchiyose-no-jutsu.zip) and one command, `/kuchiyose-no-jutsu`. No interview, tool list or connection first. Setup questions come only when you ask to install or connect something. Kit details moved from the README to [About the kit](docs/kit.md).
+- **Continue a project:** the team keeps one page, HANDOFF.md, in the project folder and saves it before and after each step. When your usage runs out, a teammate can [pick the project up](docs/handoff.md). `/aa-save-changes` saves it at once. Approvals never carry over.
+- **Plugin:** the download is now a Claude plugin, because it holds two commands. Remove an earlier copy before you upload it.
+- **Start:** one [file](start/kuchiyose-no-jutsu.zip) and one command, `/kuchiyose-no-jutsu`. No interview, tool list or connection first. Setup questions come only when you ask to install or connect something. Kit details moved from the README to [About the kit](docs/kit.md).
 - **Wording:** the front page and welcome have a light Akatsuki tone. Steps, commands and approval rules stay plain.
 - **Front page:** a banner and a download button in black, red and white. The artwork is original.
 - **Name:** the project, repository, Windows package and Rust helper are now called Akatsuki Analytics (`akatsuki-analytics`). Role names and guide IDs stay the same.

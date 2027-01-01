@@ -1,6 +1,6 @@
 # Changes
 
-Versions 0.4, 0.5 and 0.6 are available as source only. The latest packaged download is v0.3.0.
+The kit is available as source and as one skill file. There is no packaged Windows download at the moment.
 
 ## 0.6.0 · 30 December 2026
 
@@ -36,4 +36,4 @@ Moving from 0.5 needs a fresh review record. See [moving from an earlier version
 
 ## 0.3.0 · 29 December 2026
 
-- Windows setup wizard and optional Rust helper, published as a [release](https://github.com/earlalcoseba-rs/akatsuki-analytics/releases/tag/v0.3.0).
+- Windows setup wizard and optional Rust helper.

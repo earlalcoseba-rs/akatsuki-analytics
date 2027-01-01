@@ -48,7 +48,7 @@ For review of the framework document itself, include the identifiers above and s
 
 ## Optional Rust helper
 
-From the kit root, use the Windows package's executable or build from source with the pinned Rust toolchain and `cargo build --release --locked`. The source build outputs to **target/release/**. Alternatively substitute `cargo run --locked --` for the executable in the commands below.
+From the kit root, build the executable from source with the pinned Rust toolchain and `cargo build --release --locked`. The source build outputs to **target/release/**. Alternatively substitute `cargo run --locked --` for the executable in the commands below.
 
 ```powershell
 .\akatsuki-analytics.exe demo

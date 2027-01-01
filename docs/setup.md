@@ -1,6 +1,6 @@
 # Workstation and service setup
 
-Use an approved Windows x64 workstation. From a reviewed, extracted copy run **Start.cmd**. Press Enter at each question for an offline introduction with sample data. macOS, Linux and locked-down workstations can use the [chat setup](hosts.md), official clients below and a separate approved Windows environment for Desktop work.
+Use an approved Windows x64 workstation. From a reviewed, extracted [source ZIP](kit.md) run **Start.cmd**. Press Enter at each question for an offline introduction with sample data. macOS, Linux and locked-down workstations can use the [chat setup](hosts.md), official clients below and a separate approved Windows environment for Desktop work.
 
 ## GitHub in chat
 

@@ -215,11 +215,7 @@ fn only_the_current_name_is_used() {
         files.push(root().join(name));
     }
     for file in files {
-        // The v0.3.0 download keeps the file name it was published with.
-        let s = fs::read_to_string(&file)
-            .unwrap()
-            .to_lowercase()
-            .replace("power-bi-dev-team-windows-x64.zip", "");
+        let s = fs::read_to_string(&file).unwrap().to_lowercase();
         for name in &old {
             assert!(!s.contains(name), "{} still says {name}", file.display());
         }

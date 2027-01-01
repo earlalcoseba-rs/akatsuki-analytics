@@ -1,4 +1,4 @@
-# Akatsuki Analytics · v0.6
+# Akatsuki Analytics · v0.6.2
 
 ![From ticket to live report](docs/images/banner.svg)
 

@@ -37,6 +37,7 @@ try {
     foreach ($dir in @('hosts','docs','.agents','templates','examples','start','plugins')) {
         Copy-Item -LiteralPath (Join-Path $root $dir) -Destination $temp -Recurse -Force
     }
+    Copy-Item -LiteralPath (Join-Path $root 'README.md') -Destination $temp
     $generate=Join-Path $temp 'scripts/Handbook.ps1'
     $kitId=Join-Path $temp 'templates/task/kit.txt'
     $originalId=[IO.File]::ReadAllText($kitId).Trim()
@@ -104,6 +105,7 @@ try {
     & $generate
     & $generate -Check
     Assert-True ((& $version) -gt $before) 'changed plugin gets a higher version'
+    Assert-True ([IO.File]::ReadAllText((Join-Path $temp 'README.md')).Contains(" v$(& $version)")) 'front page shows the version'
     [IO.File]::AppendAllText((Join-Path $temp 'hosts/elephant.txt'),'updated',$utf8)
     Expect-Drift 'kit.txt'
     & $generate

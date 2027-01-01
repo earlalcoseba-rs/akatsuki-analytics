@@ -138,10 +138,14 @@ function Write-Plugin($Files) {
     }
 }
 Add-Type -AssemblyName System.IO.Compression,System.IO.Compression.FileSystem
+# The front page shows the exact plugin version.
+$pagePath=Join-Path $root 'README.md'
+function Get-Page { (Read-Text $pagePath) -replace '\A# Akatsuki Analytics[^\n]*',"# Akatsuki Analytics $([char]0xB7) v$((Get-PluginVersion).Text)" }
 if ($Check) {
     Assert-Copy $path $text.Trim()
     Assert-Copy $idPath $kit
     Assert-Copy $versionPath (Get-PluginVersion).Text
+    Assert-Copy $pagePath (Get-Page)
     $files=Get-SkillFiles
     if (!(Test-Skill $files)) { throw "Content mismatch: $skillPath. Run scripts/Handbook.ps1." }
     if (!(Test-Plugin $files)) { throw "Content mismatch: $pluginPath. Run scripts/Handbook.ps1." }
@@ -164,4 +168,6 @@ if ($Check) {
         Write-Skill $files
         Write-Plugin $files
     }
+    $page=Get-Page
+    if ($page -cne (Read-Text $pagePath)) { [IO.File]::WriteAllText($pagePath,"$page`n",$utf8) }
 }
